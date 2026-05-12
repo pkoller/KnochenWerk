@@ -1222,9 +1222,9 @@ const MODELS = {
 
 // Bone material — matches the PLA ivory we print in
 const boneMaterial = new THREE.MeshPhongMaterial({
-  color: 0xE8E2D0,
-  specular: 0x222222,
-  shininess: 15,
+  color: 0xEDEAE1,
+  specular: 0x111111,
+  shininess: 4,
   flatShading: false
 });
 
@@ -1365,15 +1365,15 @@ function createViewer(container, modelKey) {
   container.appendChild(renderer.domElement);
 
   // Three-point lighting
-  const ambient = new THREE.AmbientLight(0xffffff, 0.4);
+  const ambient = new THREE.AmbientLight(0xffffff, 0.5);
   scene.add(ambient);
-  const key = new THREE.DirectionalLight(0xffffff, 0.9);
+  const key = new THREE.DirectionalLight(0xffffff, 0.6);
   key.position.set(3, 4, 5);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xE8E2D0, 0.35);
+  const fill = new THREE.DirectionalLight(0xE8E2D0, 0.25);
   fill.position.set(-3, 1, 2);
   scene.add(fill);
-  const rim = new THREE.DirectionalLight(0x6B7F6E, 0.25);
+  const rim = new THREE.DirectionalLight(0x6B7F6E, 0.18);
   rim.position.set(0, -3, -4);
   scene.add(rim);
 
