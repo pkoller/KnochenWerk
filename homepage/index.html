@@ -442,6 +442,107 @@
     .price-grid { grid-template-columns: 1fr; }
   }
 
+  /* ===== Order modal ===== */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 37, 48, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--paper);
+    border: 0.5px solid var(--line);
+    max-width: 480px;
+    width: 100%;
+    padding: 40px;
+    position: relative;
+    animation: fadeUp 0.25s ease both;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    line-height: 1;
+    padding: 4px;
+  }
+  .modal-close:hover { color: var(--ink); }
+  .modal-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .modal h3 {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+  .modal-field {
+    margin-bottom: 16px;
+  }
+  .modal-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .modal-field input,
+  .modal-field textarea,
+  .modal-field select {
+    width: 100%;
+    background: var(--bone);
+    border: 0.5px solid var(--line);
+    padding: 10px 14px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    border-radius: 2px;
+    transition: border-color 0.2s;
+  }
+  .modal-field input:focus,
+  .modal-field textarea:focus,
+  .modal-field select:focus { border-color: var(--accent); }
+  .modal-field textarea { resize: vertical; min-height: 80px; }
+  .modal-submit {
+    width: 100%;
+    margin-top: 8px;
+  }
+  .modal-success {
+    display: none;
+    text-align: center;
+    padding: 20px 0;
+  }
+  .modal-success .success-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+  .modal-success h3 {
+    margin-bottom: 8px;
+  }
+  .modal-success p {
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
   /* ===== Editorial block ===== */
   .editorial {
     display: grid;
@@ -801,7 +902,7 @@
         <div class="editorial-quote" data-i18n="story.quote">
           Eine CT-Aufnahme erzählt von einer Verletzung, aber sie fühlt sich nicht real an. Wenn man den eigenen Knochen in der Hand hält, versteht man plötzlich, was passiert ist.
         </div>
-        <p data-i18n="story.p2">Nach über zehn Jahren in der industriellen Metall-3D-Druck-Branche war das Wissen da. Was fehlte, war der Grund. Knochenwerk ist eine kleine Werkstatt in Innsbruck — gegründet aus eigener Erfahrung.</p>
+        <p data-i18n="story.p2">Nach über zehn Jahren in der industriellen Metall-3D-Druck-Branche war das Wissen da. Was fehlte, war der Anstoß mein Wissen richtig einzusetzen. Knochenwerk ist eine kleine Werkstatt in Innsbruck — gegründet aus eigener Erfahrung.</p>
       </div>
     </div>
   </div>
@@ -853,7 +954,7 @@
     <div class="price-grid">
       <div class="price-card">
         <div class="price-eyebrow" data-i18n="price1.eyebrow">Klein</div>
-        <div class="price-name serif" data-i18n="price1.name">Finger &amp; Zehe</div>
+        <div class="price-name serif" data-i18n="price1.name">z.B. Finger oder Zehe</div>
         <div class="price-amount"><sup>€</sup>85</div>
         <p class="price-desc" data-i18n="price1.desc">Einzelne kleine Knochen — Finger, Zehen, Mittelfußknochen.</p>
         <ul class="price-meta">
@@ -861,11 +962,11 @@
           <li data-i18n="price1.f2">PETG, weiß</li>
           <li data-i18n="price1.f3">Feine Segmentierung inklusive</li>
         </ul>
-        <a href="#" class="cta-btn" data-i18n="price1.cta">Auswählen</a>
+        <a href="#" class="cta-btn" data-i18n="price1.cta" data-mailto="price1">Auswählen</a>
       </div>
       <div class="price-card featured">
         <div class="price-eyebrow" data-i18n="price2.eyebrow">Mittel · Beliebt</div>
-        <div class="price-name serif" data-i18n="price2.name">Wirbel, Rippe &amp; Schlüsselbein</div>
+        <div class="price-name serif" data-i18n="price2.name">z.B. Wirbel, Rippe oder Schlüsselbein</div>
         <div class="price-amount"><sup>€</sup>120</div>
         <p class="price-desc" data-i18n="price2.desc">Einzelne Wirbel, Schlüsselbein, Rippe oder ähnlich geformte Knochen.</p>
         <ul class="price-meta">
@@ -873,11 +974,11 @@
           <li data-i18n="price2.f2">PETG, Wunschfarbe</li>
           <li data-i18n="price2.f3">Feine Segmentierung inklusive</li>
         </ul>
-        <a href="#" class="cta-btn" data-i18n="price2.cta">Auswählen</a>
+        <a href="#" class="cta-btn" data-i18n="price2.cta" data-mailto="price2">Auswählen</a>
       </div>
       <div class="price-card">
         <div class="price-eyebrow" data-i18n="price3.eyebrow">Groß</div>
-        <div class="price-name serif" data-i18n="price3.name">Handgelenk, Schulter &amp; Knie</div>
+        <div class="price-name serif" data-i18n="price3.name">z.B. Handgelenk, Schulter oder Knie</div>
         <div class="price-amount"><sup>€</sup>190</div>
         <p class="price-desc" data-i18n="price3.desc">Komplexe Geometrien mit mehreren Knochen — Handgelenk, Schulter, Knie.</p>
         <ul class="price-meta">
@@ -885,9 +986,10 @@
           <li data-i18n="price3.f2">PETG, Wunschfarbe</li>
           <li data-i18n="price3.f3">Feine Segmentierung inklusive</li>
         </ul>
-        <a href="#" class="cta-btn" data-i18n="price3.cta">Auswählen</a>
+        <a href="#" class="cta-btn" data-i18n="price3.cta" data-mailto="price3">Auswählen</a>
       </div>
     </div>
+    <p style="text-align:center;margin-top:24px;font-size:13px;color:var(--ink-soft)" data-i18n="pricing.paymentnote">Bezahlung erst nach Prüfung der CT-Daten und Auftragsbestätigung.</p>
   </div>
 </section>
 
@@ -942,6 +1044,15 @@
         </button>
         <div class="faq-a">
           <p data-i18n="faq.a5">Ja. Standard ist weißes PETG. Auf Wunsch fertigen wir auch in mattem Elfenbein, das natürlichem Knochen am nächsten kommt. Bei den Größen Mittel und Groß ist die Farbwahl im Preis enthalten.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span data-i18n="faq.q6">Wann muss ich bezahlen?</span>
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p data-i18n="faq.a6">Erst nach Eingang Ihrer CT-Daten prüfen wir, ob eine qualitativ hochwertige Replik möglich ist. Sie erhalten eine Auftragsbestätigung mit Zahlungsdetails — erst dann wird bezahlt. Keine Vorkasse ohne Prüfung.</p>
         </div>
       </div>
     </div>
@@ -1014,7 +1125,7 @@ const translations = {
     "story.title3": "Materie.",
     "story.p1": "Nach einem Sturz mit zwei gebrochenen Wirbeln — L1 und Th12 — blieb ich mit einem CT-Bild zurück, das ich nicht wirklich greifen konnte. Die Ärzte zeigten mir Schnittbilder, erklärten Bruchlinien, und trotzdem blieb es abstrakt. Erst als ich die Replik meines eigenen L1 in der Hand hielt, verstand ich wirklich, was passiert war.",
     "story.quote": "Eine CT-Aufnahme erzählt von einer Verletzung, aber sie fühlt sich nicht real an. Wenn man den eigenen Knochen in der Hand hält, versteht man plötzlich, was passiert ist.",
-    "story.p2": "Nach über zehn Jahren in der industriellen Metall-3D-Druck-Branche war das Wissen da. Was fehlte, war der Grund. Knochenwerk ist eine kleine Werkstatt in Innsbruck — gegründet aus eigener Erfahrung.",
+    "story.p2": "Nach über zehn Jahren in der industriellen Metall-3D-Druck-Branche war das Wissen da. Was fehlte, war der Anstoß mein Wissen richtig einzusetzen. Knochenwerk ist eine kleine Werkstatt in Innsbruck — gegründet aus eigener Erfahrung.",
     "showcase.eyebrow": "Beispielanfertigungen",
     "showcase.title1": "Aus echten",
     "showcase.title2": "CT-Daten.",
@@ -1031,21 +1142,21 @@ const translations = {
     "pricing.title2": "eine Manufaktur.",
     "pricing.lead": "Alle Repliken werden maßstabsgetreu (1:1) gefertigt. Versand in AT & DE inklusive · Lieferzeit 7–10 Werktage.",
     "price1.eyebrow": "Klein",
-    "price1.name": "Finger & Zehe",
+    "price1.name": "z.B. Finger oder Zehe",
     "price1.desc": "Einzelne kleine Knochen — Finger, Zehen, Mittelfußknochen.",
     "price1.f1": "Bis 5 cm",
     "price1.f2": "PETG, weiß",
     "price1.f3": "Feine Segmentierung inklusive",
     "price1.cta": "Auswählen",
     "price2.eyebrow": "Mittel · Beliebt",
-    "price2.name": "Wirbel, Rippe & Schlüsselbein",
+    "price2.name": "z.B. Wirbel, Rippe oder Schlüsselbein",
     "price2.desc": "Einzelne Wirbel, Schlüsselbein, Rippe oder ähnlich geformte Knochen.",
     "price2.f1": "Bis 15 cm",
     "price2.f2": "PETG, Wunschfarbe",
     "price2.f3": "Feine Segmentierung inklusive",
     "price2.cta": "Auswählen",
     "price3.eyebrow": "Groß",
-    "price3.name": "Handgelenk, Schulter & Knie",
+    "price3.name": "z.B. Handgelenk, Schulter oder Knie",
     "price3.desc": "Komplexe Geometrien mit mehreren Knochen — Handgelenk, Schulter, Knie.",
     "price3.f1": "Bis 25 cm",
     "price3.f2": "PETG, Wunschfarbe",
@@ -1064,12 +1175,21 @@ const translations = {
     "faq.a4": "Jedes moderne Spiral-CT mit Schichten von 2 mm oder weniger funktioniert. Sie erhalten die Aufnahmen normalerweise auf CD oder als Download von Ihrem Krankenhaus. MRT-Aufnahmen sind leider nicht geeignet — der Kontrast für Knochen ist nicht präzise genug.",
     "faq.q5": "Kann ich die Farbe oder das Material wählen?",
     "faq.a5": "Ja. Standard ist weißes PETG. Auf Wunsch fertigen wir auch in mattem Elfenbein, das natürlichem Knochen am nächsten kommt. Bei den Größen Mittel und Groß ist die Farbwahl im Preis enthalten.",
+    "faq.q6": "Wann muss ich bezahlen?",
+    "faq.a6": "Erst nach Eingang Ihrer CT-Daten prüfen wir, ob eine qualitativ hochwertige Replik möglich ist. Sie erhalten eine Auftragsbestätigung mit Zahlungsdetails — erst dann wird bezahlt. Keine Vorkasse ohne Prüfung.",
+    "pricing.paymentnote": "Bezahlung erst nach Prüfung der CT-Daten und Auftragsbestätigung.",
     "footer.disclaimer.title": "Wichtiger Hinweis:",
     "footer.disclaimer.text": "Unsere Repliken sind Andenken- und Anschauungsobjekte. Sie sind keine Medizinprodukte und nicht zur chirurgischen Planung, Diagnostik oder klinischen Entscheidungsfindung bestimmt.",
     "footer.imprint": "Impressum",
     "footer.privacy": "Datenschutz",
     "footer.terms": "AGB",
-    "footer.made": "Innsbruck, Tirol"
+    "footer.made": "Innsbruck, Tirol",
+    "order.email": "E-Mail-Adresse",
+    "order.message": "Nachricht",
+    "order.submit": "Anfrage absenden",
+    "order.filenote": "Nach Ihrer Anfrage erhalten Sie einen Link zum Hochladen Ihrer CT-Daten. Bezahlung erst nach Prüfung der Daten und Auftragsbestätigung.",
+    "order.success.title": "Anfrage erhalten!",
+    "order.success.text": "Wir melden uns innerhalb von 1–2 Werktagen bei Ihnen."
   },
   en: {
     "nav.process": "How it works",
@@ -1123,21 +1243,21 @@ const translations = {
     "pricing.title2": "one workshop.",
     "pricing.lead": "All replicas are printed 1:1 scale. Shipping in AT & DE included · delivery 7–10 business days.",
     "price1.eyebrow": "Small",
-    "price1.name": "Finger & toe",
+    "price1.name": "e.g. Finger or Toe",
     "price1.desc": "Individual small bones — fingers, toes, metatarsals.",
     "price1.f1": "Up to 5 cm",
     "price1.f2": "PETG, white",
     "price1.f3": "Fine segmentation included",
     "price1.cta": "Choose",
     "price2.eyebrow": "Medium · Popular",
-    "price2.name": "Vertebra, rib & clavicle",
+    "price2.name": "e.g. Vertebra, Rib or Clavicle",
     "price2.desc": "Individual vertebrae, clavicle, rib or similarly shaped bones.",
     "price2.f1": "Up to 15 cm",
     "price2.f2": "PETG, your colour",
     "price2.f3": "Fine segmentation included",
     "price2.cta": "Choose",
     "price3.eyebrow": "Large",
-    "price3.name": "Wrist, shoulder & knee",
+    "price3.name": "e.g. Wrist, Shoulder or Knee",
     "price3.desc": "Complex geometries with multiple bones — wrist, shoulder, knee.",
     "price3.f1": "Up to 25 cm",
     "price3.f2": "PETG, your colour",
@@ -1156,12 +1276,21 @@ const translations = {
     "faq.a4": "Any modern spiral CT with slices of 2 mm or less works. You usually receive the scan on CD or as a download from your hospital. MRI scans unfortunately do not work — the bone contrast is not precise enough.",
     "faq.q5": "Can I choose the colour or material?",
     "faq.a5": "Yes. The default is white PETG. On request we also print in matte ivory, which is closest to natural bone. For Medium and Large sizes, colour choice is included in the price.",
+    "faq.q6": "When do I pay?",
+    "faq.a6": "Only after we receive your CT data do we check whether a high-quality replica is possible. You will receive an order confirmation with payment details — payment only then. No upfront payment without review.",
+    "pricing.paymentnote": "Payment only after CT data review and order confirmation.",
     "footer.disclaimer.title": "Important notice:",
     "footer.disclaimer.text": "Our replicas are keepsake and educational objects. They are not medical devices and are not intended for surgical planning, diagnostics or clinical decision-making.",
     "footer.imprint": "Imprint",
     "footer.privacy": "Privacy",
     "footer.terms": "Terms",
-    "footer.made": "Innsbruck, Tirol"
+    "footer.made": "Innsbruck, Tirol",
+    "order.email": "Email address",
+    "order.message": "Message",
+    "order.submit": "Send enquiry",
+    "order.filenote": "After your enquiry you will receive a link to upload your CT data. Payment only after review and order confirmation.",
+    "order.success.title": "Enquiry received!",
+    "order.success.text": "We will get back to you within 1–2 business days."
   }
 };
 
@@ -1202,6 +1331,36 @@ document.querySelectorAll('.faq-q').forEach(btn => {
 </script>
 
 <!-- =============== 3D VIEWER (Three.js + STL) =============== -->
+<div class="modal-backdrop" id="orderModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Schließen">&times;</button>
+    <div id="modalForm">
+      <div class="modal-eyebrow" id="modalEyebrow">Bestellung</div>
+      <h3 id="modalTitle">Paket auswählen</h3>
+      <form id="orderForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="3dcf23aa-8fd3-4813-bcbc-e8dfc9234431">
+        <input type="hidden" name="subject" id="formSubject">
+        <input type="hidden" name="from_name" value="Knochenwerk Bestellung">
+        <div class="modal-field">
+          <label data-i18n="order.email">E-Mail-Adresse</label>
+          <input type="email" name="email" required placeholder="max@beispiel.at">
+        </div>
+        <div class="modal-field">
+          <label data-i18n="order.message">Nachricht</label>
+          <textarea name="message" id="modalMessage" rows="4"></textarea>
+        </div>
+        <button type="submit" class="cta-btn modal-submit" data-i18n="order.submit">Anfrage absenden</button>
+        <p style="margin-top:14px;font-size:12px;color:var(--ink-soft);line-height:1.5" data-i18n="order.filenote">Nach Ihrer Anfrage erhalten Sie einen Link zum Hochladen Ihrer CT-Daten. Bezahlung erst nach Prüfung der Daten und Auftragsbestätigung.</p>
+      </form>
+    </div>
+    <div class="modal-success" id="modalSuccess">
+      <div class="success-icon">✓</div>
+      <h3 class="serif" data-i18n="order.success.title">Anfrage erhalten!</h3>
+      <p data-i18n="order.success.text">Wir melden uns innerhalb von 1–2 Werktagen bei Ihnen.</p>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
 <script>
@@ -1511,6 +1670,75 @@ if (showcase.length && 'IntersectionObserver' in window) {
 } else {
   showcase.forEach(el => createViewer(el, el.getAttribute('data-model')));
 }
+
+// ===== Order modal =====
+const packageData = {
+  price1: {
+    de: { eyebrow: 'Klein · €85', title: 'z.B. Finger oder Zehe', subject: 'Bestellung Klein – z.B. Finger oder Zehe (€85)', message: 'Ich interessiere mich für eine 3D-Replik (Paket Klein, €85). Bitte meldet euch bei mir.' },
+    en: { eyebrow: 'Small · €85', title: 'e.g. Finger or Toe', subject: 'Order Small – e.g. Finger or Toe (€85)', message: 'I am interested in a 3D replica (Small package, €85). Please get in touch.' }
+  },
+  price2: {
+    de: { eyebrow: 'Mittel · €120', title: 'z.B. Wirbel, Rippe oder Schlüsselbein', subject: 'Bestellung Mittel – Wirbel/Rippe/Schlüsselbein (€120)', message: 'Ich interessiere mich für eine 3D-Replik (Paket Mittel, €120). Bitte meldet euch bei mir.' },
+    en: { eyebrow: 'Medium · €120', title: 'e.g. Vertebra, Rib or Clavicle', subject: 'Order Medium – Vertebra/Rib/Clavicle (€120)', message: 'I am interested in a 3D replica (Medium package, €120). Please get in touch.' }
+  },
+  price3: {
+    de: { eyebrow: 'Groß · €190', title: 'z.B. Handgelenk, Schulter oder Knie', subject: 'Bestellung Groß – Handgelenk/Schulter/Knie (€190)', message: 'Ich interessiere mich für eine 3D-Replik (Paket Groß, €190). Bitte meldet euch bei mir.' },
+    en: { eyebrow: 'Large · €190', title: 'e.g. Wrist, Shoulder or Knee', subject: 'Order Large – Wrist/Shoulder/Knee (€190)', message: 'I am interested in a 3D replica (Large package, €190). Please get in touch.' }
+  }
+};
+
+const modal = document.getElementById('orderModal');
+const modalClose = document.getElementById('modalClose');
+const orderForm = document.getElementById('orderForm');
+const modalForm = document.getElementById('modalForm');
+const modalSuccess = document.getElementById('modalSuccess');
+
+function openModal(key) {
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'de';
+  const pkg = packageData[key][lang];
+  document.getElementById('modalEyebrow').textContent = pkg.eyebrow;
+  document.getElementById('modalTitle').textContent = pkg.title;
+  document.getElementById('formSubject').value = pkg.subject;
+  document.getElementById('modalMessage').value = pkg.message;
+  modalForm.style.display = '';
+  modalSuccess.style.display = 'none';
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+  orderForm.reset();
+}
+
+document.querySelectorAll('[data-mailto]').forEach(btn => {
+  btn.addEventListener('click', e => { e.preventDefault(); openModal(btn.getAttribute('data-mailto')); });
+});
+
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+orderForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const submitBtn = orderForm.querySelector('[type="submit"]');
+  submitBtn.textContent = '…';
+  submitBtn.disabled = true;
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(orderForm) });
+    const data = await res.json();
+    if (data.success) {
+      modalForm.style.display = 'none';
+      modalSuccess.style.display = 'block';
+    } else {
+      throw new Error(data.message);
+    }
+  } catch {
+    submitBtn.textContent = 'Fehler – bitte erneut versuchen';
+    submitBtn.disabled = false;
+  }
+});
 </script>
 
 </body>
