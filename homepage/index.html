@@ -241,20 +241,14 @@
     inset: 0;
     background: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.5) 0%, transparent 60%);
   }
-  .hero-visual svg.hero-bone {
-    width: 55%;
-    height: auto;
-    position: relative;
-    z-index: 2;
-    filter: drop-shadow(0 20px 40px rgba(26, 37, 48, 0.18));
-  }
-  .hero-visual svg.hero-mountains {
+  .hero-photo {
     position: absolute;
-    bottom: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
-    height: 35%;
-    z-index: 1;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 2;
   }
   .visual-label {
     position: absolute;
@@ -462,10 +456,12 @@
     position: relative;
     overflow: hidden;
   }
-  .editorial-visual svg {
-    width: 70%;
-    height: auto;
-    filter: drop-shadow(0 10px 30px rgba(28, 42, 62, 0.12));
+  .editorial-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
   }
   .editorial h2 {
     font-family: var(--serif);
@@ -748,84 +744,9 @@
         </div>
       </div>
       <div class="hero-visual">
-        <div class="visual-meta" data-i18n="hero.meta">FEMUR<br>SCALE 1:1<br>PLA · MATTE</div>
-        <!-- Alpine horizon backdrop -->
-        <svg class="hero-mountains" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
-          <path d="M 0 120 L 0 80 L 25 55 L 45 70 L 70 40 L 95 65 L 120 30 L 145 60 L 175 25 L 205 55 L 235 35 L 265 70 L 295 45 L 325 60 L 355 30 L 380 55 L 400 45 L 400 120 Z" fill="#1A2530" opacity="0.06"/>
-          <path d="M 0 120 L 0 95 L 30 75 L 55 88 L 85 65 L 115 82 L 145 60 L 175 78 L 210 55 L 245 78 L 280 65 L 315 82 L 350 68 L 380 80 L 400 72 L 400 120 Z" fill="#1A2530" opacity="0.04"/>
-        </svg>
-        <!-- Anatomical bone illustration -->
-        <svg class="hero-bone" viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="boneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#F0EEE5"/>
-              <stop offset="50%" stop-color="#D8D4C5"/>
-              <stop offset="100%" stop-color="#B0AB99"/>
-            </linearGradient>
-            <linearGradient id="boneShade" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="rgba(0,0,0,0.15)"/>
-              <stop offset="40%" stop-color="rgba(0,0,0,0)"/>
-              <stop offset="100%" stop-color="rgba(0,0,0,0.2)"/>
-            </linearGradient>
-          </defs>
-          <!-- Femur shape -->
-          <path d="M 75 25
-                   Q 55 28 58 50
-                   Q 60 65 75 70
-                   L 78 90
-                   Q 70 95 72 105
-                   L 80 160
-                   Q 78 210 88 250
-                   Q 75 265 78 285
-                   Q 82 305 100 308
-                   Q 118 310 128 300
-                   Q 140 285 132 265
-                   Q 122 250 124 220
-                   L 122 160
-                   Q 130 105 122 95
-                   Q 118 88 122 75
-                   Q 142 70 145 50
-                   Q 145 28 125 25
-                   Q 110 22 100 26
-                   Q 88 22 75 25 Z"
-                fill="url(#boneGrad)" stroke="#7A7568" stroke-width="0.8"/>
-          <path d="M 75 25
-                   Q 55 28 58 50
-                   Q 60 65 75 70
-                   L 78 90
-                   Q 70 95 72 105
-                   L 80 160
-                   Q 78 210 88 250
-                   Q 75 265 78 285
-                   Q 82 305 100 308
-                   Q 118 310 128 300
-                   Q 140 285 132 265
-                   Q 122 250 124 220
-                   L 122 160
-                   Q 130 105 122 95
-                   Q 118 88 122 75
-                   Q 142 70 145 50
-                   Q 145 28 125 25
-                   Q 110 22 100 26
-                   Q 88 22 75 25 Z"
-                fill="url(#boneShade)"/>
-          <!-- Surface details / texture lines -->
-          <path d="M 90 50 Q 100 52 110 50" stroke="#7A7568" stroke-width="0.4" fill="none" opacity="0.5"/>
-          <path d="M 85 110 Q 100 112 115 110" stroke="#7A7568" stroke-width="0.4" fill="none" opacity="0.5"/>
-          <path d="M 84 150 Q 100 152 116 150" stroke="#7A7568" stroke-width="0.4" fill="none" opacity="0.5"/>
-          <path d="M 86 200 Q 100 202 114 200" stroke="#7A7568" stroke-width="0.4" fill="none" opacity="0.5"/>
-          <!-- Fracture line indicator -->
-          <path d="M 82 175 L 92 180 L 88 188 L 98 192 L 95 200 L 110 195 L 115 205"
-                stroke="#6B7F6E" stroke-width="1.2" fill="none" stroke-dasharray="0" opacity="0.85"/>
-          <!-- Small indicator dot -->
-          <circle cx="103" cy="195" r="2.5" fill="#6B7F6E"/>
-          <circle cx="103" cy="195" r="5" fill="none" stroke="#6B7F6E" stroke-width="0.6" opacity="0.5"/>
-          <!-- Annotation line -->
-          <line x1="108" y1="195" x2="170" y2="195" stroke="#6B7F6E" stroke-width="0.5" opacity="0.7"/>
-          <text x="172" y="193" font-family="Geist" font-size="6" fill="#6B7F6E" font-style="italic">fractura</text>
-          <text x="172" y="201" font-family="Geist" font-size="6" fill="#6B7F6E">distalis</text>
-        </svg>
-        <div class="visual-label serif italic" data-i18n="hero.label">Femur, Beispielanfertigung</div>
+        <div class="visual-meta" data-i18n="hero.meta">WIRBEL L1<br>MASSSTAB 1:1<br>PETG · WEISS</div>
+        <img src="assets/on printbed.jpg" alt="L1 Wirbel auf dem Druckbett" class="hero-photo">
+        <div class="visual-label serif italic" data-i18n="hero.label">L1, frisch vom Druckbett</div>
       </div>
     </div>
   </div>
@@ -869,44 +790,7 @@
   <div class="wrap">
     <div class="editorial">
       <div class="editorial-visual">
-        <!-- Hand holding bone illustration / CT slice motif -->
-        <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="ctGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#1A2530" stop-opacity="0.05"/>
-              <stop offset="100%" stop-color="#1A2530" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <circle cx="120" cy="120" r="100" fill="url(#ctGlow)"/>
-          <circle cx="120" cy="120" r="90" fill="#F0EEE5" stroke="#7A7568" stroke-width="0.5" opacity="0.4"/>
-          <!-- CT slice cross section -->
-          <ellipse cx="120" cy="120" rx="55" ry="40" fill="none" stroke="#1A2530" stroke-width="0.6" opacity="0.5"/>
-          <ellipse cx="120" cy="120" rx="45" ry="30" fill="#D8D4C5" stroke="#7A7568" stroke-width="0.8"/>
-          <ellipse cx="120" cy="120" rx="28" ry="18" fill="#B0AB99" stroke="#7A7568" stroke-width="0.4"/>
-          <ellipse cx="120" cy="120" rx="14" ry="9" fill="#6E695C" opacity="0.6"/>
-          <!-- Scan lines -->
-          <line x1="20" y1="120" x2="220" y2="120" stroke="#1A2530" stroke-width="0.3" opacity="0.3" stroke-dasharray="2,3"/>
-          <line x1="120" y1="20" x2="120" y2="220" stroke="#1A2530" stroke-width="0.3" opacity="0.3" stroke-dasharray="2,3"/>
-          <!-- Coordinate ticks -->
-          <text x="120" y="14" font-family="Geist" font-size="7" fill="#1A2530" text-anchor="middle" opacity="0.5">A</text>
-          <text x="120" y="230" font-family="Geist" font-size="7" fill="#1A2530" text-anchor="middle" opacity="0.5">P</text>
-          <text x="14" y="123" font-family="Geist" font-size="7" fill="#1A2530" text-anchor="middle" opacity="0.5">R</text>
-          <text x="226" y="123" font-family="Geist" font-size="7" fill="#1A2530" text-anchor="middle" opacity="0.5">L</text>
-          <!-- Below: small 3D rendering of result -->
-          <g transform="translate(80, 240)">
-            <path d="M 30 0 Q 20 5 22 20 L 25 35 Q 22 40 25 50 Q 28 60 38 60 Q 50 60 52 50 Q 55 40 52 35 L 55 20 Q 57 5 47 0 Q 38 -3 30 0 Z"
-                  fill="#D8D4C5" stroke="#7A7568" stroke-width="0.6"/>
-            <line x1="0" y1="65" x2="80" y2="65" stroke="#6B7F6E" stroke-width="0.4"/>
-            <text x="40" y="78" font-family="Geist" font-size="8" fill="#6B7F6E" text-anchor="middle" font-style="italic">replica</text>
-          </g>
-          <!-- Arrow connecting -->
-          <path d="M 120 215 L 120 235" stroke="#6B7F6E" stroke-width="0.8" marker-end="url(#arr)"/>
-          <defs>
-            <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
-              <path d="M 0 0 L 6 3 L 0 6 Z" fill="#6B7F6E"/>
-            </marker>
-          </defs>
-        </svg>
+        <img src="assets/L1 in hand white.jpg" alt="L1 Wirbel in der Hand" class="editorial-photo">
       </div>
       <div>
         <div class="eyebrow" data-i18n="story.eyebrow">Warum diese Idee</div>
@@ -1108,8 +992,8 @@ const translations = {
     "hero.trust1": "DSGVO-konforme Datenverarbeitung",
     "hero.trust2": "Versand in AT & DE",
     "hero.trust3": "Hergestellt in Österreich",
-    "hero.meta": "FEMUR<br>MASSSTAB 1:1<br>PLA · MATT",
-    "hero.label": "Femur, Beispielanfertigung",
+    "hero.meta": "WIRBEL L1<br>MASSSTAB 1:1<br>PETG · WEISS",
+    "hero.label": "L1, frisch vom Druckbett",
     "process.eyebrow": "Der Ablauf",
     "process.title1": "Vier Schritte",
     "process.title2": "zur Replik",
@@ -1200,8 +1084,8 @@ const translations = {
     "hero.trust1": "GDPR-compliant data handling",
     "hero.trust2": "Shipping in AT & DE",
     "hero.trust3": "Made in Austria",
-    "hero.meta": "FEMUR<br>SCALE 1:1<br>PLA · MATTE",
-    "hero.label": "Femur, sample replica",
+    "hero.meta": "VERTEBRA L1<br>SCALE 1:1<br>PETG · WHITE",
+    "hero.label": "L1, fresh off the print bed",
     "process.eyebrow": "The process",
     "process.title1": "Four steps",
     "process.title2": "to your replica",
