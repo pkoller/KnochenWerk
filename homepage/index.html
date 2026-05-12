@@ -1329,9 +1329,9 @@ document.querySelectorAll('.faq-q').forEach(btn => {
    If `url` is null, a placeholder procedural model is rendered.
    ============================================================ */
 const MODELS = {
-  cervical: { url: null, scale: 1.0, rotation: { x: 0, y: 0, z: 0 } },
-  lumbar:   { url: null, scale: 1.0, rotation: { x: 0, y: 0, z: 0 } },
-  spine:    { url: null, scale: 1.0, rotation: { x: 0, y: 0, z: 0 } }
+  cervical: { url: 'models/l1.stl',    scale: 1.0, rotation: { x: 0, y: 0, z: 0 } },
+  lumbar:   { url: 'models/l2.stl',    scale: 1.0, rotation: { x: 0, y: 0, z: 0 } },
+  spine:    { url: 'models/spine.stl', scale: 1.0, rotation: { x: 0, y: 0, z: 0 } }
 };
 
 // Bone material — matches the PLA ivory we print in
