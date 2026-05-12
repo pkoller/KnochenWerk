@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Knochenwerk — Ihr Knochen, originalgetreu in 3D</title>
 <meta name="description" content="Aus Ihren CT-Aufnahmen fertigen wir eine exakte 3D-Replik Ihres Knochens. Als Andenken, zum Verstehen Ihrer Verletzung, als persönliches Geschenk.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231A2530'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-style='italic' fill='%23F5F3ED' text-anchor='middle'%3Ek%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300;9..144,400;9..144,500;9..144,600&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -1185,6 +1186,7 @@ const translations = {
     "footer.terms": "AGB",
     "footer.made": "Innsbruck, Tirol",
     "order.email": "E-Mail-Adresse",
+    "order.phone": "Telefon",
     "order.message": "Nachricht",
     "order.submit": "Anfrage absenden",
     "order.filenote": "Nach Ihrer Anfrage erhalten Sie einen Link zum Hochladen Ihrer CT-Daten. Bezahlung erst nach Prüfung der Daten und Auftragsbestätigung.",
@@ -1286,6 +1288,7 @@ const translations = {
     "footer.terms": "Terms",
     "footer.made": "Innsbruck, Tirol",
     "order.email": "Email address",
+    "order.phone": "Phone",
     "order.message": "Message",
     "order.submit": "Send enquiry",
     "order.filenote": "After your enquiry you will receive a link to upload your CT data. Payment only after review and order confirmation.",
@@ -1344,6 +1347,10 @@ document.querySelectorAll('.faq-q').forEach(btn => {
         <div class="modal-field">
           <label data-i18n="order.email">E-Mail-Adresse</label>
           <input type="email" name="email" required placeholder="max@beispiel.at">
+        </div>
+        <div class="modal-field">
+          <label data-i18n="order.phone">Telefon <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--accent-soft)">(optional)</span></label>
+          <input type="tel" name="phone" placeholder="+43 123 456 78">
         </div>
         <div class="modal-field">
           <label data-i18n="order.message">Nachricht</label>
