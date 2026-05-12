@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGB — Knochenwerk</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231A2530'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-style='italic' fill='%23F5F3ED' text-anchor='middle'%3Ek%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300;9..144,400;9..144,500;9..144,600&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bone: #ECEAE2;
+    --paper: #F5F3ED;
+    --ink: #1A2530;
+    --ink-soft: #4D5763;
+    --accent: #6B7F6E;
+    --line: rgba(26, 37, 48, 0.12);
+    --serif: 'Fraunces', 'Times New Roman', serif;
+    --sans: 'Geist', -apple-system, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  nav {
+    padding: 16px 0;
+    border-bottom: 0.5px solid var(--line);
+    background: rgba(250, 247, 241, 0.92);
+    backdrop-filter: blur(10px);
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-style: italic;
+  }
+  .back-link {
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--accent); }
+  @media (max-width: 768px) { .nav-inner { padding: 0 20px; } }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 32px 100px;
+  }
+  @media (max-width: 768px) { .wrap { padding: 40px 20px 80px; } }
+
+  .page-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    margin: 40px 0 16px;
+    letter-spacing: -0.01em;
+  }
+  p { color: var(--ink-soft); margin-bottom: 10px; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .divider { border: none; border-top: 0.5px solid var(--line); margin: 40px 0; }
+  ol { color: var(--ink-soft); padding-left: 20px; }
+  ol li { margin-bottom: 8px; }
+
+  footer {
+    border-top: 0.5px solid var(--line);
+    padding: 24px 32px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  footer a { color: var(--ink-soft); margin: 0 8px; }
+  footer a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark">k</span>
+      Knochenwerk
+    </a>
+    <a href="/" class="back-link">← Zurück zur Startseite</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="page-eyebrow">Rechtliches</div>
+  <h1>Allgemeine Geschäftsbedingungen</h1>
+
+  <h2>§ 1 Geltungsbereich</h2>
+  <p>Diese Allgemeinen Geschäftsbedingungen gelten für alle Bestellungen, die über die Website <a href="https://knochenwerk.at">knochenwerk.at</a> bei Philipp Koller, Blasius-Hueber-Straße 16, 6020 Innsbruck (nachfolgend „Knochenwerk") aufgegeben werden.</p>
+
+  <hr class="divider">
+
+  <h2>§ 2 Vertragsschluss</h2>
+  <p>Der Bestellprozess läuft wie folgt ab:</p>
+  <ol>
+    <li>Der Kunde wählt ein Paket und sendet eine Anfrage über das Bestellformular auf der Website.</li>
+    <li>Nach Eingang der Anfrage erhält der Kunde einen Link zur sicheren Übermittlung seiner CT-Daten.</li>
+    <li>Knochenwerk prüft die übermittelten CT-Daten auf technische Eignung für eine hochwertige Replik.</li>
+    <li>Bei positiver Prüfung erhält der Kunde eine schriftliche Auftragsbestätigung per E-Mail. Mit Versand dieser Bestätigung kommt der Vertrag zustande.</li>
+    <li>Der Kunde begleicht den Rechnungsbetrag per Banküberweisung (SEPA).</li>
+    <li>Nach Zahlungseingang beginnt die Fertigung. Die Lieferzeit beträgt 7–10 Werktage.</li>
+  </ol>
+  <p style="margin-top:12px">Sind die CT-Daten für eine Fertigung nicht geeignet, wird der Kunde unverzüglich informiert. In diesem Fall kommt kein Vertrag zustande und es entstehen keine Kosten.</p>
+
+  <hr class="divider">
+
+  <h2>§ 3 Preise und Zahlung</h2>
+  <p>Alle Preise sind Endpreise in Euro inkl. MwSt. Die jeweils gültigen Preise sind auf der Website ersichtlich:</p>
+  <ol>
+    <li><strong>Klein (z.B. Finger oder Zehe):</strong> € 85</li>
+    <li><strong>Mittel (z.B. Wirbel, Rippe oder Schlüsselbein):</strong> € 120</li>
+    <li><strong>Groß (z.B. Handgelenk, Schulter oder Knie):</strong> € 190</li>
+  </ol>
+  <p style="margin-top:12px">Der Versand innerhalb Österreichs und Deutschlands ist im Preis enthalten. Die Zahlung erfolgt per SEPA-Banküberweisung nach Auftragsbestätigung. Die Fertigung beginnt erst nach vollständigem Zahlungseingang.</p>
+
+  <hr class="divider">
+
+  <h2>§ 4 Lieferung</h2>
+  <p>Die Lieferzeit beträgt nach Zahlungseingang 7–10 Werktage. Der Versand erfolgt nach Österreich und Deutschland. Für andere Länder bitte vorher anfragen.</p>
+  <p>Knochenwerk ist nicht verantwortlich für Verzögerungen durch den Versanddienstleister oder höhere Gewalt.</p>
+
+  <hr class="divider">
+
+  <h2>§ 5 CT-Daten und Datenschutz</h2>
+  <p>Der Kunde übermittelt seine CT-Daten (DICOM-Dateien) über einen verschlüsselten Link. Durch die Übermittlung bestätigt der Kunde, dass er berechtigt ist, diese Daten zur Verarbeitung weiterzugeben.</p>
+  <p>Die CT-Daten werden ausschließlich zur Fertigung der bestellten Replik verwendet. Nach Abschluss des Auftrags werden alle übermittelten Daten innerhalb von 30 Tagen unwiderruflich gelöscht.</p>
+  <p>Weitere Informationen zur Verarbeitung personenbezogener Daten finden sich in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
+
+  <hr class="divider">
+
+  <h2>§ 6 Ausschluss des Widerrufsrechts</h2>
+  <p>Gemäß § 18 Abs. 1 Z 3 FAGG besteht kein gesetzliches Widerrufsrecht für Waren, die nach Kundenspezifikation angefertigt werden.</p>
+  <p>Da alle Produkte individuell auf Basis der vom Kunden bereitgestellten CT-Daten gefertigt werden, ist das Widerrufsrecht ausgeschlossen. Der Kunde wird auf diesen Umstand vor Vertragsabschluss ausdrücklich hingewiesen.</p>
+
+  <hr class="divider">
+
+  <h2>§ 7 Produktbeschreibung und Haftungsausschluss</h2>
+  <p>Die Produkte von Knochenwerk sind anatomische Repliken, die ausschließlich zu Anschauungs-, Demonstrations- oder Erinnerungszwecken dienen. Sie sind keine Medizinprodukte im Sinne der EU-Medizinprodukteverordnung (MDR) und nicht zur medizinischen Diagnostik, Therapie oder chirurgischen Planung geeignet.</p>
+  <p>Die geometrische Genauigkeit hängt von der Qualität der übermittelten CT-Daten ab. Knochenwerk haftet nicht für Ungenauigkeiten, die auf ungeeignete oder fehlerhafte CT-Aufnahmen zurückzuführen sind.</p>
+
+  <hr class="divider">
+
+  <h2>§ 8 Gewährleistung und Mängel</h2>
+  <p>Bei nachweisbaren Fertigungsfehlern, die nicht auf die Qualität der CT-Daten zurückzuführen sind, bietet Knochenwerk nach eigenem Ermessen kostenlose Nachfertigung oder anteilige Rückerstattung an. Mängel sind innerhalb von 14 Tagen nach Erhalt per E-Mail an <a href="mailto:info@knochenwerk.at">info@knochenwerk.at</a> unter Beifügung von Fotos zu melden.</p>
+
+  <hr class="divider">
+
+  <h2>§ 9 Anwendbares Recht und Gerichtsstand</h2>
+  <p>Es gilt österreichisches Recht unter Ausschluss des UN-Kaufrechts (CISG).</p>
+  <p>Gerichtsstand ist Innsbruck, sofern gesetzlich zulässig.</p>
+
+  <hr class="divider">
+
+  <p style="font-size:13px;color:var(--ink-soft)">Stand: Mai 2025</p>
+
+</div>
+
+<footer>
+  <span>© 2025 Knochenwerk · Philipp Koller</span>
+  &nbsp;·&nbsp;
+  <a href="/impressum.html">Impressum</a>
+  <a href="/datenschutz.html">Datenschutz</a>
+  <a href="/agb.html">AGB</a>
+</footer>
+
+</body>
+</html>

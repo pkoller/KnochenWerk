@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impressum — Knochenwerk</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231A2530'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-style='italic' fill='%23F5F3ED' text-anchor='middle'%3Ek%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300;9..144,400;9..144,500;9..144,600&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bone: #ECEAE2;
+    --paper: #F5F3ED;
+    --ink: #1A2530;
+    --ink-soft: #4D5763;
+    --accent: #6B7F6E;
+    --line: rgba(26, 37, 48, 0.12);
+    --serif: 'Fraunces', 'Times New Roman', serif;
+    --sans: 'Geist', -apple-system, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  nav {
+    padding: 16px 0;
+    border-bottom: 0.5px solid var(--line);
+    background: rgba(250, 247, 241, 0.92);
+    backdrop-filter: blur(10px);
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-style: italic;
+  }
+  .back-link {
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--accent); }
+  @media (max-width: 768px) { .nav-inner { padding: 0 20px; } }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 32px 100px;
+  }
+  @media (max-width: 768px) { .wrap { padding: 40px 20px 80px; } }
+
+  .page-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    margin: 40px 0 16px;
+    letter-spacing: -0.01em;
+  }
+  p { color: var(--ink-soft); margin-bottom: 10px; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .divider { border: none; border-top: 0.5px solid var(--line); margin: 40px 0; }
+  .info-block {
+    background: var(--bone);
+    padding: 24px 28px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .info-block p { margin-bottom: 4px; }
+
+  footer {
+    border-top: 0.5px solid var(--line);
+    padding: 24px 32px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  footer a { color: var(--ink-soft); margin: 0 8px; }
+  footer a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark">k</span>
+      Knochenwerk
+    </a>
+    <a href="/" class="back-link">← Zurück zur Startseite</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="page-eyebrow">Rechtliches</div>
+  <h1>Impressum</h1>
+
+  <h2>Angaben gemäß § 5 ECG</h2>
+  <div class="info-block">
+    <p><strong>Philipp Koller</strong></p>
+    <p>Blasius-Hueber-Straße 16</p>
+    <p>6020 Innsbruck</p>
+    <p>Österreich</p>
+  </div>
+  <p><strong>E-Mail:</strong> <a href="mailto:info@knochenwerk.at">info@knochenwerk.at</a></p>
+  <p><strong>Telefon:</strong> <a href="tel:+436641103661">+43 664 1103661</a></p>
+  <p style="margin-top:12px"><strong>Unternehmensform:</strong> Einzelunternehmen</p>
+  <p style="margin-top:12px"><strong>Unternehmensgegenstand:</strong><br>Herstellung und Vertrieb von 3D-gedruckten Modellen und Repliken.</p>
+
+  <hr class="divider">
+
+  <h2>Haftungsausschluss</h2>
+  <p>Die angebotenen Produkte dienen ausschließlich Anschauungs-, Demonstrations- oder Erinnerungszwecken.</p>
+  <p>Es handelt sich nicht um Medizinprodukte im Sinne der EU-Medizinprodukteverordnung (MDR). Die Produkte sind nicht zur medizinischen Diagnostik, Therapie oder chirurgischen Planung bestimmt.</p>
+
+  <hr class="divider">
+
+  <h2>Ausschluss des Widerrufsrechts</h2>
+  <p>Gemäß § 18 Abs. 1 Z 3 FAGG besteht kein Widerrufsrecht für individuell angefertigte Produkte.</p>
+  <p>Da sämtliche Produkte auf Grundlage kundenspezifischer Daten gefertigt werden, ist das gesetzliche Widerrufsrecht ausgeschlossen.</p>
+
+  <hr class="divider">
+
+  <h2>Online-Streitbeilegung</h2>
+  <p>Plattform der EU-Kommission zur Online-Streitbeilegung:<br>
+  <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">https://ec.europa.eu/consumers/odr</a></p>
+  <p><strong>E-Mail:</strong> <a href="mailto:info@knochenwerk.at">info@knochenwerk.at</a></p>
+
+</div>
+
+<footer>
+  <span>© 2025 Knochenwerk · Philipp Koller</span>
+  &nbsp;·&nbsp;
+  <a href="/impressum.html">Impressum</a>
+  <a href="/datenschutz.html">Datenschutz</a>
+  <a href="/agb.html">AGB</a>
+</footer>
+
+</body>
+</html>
