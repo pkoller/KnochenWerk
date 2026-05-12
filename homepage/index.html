@@ -105,7 +105,7 @@
   }
   .nav-links {
     display: flex;
-    gap: 36px;
+    gap: 24px;
     align-items: center;
     list-style: none;
   }
@@ -181,7 +181,9 @@
 
   @media (max-width: 768px) {
     .nav-links { gap: 16px; }
-    .nav-links li:nth-child(-n+3) { display: none; }
+    .nav-links li:nth-child(1),
+    .nav-links li:nth-child(2),
+    .nav-links li:nth-child(4) { display: none; }
   }
 
   /* ===== Hero ===== */
@@ -707,8 +709,8 @@
     </a>
     <ul class="nav-links">
       <li><a href="#process" data-i18n="nav.process">So funktioniert's</a></li>
-      <li><a href="#pricing" data-i18n="nav.pricing">Preise</a></li>
       <li><a href="#story" data-i18n="nav.story">Über uns</a></li>
+      <li><a href="#pricing" data-i18n="nav.pricing">Preise</a></li>
       <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
       <li>
         <div class="lang-switch">
@@ -1307,7 +1309,6 @@ document.querySelectorAll('[data-lang-btn]').forEach(btn => {
   try {
     const stored = localStorage.getItem('knochenwerk-lang');
     if (stored && translations[stored]) lang = stored;
-    else if (navigator.language && navigator.language.startsWith('en')) lang = 'en';
   } catch (e) {}
   setLang(lang);
 })();
