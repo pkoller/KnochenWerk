@@ -1520,8 +1520,19 @@ function createViewer(container, modelKey) {
     const loader = new THREE.STLLoader();
     loader.load(url, (geometry) => {
       geometry.computeVertexNormals();
+      // Center geometry at origin before scaling — avoids position/scale interaction bug
+      geometry.center();
+      const box = new THREE.Box3().setFromBufferAttribute(geometry.attributes.position);
+      const size = box.getSize(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z);
+      if (maxDim > 0) {
+        const s = (2.6 / maxDim) * config.scale;
+        geometry.scale(s, s, s);
+      }
       const mesh = new THREE.Mesh(geometry, boneMaterial);
-      fitModel(mesh);
+      mesh.rotation.x = config.rotation.x;
+      mesh.rotation.y = config.rotation.y;
+      mesh.rotation.z = config.rotation.z;
       modelHolder.add(mesh);
       loadingEl.style.display = 'none';
     }, undefined, (err) => {
