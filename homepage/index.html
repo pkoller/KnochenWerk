@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knochenwerk — Ihr Knochen, originalgetreu in 3D</title>
+<meta name="description" content="Aus Ihren CT-Aufnahmen fertigen wir eine exakte 3D-Replik Ihres Knochens. Als Andenken, zum Verstehen Ihrer Verletzung, als persönliches Geschenk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300;9..144,400;9..144,500;9..144,600&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bone: #ECEAE2;
+    --paper: #F5F3ED;
+    --stone: #E0DDD3;
+    --ink: #1A2530;
+    --ink-soft: #4D5763;
+    --accent: #6B7F6E;
+    --accent-soft: #8FA092;
+    --line: rgba(26, 37, 48, 0.12);
+    --line-soft: rgba(26, 37, 48, 0.06);
+    --serif: 'Fraunces', 'Times New Roman', serif;
+    --sans: 'Geist', -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ===== Grain overlay ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.16 0 0 0 0 0.24 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ===== Typography ===== */
+  .serif { font-family: var(--serif); font-weight: 400; font-variation-settings: "opsz" 28, "SOFT" 30; }
+  .display { font-family: var(--serif); font-weight: 400; line-height: 1.04; letter-spacing: -0.025em; font-variation-settings: "opsz" 144, "SOFT" 50; }
+  .italic { font-style: italic; }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ===== Layout ===== */
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
+  @media (max-width: 768px) { .wrap { padding: 0 20px; } }
+
+  /* ===== Nav ===== */
+  nav {
+    padding: 24px 0;
+    border-bottom: 0.5px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: rgba(250, 247, 241, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 100;
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-style: italic;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .lang-switch {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    border-left: 0.5px solid var(--line);
+    padding-left: 24px;
+  }
+  .lang-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    padding: 4px 6px;
+    font-family: inherit;
+    transition: color 0.2s;
+  }
+  .lang-btn.active { color: var(--ink); border-bottom: 1px solid var(--accent); }
+  .lang-btn:hover { color: var(--ink); }
+  .lang-sep { color: var(--line); }
+
+  .cta-btn {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 22px;
+    border-radius: 2px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .cta-btn:hover { background: var(--accent); }
+  .cta-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 0.5px solid var(--ink);
+    padding: 12px 22px;
+    border-radius: 2px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .cta-ghost:hover { background: var(--ink); color: var(--paper); }
+
+  @media (max-width: 768px) {
+    .nav-links { gap: 16px; }
+    .nav-links li:nth-child(-n+3) { display: none; }
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    padding: 80px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 7vw, 92px);
+    margin: 24px 0 28px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-lead {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    max-width: 460px;
+    margin-bottom: 36px;
+    font-weight: 400;
+  }
+  .hero-ctas { display: flex; gap: 14px; margin-bottom: 40px; flex-wrap: wrap; }
+  .hero-trust {
+    display: flex;
+    gap: 28px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    flex-wrap: wrap;
+  }
+  .hero-trust span { display: flex; align-items: center; gap: 8px; }
+  .hero-trust .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--bone);
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.5) 0%, transparent 60%);
+  }
+  .hero-visual svg.hero-bone {
+    width: 55%;
+    height: auto;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 20px 40px rgba(26, 37, 48, 0.18));
+  }
+  .hero-visual svg.hero-mountains {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 35%;
+    z-index: 1;
+  }
+  .visual-label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-variation-settings: "opsz" 14;
+    font-size: 13px;
+    color: var(--ink-soft);
+    z-index: 3;
+  }
+  .visual-label::before { content: '— '; }
+  .visual-meta {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+    text-align: right;
+    z-index: 3;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { aspect-ratio: 1 / 1; max-height: 420px; }
+  }
+
+  /* ===== Section frame ===== */
+  section { padding: 100px 0; position: relative; z-index: 2; }
+  .section-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 64px;
+  }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.05;
+    margin-top: 18px;
+    letter-spacing: -0.025em;
+  }
+  .section-head h2 em { font-style: italic; color: var(--accent); }
+  .section-head p {
+    margin-top: 20px;
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+
+  /* ===== Process ===== */
+  .process {
+    background: var(--bone);
+    border-top: 0.5px solid var(--line);
+    border-bottom: 0.5px solid var(--line);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .step {
+    padding: 32px 24px;
+    position: relative;
+    border-right: 0.5px solid var(--line);
+  }
+  .step:last-child { border-right: none; }
+  .step-num {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+    font-size: 48px;
+    font-weight: 400;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .step h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 22px;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .step p {
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  @media (max-width: 800px) {
+    .steps { grid-template-columns: 1fr 1fr; }
+    .step:nth-child(2) { border-right: none; }
+    .step:nth-child(-n+2) { border-bottom: 0.5px solid var(--line); }
+  }
+  @media (max-width: 480px) {
+    .steps { grid-template-columns: 1fr; }
+    .step { border-right: none; border-bottom: 0.5px solid var(--line); }
+    .step:last-child { border-bottom: none; }
+  }
+
+  /* ===== Pricing ===== */
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .price-card {
+    background: var(--paper);
+    border: 0.5px solid var(--line);
+    padding: 40px 32px;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .price-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .price-card.featured {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .price-card.featured .price-eyebrow { color: var(--accent-soft); }
+  .price-card.featured .price-desc { color: rgba(245, 240, 230, 0.7); }
+  .price-card.featured .price-meta { color: rgba(245, 240, 230, 0.6); border-color: rgba(245, 240, 230, 0.15); }
+  .price-card.featured .cta-btn { background: var(--accent); }
+  .price-card.featured .cta-btn:hover { background: var(--accent-soft); }
+  .price-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .price-name {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .price-amount {
+    font-family: var(--serif);
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 1;
+    margin: 20px 0 8px;
+    letter-spacing: -0.02em;
+  }
+  .price-amount sup {
+    font-size: 24px;
+    vertical-align: top;
+    margin-right: 2px;
+    margin-top: 8px;
+    display: inline-block;
+  }
+  .price-desc {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin-bottom: 24px;
+    min-height: 42px;
+  }
+  .price-meta {
+    font-size: 12px;
+    color: var(--ink-soft);
+    border-top: 0.5px solid var(--line);
+    padding-top: 20px;
+    margin-bottom: 28px;
+  }
+  .price-meta li {
+    list-style: none;
+    padding: 6px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .price-meta li::before {
+    content: '·';
+    color: var(--accent);
+    font-weight: 700;
+    margin-top: -2px;
+  }
+  .price-card .cta-btn { width: 100%; text-align: center; }
+  @media (max-width: 800px) {
+    .price-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== Editorial block ===== */
+  .editorial {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .editorial-visual {
+    aspect-ratio: 3 / 4;
+    background: var(--bone);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .editorial-visual svg {
+    width: 70%;
+    height: auto;
+    filter: drop-shadow(0 10px 30px rgba(28, 42, 62, 0.12));
+  }
+  .editorial h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+    font-size: clamp(36px, 4.5vw, 52px);
+    line-height: 1.05;
+    margin: 20px 0 28px;
+    letter-spacing: -0.025em;
+  }
+  .editorial h2 em { font-style: italic; color: var(--accent); }
+  .editorial p {
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+    font-size: 16px;
+  }
+  .editorial-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-variation-settings: "opsz" 36;
+    font-size: 23px;
+    line-height: 1.45;
+    border-left: 2px solid var(--accent);
+    padding-left: 22px;
+    margin: 32px 0;
+    color: var(--ink);
+    font-weight: 400;
+  }
+  @media (max-width: 800px) {
+    .editorial { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  /* ===== 3D Showcase ===== */
+  .viewer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .viewer-card {
+    background: var(--bone);
+    border: 0.5px solid var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .viewer-card:hover { border-color: var(--accent); }
+  .viewer-canvas {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    cursor: grab;
+    touch-action: none;
+  }
+  .viewer-canvas:active { cursor: grabbing; }
+  .viewer-canvas canvas { display: block; width: 100% !important; height: 100% !important; }
+  .viewer-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+    pointer-events: none;
+  }
+  .viewer-meta {
+    padding: 18px 20px;
+    border-top: 0.5px solid var(--line);
+    background: var(--paper);
+  }
+  .viewer-name {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+    font-variation-settings: "opsz" 20;
+  }
+  .viewer-desc {
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+  .viewer-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 32px;
+    letter-spacing: 0.05em;
+  }
+  @media (max-width: 900px) {
+    .viewer-grid { grid-template-columns: 1fr; gap: 16px; }
+    .viewer-canvas { aspect-ratio: 4 / 3; }
+  }
+
+  /* ===== FAQ ===== */
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+    border-top: 0.5px solid var(--line);
+  }
+  .faq-item {
+    border-bottom: 0.5px solid var(--line);
+  }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 24px 0;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .faq-q-icon {
+    width: 28px;
+    height: 28px;
+    border: 0.5px solid var(--line);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 400;
+    transition: all 0.3s;
+  }
+  .faq-item.open .faq-q-icon {
+    background: var(--ink);
+    color: var(--paper);
+    transform: rotate(45deg);
+  }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .faq-item.open .faq-a {
+    max-height: 400px;
+    padding: 0 0 28px;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    background: var(--paper);
+    border-top: 0.5px solid var(--line);
+    padding: 32px 0 24px;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    font-size: 12px;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+  }
+  .footer-brand .logo-mark {
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+  }
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-sep { color: var(--line); }
+  .footer-copy { color: var(--ink-soft); opacity: 0.7; }
+  .disclaimer {
+    background: var(--bone);
+    padding: 14px 18px;
+    border-radius: 2px;
+    font-size: 12px;
+    line-height: 1.55;
+    margin-bottom: 24px;
+    border-left: 2px solid var(--accent);
+  }
+  @media (max-width: 700px) {
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ===== Animations ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    animation: fadeUp 1s ease both;
+  }
+  .hero .eyebrow { animation: fadeUp 0.8s ease both 0.1s; opacity: 0; }
+  .hero h1 { animation: fadeUp 0.8s ease both 0.25s; opacity: 0; }
+  .hero-lead { animation: fadeUp 0.8s ease both 0.4s; opacity: 0; }
+  .hero-ctas { animation: fadeUp 0.8s ease both 0.55s; opacity: 0; }
+  .hero-trust { animation: fadeUp 0.8s ease both 0.7s; opacity: 0; }
+  .hero-visual { animation: fadeUp 1.2s ease both 0.3s; opacity: 0; }
+
+  /* hide / show by lang */
+  [data-lang]:not(.active-lang) { display: none; }
+</style>
+</head>
+<body>
+
+<!-- =============== NAV =============== -->
+<nav>
+  <div class="wrap nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark serif italic">K</span>
+      Knochenwerk
+    </a>
+    <ul class="nav-links">
+      <li><a href="#process" data-i18n="nav.process">So funktioniert's</a></li>
+      <li><a href="#pricing" data-i18n="nav.pricing">Preise</a></li>
+      <li><a href="#story" data-i18n="nav.story">Über uns</a></li>
+      <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+      <li>
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang-btn="de">DE</button>
+          <span class="lang-sep">·</span>
+          <button class="lang-btn" data-lang-btn="en">EN</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- =============== HERO =============== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow" data-i18n="hero.eyebrow">Anatomische 3D-Repliken aus Ihrem CT</div>
+        <h1 class="display">
+          <span data-i18n="hero.title1">Ihr Knochen.</span><br>
+          <em data-i18n="hero.title2">Originalgetreu</em><br>
+          <span data-i18n="hero.title3">in 3D.</span>
+        </h1>
+        <p class="hero-lead" data-i18n="hero.lead">
+          Nach einem Bruch hat man nur das CT-Bild und die Erinnerung. Wir machen daraus etwas Greifbares — eine exakte, maßstabsgetreue Replik Ihres Knochens, gefertigt in Innsbruck.
+        </p>
+        <div class="hero-ctas">
+          <a href="#pricing" class="cta-btn" data-i18n="hero.cta1">Jetzt bestellen</a>
+          <a href="#process" class="cta-ghost" data-i18n="hero.cta2">So funktioniert's</a>
+        </div>
+        <div class="hero-trust">
+          <span><span class="dot"></span><span data-i18n="hero.trust1">DSGVO-konforme Datenverarbeitung</span></span>
+          <span><span class="dot"></span><span data-i18n="hero.trust2">Versand in AT &amp; DE</span></span>
+          <span><span class="dot"></span><span data-i18n="hero.trust3">Hergestellt in Österreich</span></span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-meta" data-i18n="hero.meta">FEMUR<br>SCALE 1:1<br>PLA · MATTE</div>
+        <!-- Alpine horizon backdrop -->
+        <svg class="hero-mountains" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+          <path d="M 0 120 L 0 80 L 25 55 L 45 70 L 70 40 L 95 65 L 120 30 L 145 60 L 175 25 L 205 55 L 235 35 L 265 70 L 295 45 L 325 60 L 355 30 L 380 55 L 400 45 L 400 120 Z" fill="#1A2530" opacity="0.06"/>
+          <path d="M 0 120 L 0 95 L 30 75 L 55 88 L 85 65 L 115 82 L 145 60 L 175 78 L 210 55 L 245 78 L 280 65 L 315 82 L 350 68 L 380 80 L 400 72 L 400 120 Z" fill="#1A2530" opacity="0.04"/>
+        </svg>
+        <!-- Anatomical bone illustration -->
+        <svg class="hero-bone" viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="boneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F0EEE5"/>
+              <stop offset="50%" stop-color="#D8D4C5"/>
+              <stop offset="100%" stop-color="#B0AB99"/>
+            </linearGradient>
+            <linearGradient id="boneShade" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(0,0,0,0.15)"/>
+              <stop offset="40%" stop-color="rgba(0,0,0,0)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0.2)"/>
+            </linearGradient>
+          </defs>
+          <!-- Femur shape -->
+          <path d="M 75 25
+                   Q 55 28 58 50
+                   Q 60 65 75 70
+                   L 78 90
+                   Q 70 95 72 105
+                   L 80 160
+                   Q 78 210 88 250
+                   Q 75 265 78 285
+                   Q 82 305 100 308
+                   Q 118 310 128 300
+                   Q 140 285 132 265
+                   Q 122 250 124 220
+                   L 122 160
+                   Q 130 105 122 95
+                   Q 118 88 122 75
+                   Q 142 70 145 50
+                   Q 145 28 125 25
+                   Q 110 22 100 26
+                   Q 88 22 75 25 Z"
+                fill="url(#boneGrad)" stroke="#7A7568" stroke-width="0.8"/>
+          <path d="M 75 25
+                   Q 55 28 58 50
+                   Q 60 65 75 70
+                   L 78 90
+                   Q 70 95 72 105
+                   L 80 160
+                   Q 78 210 88 250
+                   Q 75 265 78 285
+                   Q 82 305 100 308
+                   Q 118 310 128 300
+                   Q 140 285 132 265
+                   Q 122 250 124 220
+                   L 122 160
+                   Q 130 105 122 95
+                   Q 118 88 122 75
+                   Q 142 70 145 50
+                   Q 145 28 125 25
+                   Q 110 22 100 26
+                   Q 88 22 75 25 Z"
+                fill="url(#boneShade)"/>
+          <!-- Surface details / texture lines -->
+          <path d="M 90 50 Q 100 52 110 50" stroke="#7A7568" stroke-width="0.4" fill="none" opacity="0.5"/>
+          <path d="M 85 110 Q 100 112 115 110" stroke="#7A7568" stroke-width="0.4" fill="none" opacity="0.5"/>
+          <path d="M 84 150 Q 100 152 116 150" stroke="#7A7568" stroke-width="0.4" fill="none" opacity="0.5"/>
+          <path d="M 86 200 Q 100 202 114 200" stroke="#7A7568" stroke-width="0.4" fill="none" opacity="0.5"/>
+          <!-- Fracture line indicator -->
+          <path d="M 82 175 L 92 180 L 88 188 L 98 192 L 95 200 L 110 195 L 115 205"
+                stroke="#6B7F6E" stroke-width="1.2" fill="none" stroke-dasharray="0" opacity="0.85"/>
+          <!-- Small indicator dot -->
+          <circle cx="103" cy="195" r="2.5" fill="#6B7F6E"/>
+          <circle cx="103" cy="195" r="5" fill="none" stroke="#6B7F6E" stroke-width="0.6" opacity="0.5"/>
+          <!-- Annotation line -->
+          <line x1="108" y1="195" x2="170" y2="195" stroke="#6B7F6E" stroke-width="0.5" opacity="0.7"/>
+          <text x="172" y="193" font-family="Geist" font-size="6" fill="#6B7F6E" font-style="italic">fractura</text>
+          <text x="172" y="201" font-family="Geist" font-size="6" fill="#6B7F6E">distalis</text>
+        </svg>
+        <div class="visual-label serif italic" data-i18n="hero.label">Femur, Beispielanfertigung</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== PROCESS =============== -->
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="process.eyebrow">Der Ablauf</div>
+      <h2><span data-i18n="process.title1">Vier Schritte</span> <em data-i18n="process.title2">zur Replik</em></h2>
+      <p data-i18n="process.lead">Vom CT-Bild zur fertigen 3D-Replik in 7 bis 10 Werktagen. Persönlich betreut, klar dokumentiert.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3 data-i18n="step1.title">Bestellen</h3>
+        <p data-i18n="step1.desc">Knochen, Größe und Material wählen. Sichere Zahlung per Karte, PayPal oder Klarna.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3 data-i18n="step2.title">CT senden</h3>
+        <p data-i18n="step2.desc">Wir senden Ihnen einen verschlüsselten WeTransfer-Link für Ihre DICOM-Dateien.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3 data-i18n="step3.title">Segmentierung</h3>
+        <p data-i18n="step3.desc">Der gewünschte Knochen wird extrahiert und ein optimiertes 3D-Modell erstellt.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3 data-i18n="step4.title">Druck &amp; Versand</h3>
+        <p data-i18n="step4.desc">FDM-Druck in Innsbruck, sorgfältig nachbearbeitet, sicher verpackt zu Ihnen nach Hause.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== EDITORIAL / STORY =============== -->
+<section id="story">
+  <div class="wrap">
+    <div class="editorial">
+      <div class="editorial-visual">
+        <!-- Hand holding bone illustration / CT slice motif -->
+        <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="ctGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#1A2530" stop-opacity="0.05"/>
+              <stop offset="100%" stop-color="#1A2530" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="120" cy="120" r="100" fill="url(#ctGlow)"/>
+          <circle cx="120" cy="120" r="90" fill="#F0EEE5" stroke="#7A7568" stroke-width="0.5" opacity="0.4"/>
+          <!-- CT slice cross section -->
+          <ellipse cx="120" cy="120" rx="55" ry="40" fill="none" stroke="#1A2530" stroke-width="0.6" opacity="0.5"/>
+          <ellipse cx="120" cy="120" rx="45" ry="30" fill="#D8D4C5" stroke="#7A7568" stroke-width="0.8"/>
+          <ellipse cx="120" cy="120" rx="28" ry="18" fill="#B0AB99" stroke="#7A7568" stroke-width="0.4"/>
+          <ellipse cx="120" cy="120" rx="14" ry="9" fill="#6E695C" opacity="0.6"/>
+          <!-- Scan lines -->
+          <line x1="20" y1="120" x2="220" y2="120" stroke="#1A2530" stroke-width="0.3" opacity="0.3" stroke-dasharray="2,3"/>
+          <line x1="120" y1="20" x2="120" y2="220" stroke="#1A2530" stroke-width="0.3" opacity="0.3" stroke-dasharray="2,3"/>
+          <!-- Coordinate ticks -->
+          <text x="120" y="14" font-family="Geist" font-size="7" fill="#1A2530" text-anchor="middle" opacity="0.5">A</text>
+          <text x="120" y="230" font-family="Geist" font-size="7" fill="#1A2530" text-anchor="middle" opacity="0.5">P</text>
+          <text x="14" y="123" font-family="Geist" font-size="7" fill="#1A2530" text-anchor="middle" opacity="0.5">R</text>
+          <text x="226" y="123" font-family="Geist" font-size="7" fill="#1A2530" text-anchor="middle" opacity="0.5">L</text>
+          <!-- Below: small 3D rendering of result -->
+          <g transform="translate(80, 240)">
+            <path d="M 30 0 Q 20 5 22 20 L 25 35 Q 22 40 25 50 Q 28 60 38 60 Q 50 60 52 50 Q 55 40 52 35 L 55 20 Q 57 5 47 0 Q 38 -3 30 0 Z"
+                  fill="#D8D4C5" stroke="#7A7568" stroke-width="0.6"/>
+            <line x1="0" y1="65" x2="80" y2="65" stroke="#6B7F6E" stroke-width="0.4"/>
+            <text x="40" y="78" font-family="Geist" font-size="8" fill="#6B7F6E" text-anchor="middle" font-style="italic">replica</text>
+          </g>
+          <!-- Arrow connecting -->
+          <path d="M 120 215 L 120 235" stroke="#6B7F6E" stroke-width="0.8" marker-end="url(#arr)"/>
+          <defs>
+            <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M 0 0 L 6 3 L 0 6 Z" fill="#6B7F6E"/>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+      <div>
+        <div class="eyebrow" data-i18n="story.eyebrow">Warum diese Idee</div>
+        <h2><span data-i18n="story.title1">Aus Pixeln</span> <em data-i18n="story.title2">wird</em> <span data-i18n="story.title3">Materie.</span></h2>
+        <p data-i18n="story.p1">Nach über zehn Jahren in der industriellen Metall-3D-Druck-Branche und unzähligen selbstgebauten FDM-Druckern wollten wir unser Wissen für etwas Persönlicheres nutzen. Knochenwerk ist eine kleine Werkstatt in Innsbruck — zwischen Nordkette und Patscherkofel, mit derselben Präzision und Geduld, mit der man hier auch Skier baut oder Uhren repariert.</p>
+        <div class="editorial-quote" data-i18n="story.quote">
+          Eine CT-Aufnahme erzählt von einer Verletzung, aber sie fühlt sich nicht real an. Wenn man den eigenen Knochen in der Hand hält, versteht man plötzlich, was passiert ist.
+        </div>
+        <p data-i18n="story.p2">Jede Replik wird sorgfältig aus Ihren CT-Daten segmentiert, maßstabsgetreu gedruckt und in handgemachter Verpackung versendet. Kein Massenprodukt, sondern eine kleine Manufaktur in Innsbruck.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== 3D SHOWCASE =============== -->
+<section id="showcase">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="showcase.eyebrow">Beispielanfertigungen</div>
+      <h2><span data-i18n="showcase.title1">Aus echten</span> <em data-i18n="showcase.title2">CT-Daten.</em></h2>
+      <p data-i18n="showcase.lead">Drei Beispiele aus unserer Werkstatt — drehen und zoomen Sie nach Belieben.</p>
+    </div>
+    <div class="viewer-grid">
+      <div class="viewer-card">
+        <div class="viewer-canvas" data-model="cervical"></div>
+        <div class="viewer-meta">
+          <div class="viewer-name serif" data-i18n="showcase.v1.name">Halswirbel · C4</div>
+          <div class="viewer-desc" data-i18n="showcase.v1.desc">7 cm · PLA elfenbein · 0,2 mm</div>
+        </div>
+      </div>
+      <div class="viewer-card">
+        <div class="viewer-canvas" data-model="lumbar"></div>
+        <div class="viewer-meta">
+          <div class="viewer-name serif" data-i18n="showcase.v2.name">Lendenwirbel · L3</div>
+          <div class="viewer-desc" data-i18n="showcase.v2.desc">11 cm · PLA elfenbein · 0,2 mm</div>
+        </div>
+      </div>
+      <div class="viewer-card">
+        <div class="viewer-canvas" data-model="spine"></div>
+        <div class="viewer-meta">
+          <div class="viewer-name serif" data-i18n="showcase.v3.name">Brustwirbelsäule · T1–T6</div>
+          <div class="viewer-desc" data-i18n="showcase.v3.desc">24 cm · PLA elfenbein · 0,2 mm</div>
+        </div>
+      </div>
+    </div>
+    <p class="viewer-hint" data-i18n="showcase.hint">Klicken und ziehen zum Drehen · Strg + Scrollen zum Zoomen</p>
+  </div>
+</section>
+
+<!-- =============== PRICING =============== -->
+<section id="pricing" style="background: var(--bone); border-top: 0.5px solid var(--line); border-bottom: 0.5px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="pricing.eyebrow">Preise</div>
+      <h2><span data-i18n="pricing.title1">Drei Größen,</span> <em data-i18n="pricing.title2">eine Manufaktur.</em></h2>
+      <p data-i18n="pricing.lead">Alle Repliken werden maßstabsgetreu (1:1) gefertigt. Versand in AT &amp; DE inklusive.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-eyebrow" data-i18n="price1.eyebrow">Klein</div>
+        <div class="price-name serif" data-i18n="price1.name">Finger &amp; Zehen</div>
+        <div class="price-amount"><sup>€</sup>149</div>
+        <p class="price-desc" data-i18n="price1.desc">Phalangen, Mittelhand- und Mittelfußknochen, kleinere Gelenke.</p>
+        <ul class="price-meta">
+          <li data-i18n="price1.f1">Bis 10 cm Größe</li>
+          <li data-i18n="price1.f2">PLA, matt-elfenbein</li>
+          <li data-i18n="price1.f3">7 Werktage Lieferzeit</li>
+        </ul>
+        <a href="#" class="cta-btn" data-i18n="price1.cta">Auswählen</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-eyebrow" data-i18n="price2.eyebrow">Mittel · Beliebt</div>
+        <div class="price-name serif" data-i18n="price2.name">Handgelenk &amp; Sprunggelenk</div>
+        <div class="price-amount"><sup>€</sup>249</div>
+        <p class="price-desc" data-i18n="price2.desc">Radius, Ulna, Tibia, Fibula oder das vollständige Sprunggelenk.</p>
+        <ul class="price-meta">
+          <li data-i18n="price2.f1">Bis 25 cm Größe</li>
+          <li data-i18n="price2.f2">PLA oder PETG, Wunschfarbe</li>
+          <li data-i18n="price2.f3">7-10 Werktage Lieferzeit</li>
+          <li data-i18n="price2.f4">Inkl. Holz-Sockel</li>
+        </ul>
+        <a href="#" class="cta-btn" data-i18n="price2.cta">Auswählen</a>
+      </div>
+      <div class="price-card">
+        <div class="price-eyebrow" data-i18n="price3.eyebrow">Groß</div>
+        <div class="price-name serif" data-i18n="price3.name">Femur, Becken &amp; mehr</div>
+        <div class="price-amount"><sup>€</sup>399</div>
+        <p class="price-desc" data-i18n="price3.desc">Oberschenkel, Becken, Schulterblatt oder komplexere Anatomien.</p>
+        <ul class="price-meta">
+          <li data-i18n="price3.f1">Bis 50 cm Größe</li>
+          <li data-i18n="price3.f2">PLA, PETG oder TPU</li>
+          <li data-i18n="price3.f3">10-14 Werktage Lieferzeit</li>
+          <li data-i18n="price3.f4">Inkl. Holz-Sockel &amp; Plakette</li>
+        </ul>
+        <a href="#" class="cta-btn" data-i18n="price3.cta">Auswählen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== FAQ =============== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="faq.eyebrow">Häufige Fragen</div>
+      <h2><em data-i18n="faq.title1">Was Sie</em> <span data-i18n="faq.title2">wissen sollten.</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">
+          <span data-i18n="faq.q1">Wie sicher sind meine medizinischen Daten?</span>
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p data-i18n="faq.a1">Ihre DICOM-Dateien werden über einen verschlüsselten WeTransfer-Pro-Link übertragen (DSGVO-konform, Server in der EU). Nach dem Druck werden alle Daten innerhalb von 14 Tagen unwiderruflich gelöscht. Sie unterzeichnen vor der Übertragung eine klare Einwilligungserklärung.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span data-i18n="faq.q2">Ist das ein medizinisches Gerät?</span>
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p data-i18n="faq.a2">Nein. Unsere Repliken sind ausdrücklich als Andenken, Anschauungsmodell und persönliches Geschenk gedacht — nicht für die chirurgische Planung oder klinische Entscheidungen. Sie sind keine Medizinprodukte im Sinne der MDR.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span data-i18n="faq.q3">Wie genau ist die Replik?</span>
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p data-i18n="faq.a3">Die geometrische Genauigkeit hängt von der Schichtdicke Ihres CTs ab. Bei einem typischen CT mit 0,5-1 mm Schichten erreichen wir eine Maßgenauigkeit von etwa ±0,3 mm. Wir drucken standardmäßig mit 0,2 mm Schichthöhe.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span data-i18n="faq.q4">Welches CT brauche ich?</span>
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p data-i18n="faq.a4">Jedes moderne Spiral-CT mit Schichten von 1 mm oder weniger funktioniert. Sie erhalten die Aufnahmen normalerweise auf CD oder als Download von Ihrem Krankenhaus. MRT-Aufnahmen sind leider nicht geeignet — der Kontrast für Knochen ist nicht präzise genug.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span data-i18n="faq.q5">Kann ich die Farbe oder das Material wählen?</span>
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p data-i18n="faq.a5">Ja. Standard ist mattes Elfenbein-PLA, das natürlichem Knochen am nächsten kommt. Auf Wunsch fertigen wir auch in reinem Weiß, anatomischem Beige, oder als transparente Variante (Bruchlinien sichtbar). Bei den Größen Mittel und Groß ist die Materialwahl im Preis enthalten.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== FOOTER =============== -->
+<footer>
+  <div class="wrap">
+    <div class="disclaimer">
+      <strong data-i18n="footer.disclaimer.title">Wichtiger Hinweis:</strong>
+      <span data-i18n="footer.disclaimer.text">Unsere Repliken sind Andenken- und Anschauungsobjekte. Sie sind keine Medizinprodukte und nicht zur chirurgischen Planung, Diagnostik oder klinischen Entscheidungsfindung bestimmt.</span>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-brand">
+        <span class="logo-mark serif italic">K</span>
+        <span>Knochenwerk</span>
+        <span class="footer-sep">·</span>
+        <span data-i18n="footer.made">Innsbruck, Tirol</span>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:info@knochenwerk.at">info@knochenwerk.at</a>
+        <span class="footer-sep">·</span>
+        <a href="#" data-i18n="footer.imprint">Impressum</a>
+        <span class="footer-sep">·</span>
+        <a href="#" data-i18n="footer.privacy">Datenschutz</a>
+        <span class="footer-sep">·</span>
+        <a href="#" data-i18n="footer.terms">AGB</a>
+      </div>
+      <div class="footer-copy">© 2026 Knochenwerk</div>
+    </div>
+  </div>
+</footer>
+
+<!-- =============== TRANSLATIONS =============== -->
+<script>
+const translations = {
+  de: {
+    "nav.process": "So funktioniert's",
+    "nav.pricing": "Preise",
+    "nav.story": "Über uns",
+    "nav.faq": "FAQ",
+    "hero.eyebrow": "Anatomische 3D-Repliken aus Ihrem CT",
+    "hero.title1": "Ihr Knochen.",
+    "hero.title2": "Originalgetreu",
+    "hero.title3": "in 3D.",
+    "hero.lead": "Nach einem Bruch hat man nur das CT-Bild und die Erinnerung. Wir machen daraus etwas Greifbares — eine exakte, maßstabsgetreue Replik Ihres Knochens, gefertigt in Innsbruck.",
+    "hero.cta1": "Jetzt bestellen",
+    "hero.cta2": "So funktioniert's",
+    "hero.trust1": "DSGVO-konforme Datenverarbeitung",
+    "hero.trust2": "Versand in AT & DE",
+    "hero.trust3": "Hergestellt in Österreich",
+    "hero.meta": "FEMUR<br>MASSSTAB 1:1<br>PLA · MATT",
+    "hero.label": "Femur, Beispielanfertigung",
+    "process.eyebrow": "Der Ablauf",
+    "process.title1": "Vier Schritte",
+    "process.title2": "zur Replik",
+    "process.lead": "Vom CT-Bild zur fertigen 3D-Replik in 7 bis 10 Werktagen. Persönlich betreut, klar dokumentiert.",
+    "step1.title": "Bestellen",
+    "step1.desc": "Knochen, Größe und Material wählen. Sichere Zahlung per Karte, PayPal oder Klarna.",
+    "step2.title": "CT senden",
+    "step2.desc": "Wir senden Ihnen einen verschlüsselten WeTransfer-Link für Ihre DICOM-Dateien.",
+    "step3.title": "Segmentierung",
+    "step3.desc": "Der gewünschte Knochen wird extrahiert und ein optimiertes 3D-Modell erstellt.",
+    "step4.title": "Druck & Versand",
+    "step4.desc": "FDM-Druck in Innsbruck, sorgfältig nachbearbeitet, sicher verpackt zu Ihnen nach Hause.",
+    "story.eyebrow": "Warum diese Idee",
+    "story.title1": "Aus Pixeln",
+    "story.title2": "wird",
+    "story.title3": "Materie.",
+    "story.p1": "Nach über zehn Jahren in der industriellen Metall-3D-Druck-Branche und unzähligen selbstgebauten FDM-Druckern wollten wir unser Wissen für etwas Persönlicheres nutzen. Knochenwerk ist eine kleine Werkstatt in Innsbruck — zwischen Nordkette und Patscherkofel, mit derselben Präzision und Geduld, mit der man hier auch Skier baut oder Uhren repariert.",
+    "story.quote": "Eine CT-Aufnahme erzählt von einer Verletzung, aber sie fühlt sich nicht real an. Wenn man den eigenen Knochen in der Hand hält, versteht man plötzlich, was passiert ist.",
+    "story.p2": "Jede Replik wird sorgfältig aus Ihren CT-Daten segmentiert, maßstabsgetreu gedruckt und in handgemachter Verpackung versendet. Kein Massenprodukt, sondern eine kleine Manufaktur in Innsbruck.",
+    "showcase.eyebrow": "Beispielanfertigungen",
+    "showcase.title1": "Aus echten",
+    "showcase.title2": "CT-Daten.",
+    "showcase.lead": "Drei Beispiele aus unserer Werkstatt — drehen und zoomen Sie nach Belieben.",
+    "showcase.v1.name": "Halswirbel · C4",
+    "showcase.v1.desc": "7 cm · PLA elfenbein · 0,2 mm",
+    "showcase.v2.name": "Lendenwirbel · L3",
+    "showcase.v2.desc": "11 cm · PLA elfenbein · 0,2 mm",
+    "showcase.v3.name": "Brustwirbelsäule · T1–T6",
+    "showcase.v3.desc": "24 cm · PLA elfenbein · 0,2 mm",
+    "showcase.hint": "Klicken und ziehen zum Drehen · Strg + Scrollen zum Zoomen",
+    "pricing.eyebrow": "Preise",
+    "pricing.title1": "Drei Größen,",
+    "pricing.title2": "eine Manufaktur.",
+    "pricing.lead": "Alle Repliken werden maßstabsgetreu (1:1) gefertigt. Versand in AT & DE inklusive.",
+    "price1.eyebrow": "Klein",
+    "price1.name": "Finger & Zehen",
+    "price1.desc": "Phalangen, Mittelhand- und Mittelfußknochen, kleinere Gelenke.",
+    "price1.f1": "Bis 10 cm Größe",
+    "price1.f2": "PLA, matt-elfenbein",
+    "price1.f3": "7 Werktage Lieferzeit",
+    "price1.cta": "Auswählen",
+    "price2.eyebrow": "Mittel · Beliebt",
+    "price2.name": "Handgelenk & Sprunggelenk",
+    "price2.desc": "Radius, Ulna, Tibia, Fibula oder das vollständige Sprunggelenk.",
+    "price2.f1": "Bis 25 cm Größe",
+    "price2.f2": "PLA oder PETG, Wunschfarbe",
+    "price2.f3": "7-10 Werktage Lieferzeit",
+    "price2.f4": "Inkl. Holz-Sockel",
+    "price2.cta": "Auswählen",
+    "price3.eyebrow": "Groß",
+    "price3.name": "Femur, Becken & mehr",
+    "price3.desc": "Oberschenkel, Becken, Schulterblatt oder komplexere Anatomien.",
+    "price3.f1": "Bis 50 cm Größe",
+    "price3.f2": "PLA, PETG oder TPU",
+    "price3.f3": "10-14 Werktage Lieferzeit",
+    "price3.f4": "Inkl. Holz-Sockel & Plakette",
+    "price3.cta": "Auswählen",
+    "faq.eyebrow": "Häufige Fragen",
+    "faq.title1": "Was Sie",
+    "faq.title2": "wissen sollten.",
+    "faq.q1": "Wie sicher sind meine medizinischen Daten?",
+    "faq.a1": "Ihre DICOM-Dateien werden über einen verschlüsselten WeTransfer-Pro-Link übertragen (DSGVO-konform, Server in der EU). Nach dem Druck werden alle Daten innerhalb von 14 Tagen unwiderruflich gelöscht. Sie unterzeichnen vor der Übertragung eine klare Einwilligungserklärung.",
+    "faq.q2": "Ist das ein medizinisches Gerät?",
+    "faq.a2": "Nein. Unsere Repliken sind ausdrücklich als Andenken, Anschauungsmodell und persönliches Geschenk gedacht — nicht für die chirurgische Planung oder klinische Entscheidungen. Sie sind keine Medizinprodukte im Sinne der MDR.",
+    "faq.q3": "Wie genau ist die Replik?",
+    "faq.a3": "Die geometrische Genauigkeit hängt von der Schichtdicke Ihres CTs ab. Bei einem typischen CT mit 0,5-1 mm Schichten erreichen wir eine Maßgenauigkeit von etwa ±0,3 mm. Wir drucken standardmäßig mit 0,2 mm Schichthöhe.",
+    "faq.q4": "Welches CT brauche ich?",
+    "faq.a4": "Jedes moderne Spiral-CT mit Schichten von 1 mm oder weniger funktioniert. Sie erhalten die Aufnahmen normalerweise auf CD oder als Download von Ihrem Krankenhaus. MRT-Aufnahmen sind leider nicht geeignet — der Kontrast für Knochen ist nicht präzise genug.",
+    "faq.q5": "Kann ich die Farbe oder das Material wählen?",
+    "faq.a5": "Ja. Standard ist mattes Elfenbein-PLA, das natürlichem Knochen am nächsten kommt. Auf Wunsch fertigen wir auch in reinem Weiß, anatomischem Beige, oder als transparente Variante (Bruchlinien sichtbar). Bei den Größen Mittel und Groß ist die Materialwahl im Preis enthalten.",
+    "footer.disclaimer.title": "Wichtiger Hinweis:",
+    "footer.disclaimer.text": "Unsere Repliken sind Andenken- und Anschauungsobjekte. Sie sind keine Medizinprodukte und nicht zur chirurgischen Planung, Diagnostik oder klinischen Entscheidungsfindung bestimmt.",
+    "footer.imprint": "Impressum",
+    "footer.privacy": "Datenschutz",
+    "footer.terms": "AGB",
+    "footer.made": "Innsbruck, Tirol"
+  },
+  en: {
+    "nav.process": "How it works",
+    "nav.pricing": "Pricing",
+    "nav.story": "About",
+    "nav.faq": "FAQ",
+    "hero.eyebrow": "Anatomical 3D replicas from your CT scan",
+    "hero.title1": "Your bone.",
+    "hero.title2": "True to life",
+    "hero.title3": "in 3D.",
+    "hero.lead": "After a fracture, all you have is a CT image and a memory. We turn it into something tangible — an exact, life-size replica of your bone, made in Innsbruck.",
+    "hero.cta1": "Order now",
+    "hero.cta2": "How it works",
+    "hero.trust1": "GDPR-compliant data handling",
+    "hero.trust2": "Shipping in AT & DE",
+    "hero.trust3": "Made in Austria",
+    "hero.meta": "FEMUR<br>SCALE 1:1<br>PLA · MATTE",
+    "hero.label": "Femur, sample replica",
+    "process.eyebrow": "The process",
+    "process.title1": "Four steps",
+    "process.title2": "to your replica",
+    "process.lead": "From CT image to finished 3D replica in 7 to 10 business days. Personally supervised, clearly documented.",
+    "step1.title": "Order",
+    "step1.desc": "Choose bone, size and material. Secure payment via card, PayPal or Klarna.",
+    "step2.title": "Send CT",
+    "step2.desc": "We send you an encrypted WeTransfer link for your DICOM files.",
+    "step3.title": "Segmentation",
+    "step3.desc": "Your bone is extracted from the scan and an optimised 3D model is built.",
+    "step4.title": "Print & ship",
+    "step4.desc": "FDM-printed in Innsbruck, carefully finished, securely packaged to your door.",
+    "story.eyebrow": "Why this idea",
+    "story.title1": "From pixels",
+    "story.title2": "to",
+    "story.title3": "matter.",
+    "story.p1": "After more than ten years in industrial metal 3D printing and countless self-built FDM printers, we wanted to use our knowledge for something more personal. Knochenwerk is a small workshop in Innsbruck — between the Nordkette and Patscherkofel ranges, working with the same precision and patience you'd find in an alpine ski shop or a watchmaker's atelier.",
+    "story.quote": "A CT scan tells you about an injury, but it never feels real. Holding your own bone in your hand — suddenly you understand what happened.",
+    "story.p2": "Every replica is carefully segmented from your CT data, printed to scale, and shipped in handmade packaging. Not a mass product — a small workshop in Innsbruck.",
+    "showcase.eyebrow": "Sample replicas",
+    "showcase.title1": "From real",
+    "showcase.title2": "CT data.",
+    "showcase.lead": "Three examples from our workshop — rotate and zoom freely.",
+    "showcase.v1.name": "Cervical vertebra · C4",
+    "showcase.v1.desc": "7 cm · ivory PLA · 0.2 mm",
+    "showcase.v2.name": "Lumbar vertebra · L3",
+    "showcase.v2.desc": "11 cm · ivory PLA · 0.2 mm",
+    "showcase.v3.name": "Thoracic spine · T1–T6",
+    "showcase.v3.desc": "24 cm · ivory PLA · 0.2 mm",
+    "showcase.hint": "Click and drag to rotate · Ctrl + scroll to zoom",
+    "pricing.eyebrow": "Pricing",
+    "pricing.title1": "Three sizes,",
+    "pricing.title2": "one workshop.",
+    "pricing.lead": "All replicas are printed 1:1 scale. Shipping in AT & DE included.",
+    "price1.eyebrow": "Small",
+    "price1.name": "Fingers & toes",
+    "price1.desc": "Phalanges, metacarpals, metatarsals and smaller joints.",
+    "price1.f1": "Up to 10 cm",
+    "price1.f2": "PLA, matte ivory",
+    "price1.f3": "7 business days",
+    "price1.cta": "Choose",
+    "price2.eyebrow": "Medium · Popular",
+    "price2.name": "Wrist & ankle",
+    "price2.desc": "Radius, ulna, tibia, fibula or the complete ankle joint.",
+    "price2.f1": "Up to 25 cm",
+    "price2.f2": "PLA or PETG, your colour",
+    "price2.f3": "7-10 business days",
+    "price2.f4": "Wood base included",
+    "price2.cta": "Choose",
+    "price3.eyebrow": "Large",
+    "price3.name": "Femur, pelvis & more",
+    "price3.desc": "Femur, pelvis, scapula or more complex anatomies.",
+    "price3.f1": "Up to 50 cm",
+    "price3.f2": "PLA, PETG or TPU",
+    "price3.f3": "10-14 business days",
+    "price3.f4": "Wood base & plaque",
+    "price3.cta": "Choose",
+    "faq.eyebrow": "FAQ",
+    "faq.title1": "What you",
+    "faq.title2": "should know.",
+    "faq.q1": "How safe is my medical data?",
+    "faq.a1": "Your DICOM files are transferred through an encrypted WeTransfer Pro link (GDPR-compliant, EU-based servers). All data is irreversibly deleted within 14 days of completion. You sign a clear consent form before transfer.",
+    "faq.q2": "Is this a medical device?",
+    "faq.a2": "No. Our replicas are explicitly intended as keepsakes, educational models and personal gifts — not for surgical planning or clinical decisions. They are not medical devices under MDR.",
+    "faq.q3": "How accurate is the replica?",
+    "faq.a3": "Geometric accuracy depends on the slice thickness of your CT. With a typical 0.5-1 mm slice CT, we achieve roughly ±0.3 mm dimensional accuracy. We print at 0.2 mm layer height by default.",
+    "faq.q4": "What kind of CT do I need?",
+    "faq.a4": "Any modern spiral CT with slices of 1 mm or less works. You usually receive the scan on CD or as a download from your hospital. MRI scans unfortunately do not work — the bone contrast is not precise enough.",
+    "faq.q5": "Can I choose the colour or material?",
+    "faq.a5": "Yes. The default is matte ivory PLA, closest to natural bone. On request we also print in pure white, anatomical beige, or as a transparent variant (fracture lines visible). For Medium and Large sizes, material choice is included in the price.",
+    "footer.disclaimer.title": "Important notice:",
+    "footer.disclaimer.text": "Our replicas are keepsake and educational objects. They are not medical devices and are not intended for surgical planning, diagnostics or clinical decision-making.",
+    "footer.imprint": "Imprint",
+    "footer.privacy": "Privacy",
+    "footer.terms": "Terms",
+    "footer.made": "Innsbruck, Tirol"
+  }
+};
+
+function setLang(lang) {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[lang] && translations[lang][key]) {
+      el.innerHTML = translations[lang][key];
+    }
+  });
+  document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
+  });
+  try { localStorage.setItem('knochenwerk-lang', lang); } catch (e) {}
+}
+
+document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang-btn')));
+});
+
+// init: stored pref → browser lang → default de
+(function() {
+  let lang = 'de';
+  try {
+    const stored = localStorage.getItem('knochenwerk-lang');
+    if (stored && translations[stored]) lang = stored;
+    else if (navigator.language && navigator.language.startsWith('en')) lang = 'en';
+  } catch (e) {}
+  setLang(lang);
+})();
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.parentElement.classList.toggle('open');
+  });
+});
+</script>
+
+<!-- =============== 3D VIEWER (Three.js + STL) =============== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+<script>
+/* ============================================================
+   MODEL CONFIGURATION
+   ------------------------------------------------------------
+   Replace the `url` value with a path to your real STL file
+   when ready. Files should be hosted at the same domain or
+   served with proper CORS headers.
+
+   If `url` is null, a placeholder procedural model is rendered.
+   ============================================================ */
+const MODELS = {
+  cervical: { url: null, scale: 1.0, rotation: { x: 0, y: 0, z: 0 } },
+  lumbar:   { url: null, scale: 1.0, rotation: { x: 0, y: 0, z: 0 } },
+  spine:    { url: null, scale: 1.0, rotation: { x: 0, y: 0, z: 0 } }
+};
+
+// Bone material — matches the PLA ivory we print in
+const boneMaterial = new THREE.MeshPhongMaterial({
+  color: 0xE8E2D0,
+  specular: 0x222222,
+  shininess: 15,
+  flatShading: false
+});
+
+// ---------- Placeholder geometries ----------
+// Used until real STL files are supplied. Built from primitives
+// to roughly evoke vertebra anatomy: body + arch + processes.
+
+function buildCervicalVertebra() {
+  const group = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.8, 24, 16), boneMaterial);
+  body.scale.set(1.1, 0.6, 0.9);
+  group.add(body);
+  const arch = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.18, 12, 24, Math.PI), boneMaterial);
+  arch.position.set(0, 0, -0.7);
+  arch.rotation.x = Math.PI / 2;
+  group.add(arch);
+  [-1, 1].forEach(side => {
+    const tp = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), boneMaterial);
+    tp.position.set(side * 0.9, 0, -0.3);
+    tp.scale.set(1.1, 0.7, 0.8);
+    group.add(tp);
+  });
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 12), boneMaterial);
+  sp.position.set(0, 0, -1.15);
+  sp.scale.set(0.7, 0.5, 1.2);
+  group.add(sp);
+  [-1, 1].forEach(side => {
+    [-0.55, 0.55].forEach(yPos => {
+      const ap = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), boneMaterial);
+      ap.position.set(side * 0.7, yPos, -0.6);
+      group.add(ap);
+    });
+  });
+  return group;
+}
+
+function buildLumbarVertebra() {
+  const group = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.SphereGeometry(1.0, 32, 20), boneMaterial);
+  body.scale.set(1.4, 0.85, 1.0);
+  group.add(body);
+  [-1, 1].forEach(side => {
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.5, 12), boneMaterial);
+    ped.position.set(side * 0.7, 0, -0.7);
+    ped.rotation.x = Math.PI / 2;
+    group.add(ped);
+  });
+  const arch = new THREE.Mesh(new THREE.TorusGeometry(0.65, 0.22, 12, 24, Math.PI), boneMaterial);
+  arch.position.set(0, 0, -0.95);
+  arch.rotation.x = Math.PI / 2;
+  group.add(arch);
+  [-1, 1].forEach(side => {
+    const tp = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 12), boneMaterial);
+    tp.position.set(side * 1.4, 0, -0.5);
+    tp.scale.set(1.6, 0.5, 0.7);
+    group.add(tp);
+  });
+  const sp = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.5, 0.8), boneMaterial);
+  sp.position.set(0, 0, -1.5);
+  group.add(sp);
+  [-1, 1].forEach(side => {
+    [-0.6, 0.6].forEach(yPos => {
+      const ap = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), boneMaterial);
+      ap.position.set(side * 0.55, yPos, -0.85);
+      group.add(ap);
+    });
+  });
+  return group;
+}
+
+function buildSpineSegment() {
+  const group = new THREE.Group();
+  for (let i = 0; i < 6; i++) {
+    const v = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.65, 20, 14), boneMaterial);
+    body.scale.set(1.1, 0.5, 0.85);
+    v.add(body);
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.14, 10, 16, Math.PI), boneMaterial);
+    arch.position.set(0, 0, -0.55);
+    arch.rotation.x = Math.PI / 2;
+    v.add(arch);
+    [-1, 1].forEach(side => {
+      const tp = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), boneMaterial);
+      tp.position.set(side * 0.75, 0, -0.3);
+      tp.scale.set(1.1, 0.6, 0.7);
+      v.add(tp);
+    });
+    const sp = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.35, 0.6), boneMaterial);
+    sp.position.set(0, -0.1, -0.95);
+    sp.rotation.x = -0.35;
+    v.add(sp);
+    v.position.y = (i - 2.5) * 0.85;
+    v.position.z = Math.pow((i - 2.5) * 0.18, 2) * 0.3;
+    v.rotation.x = (i - 2.5) * 0.04;
+    group.add(v);
+    if (i < 5) {
+      const disc = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.55, 0.55, 0.18, 20),
+        new THREE.MeshPhongMaterial({ color: 0xC8BFA8, shininess: 5 })
+      );
+      disc.position.copy(v.position);
+      disc.position.y += 0.42;
+      disc.scale.set(1.1, 1, 0.85);
+      group.add(disc);
+    }
+  }
+  group.scale.set(0.6, 0.6, 0.6);
+  return group;
+}
+
+const PLACEHOLDERS = {
+  cervical: buildCervicalVertebra,
+  lumbar: buildLumbarVertebra,
+  spine: buildSpineSegment
+};
+
+// ---------- Viewer factory ----------
+function createViewer(container, modelKey) {
+  const config = MODELS[modelKey];
+  if (!config) return;
+
+  const loadingEl = document.createElement('div');
+  loadingEl.className = 'viewer-loading';
+  loadingEl.textContent = '·';
+  container.appendChild(loadingEl);
+
+  const scene = new THREE.Scene();
+  const width = container.clientWidth;
+  const height = container.clientHeight;
+
+  const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
+  camera.position.set(0, 0, 6);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+  container.appendChild(renderer.domElement);
+
+  // Three-point lighting
+  const ambient = new THREE.AmbientLight(0xffffff, 0.4);
+  scene.add(ambient);
+  const key = new THREE.DirectionalLight(0xffffff, 0.9);
+  key.position.set(3, 4, 5);
+  scene.add(key);
+  const fill = new THREE.DirectionalLight(0xE8E2D0, 0.35);
+  fill.position.set(-3, 1, 2);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight(0x6B7F6E, 0.25);
+  rim.position.set(0, -3, -4);
+  scene.add(rim);
+
+  const modelHolder = new THREE.Group();
+  scene.add(modelHolder);
+
+  function fitModel(obj) {
+    const box = new THREE.Box3().setFromObject(obj);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    obj.position.sub(center);
+    const maxDim = Math.max(size.x, size.y, size.z);
+    if (maxDim > 0) {
+      const scale = 2.6 / maxDim;
+      obj.scale.multiplyScalar(scale * config.scale);
+    }
+    obj.rotation.x = config.rotation.x;
+    obj.rotation.y = config.rotation.y;
+    obj.rotation.z = config.rotation.z;
+  }
+
+  function loadPlaceholder() {
+    const obj = PLACEHOLDERS[modelKey]();
+    fitModel(obj);
+    modelHolder.add(obj);
+    loadingEl.style.display = 'none';
+  }
+
+  function loadSTL(url) {
+    const loader = new THREE.STLLoader();
+    loader.load(url, (geometry) => {
+      geometry.computeVertexNormals();
+      const mesh = new THREE.Mesh(geometry, boneMaterial);
+      fitModel(mesh);
+      modelHolder.add(mesh);
+      loadingEl.style.display = 'none';
+    }, undefined, (err) => {
+      console.warn('STL load failed for ' + modelKey + ', using placeholder', err);
+      loadPlaceholder();
+    });
+  }
+
+  if (config.url) loadSTL(config.url); else loadPlaceholder();
+
+  // ---------- Custom orbit controls ----------
+  let isDragging = false;
+  let lastX = 0, lastY = 0;
+  let rotX = 0.15, rotY = 0;
+  let autoRotate = true;
+  let zoom = 6;
+
+  function onPointerDown(e) {
+    isDragging = true;
+    autoRotate = false;
+    const p = e.touches ? e.touches[0] : e;
+    lastX = p.clientX;
+    lastY = p.clientY;
+  }
+  function onPointerMove(e) {
+    if (!isDragging) return;
+    if (e.cancelable) e.preventDefault();
+    const p = e.touches ? e.touches[0] : e;
+    const dx = p.clientX - lastX;
+    const dy = p.clientY - lastY;
+    rotY += dx * 0.01;
+    rotX += dy * 0.01;
+    rotX = Math.max(-Math.PI / 2 + 0.1, Math.min(Math.PI / 2 - 0.1, rotX));
+    lastX = p.clientX;
+    lastY = p.clientY;
+  }
+  function onPointerUp() { isDragging = false; }
+  function onWheel(e) {
+    // Only zoom when Ctrl (Windows/Linux) or Meta/Cmd (Mac) is held.
+    // Otherwise let the page scroll naturally.
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    zoom += e.deltaY * 0.005;
+    zoom = Math.max(3.5, Math.min(10, zoom));
+  }
+
+  container.addEventListener('mousedown', onPointerDown);
+  window.addEventListener('mousemove', onPointerMove);
+  window.addEventListener('mouseup', onPointerUp);
+  container.addEventListener('touchstart', onPointerDown, { passive: true });
+  container.addEventListener('touchmove', onPointerMove, { passive: false });
+  container.addEventListener('touchend', onPointerUp);
+  container.addEventListener('wheel', onWheel, { passive: false });
+
+  function resize() {
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    if (w === 0 || h === 0) return;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  }
+  window.addEventListener('resize', resize);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (autoRotate) rotY += 0.004;
+    modelHolder.rotation.x = rotX;
+    modelHolder.rotation.y = rotY;
+    camera.position.z = zoom;
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+// ---------- Lazy init via IntersectionObserver ----------
+const showcase = document.querySelectorAll('.viewer-canvas');
+if (showcase.length && 'IntersectionObserver' in window) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const key = el.getAttribute('data-model');
+        createViewer(el, key);
+        obs.unobserve(el);
+      }
+    });
+  }, { rootMargin: '100px' });
+  showcase.forEach(el => obs.observe(el));
+} else {
+  showcase.forEach(el => createViewer(el, el.getAttribute('data-model')));
+}
+</script>
+
+</body>
+</html>
