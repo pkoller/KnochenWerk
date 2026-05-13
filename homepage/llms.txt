@@ -1,0 +1,36 @@
+# Knochenwerk
+
+> Maßstabsgetreue 3D-gedruckte Knochenrepliken aus medizinischen CT-Aufnahmen. Gegründet in Innsbruck, Österreich.
+
+Knochenwerk ist ein österreichisches Einzelunternehmen, das personalisierte anatomische 3D-Repliken aus den CT-Daten von Kunden fertigt. Die Repliken dienen als Andenken, Anschauungsobjekte oder persönliche Geschenke — nicht als Medizinprodukte.
+
+## Angebot
+
+- **Klein** (z.B. Finger oder Zehe, bis 5 cm): € 95
+- **Mittel** (z.B. Wirbel, Rippe oder Schlüsselbein, bis 15 cm): € 145
+- **Groß** (z.B. Handgelenk, Schulter oder Knie, bis 25 cm): € 220
+
+Material: PETG, weiß oder Wunschfarbe. Feine Segmentierung inklusive. Versand in AT & DE inklusive. Lieferzeit 7–10 Werktage.
+
+## Bestellprozess
+
+1. Paket auswählen und Anfrage über knochenwerk.at stellen
+2. CT-Daten (DICOM) sicher hochladen
+3. Prüfung der Daten und Auftragsbestätigung
+4. Bezahlung per SEPA-Überweisung
+5. Druck in Innsbruck, Versand nach Hause
+
+Bezahlung erst nach Prüfung der CT-Daten und Auftragsbestätigung. Kein Widerrufsrecht (individuell angefertigte Produkte, § 18 FAGG).
+
+## Kontakt
+
+- Website: https://knochenwerk.at
+- E-Mail: info@knochenwerk.at
+- Telefon: +43 664 1103661
+- Adresse: Blasius-Hueber-Straße 16, 6020 Innsbruck, Österreich
+
+## Rechtliches
+
+- Impressum: https://knochenwerk.at/impressum.html
+- Datenschutz: https://knochenwerk.at/datenschutz.html
+- AGB: https://knochenwerk.at/agb.html
