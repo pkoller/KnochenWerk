@@ -1710,21 +1710,28 @@ function createViewer(container, modelKey) {
     return Math.sqrt(dx * dx + dy * dy);
   }
 
+  function resetSingleTouch(t) {
+    touchStartX = lastX = t.clientX;
+    touchStartY = lastY = t.clientY;
+    touchIntent = null;
+    isDragging = false;
+  }
+
   function onTouchStart(e) {
     autoRotate = false;
     if (e.touches.length === 2) {
       touchIntent = 'pinch';
+      isDragging = false;
       pinchDist0 = pinchDistance(e);
-    } else {
-      const t = e.touches[0];
-      touchStartX = lastX = t.clientX;
-      touchStartY = lastY = t.clientY;
-      touchIntent = null;
+    } else if (e.touches.length === 1) {
+      resetSingleTouch(e.touches[0]);
     }
   }
   function onTouchMove(e) {
     if (e.touches.length === 2) {
-      // Pinch to zoom
+      // Pinch to zoom — force pinch mode in case touchstart was missed
+      touchIntent = 'pinch';
+      isDragging = false;
       if (e.cancelable) e.preventDefault();
       const dist = pinchDistance(e);
       zoom -= (dist - pinchDist0) * 0.015;
@@ -1732,7 +1739,7 @@ function createViewer(container, modelKey) {
       pinchDist0 = dist;
       return;
     }
-    if (e.touches.length !== 1) return;
+    if (e.touches.length !== 1 || touchIntent === 'pinch') return;
     const t = e.touches[0];
     if (touchIntent === null) {
       const dx = Math.abs(t.clientX - touchStartX);
@@ -1748,7 +1755,11 @@ function createViewer(container, modelKey) {
     lastX = t.clientX;
     lastY = t.clientY;
   }
-  function onTouchEnd() { isDragging = false; touchIntent = null; }
+  function onTouchEnd(e) {
+    // Transitioning from pinch back to single finger — re-anchor to avoid jump
+    if (e.touches.length === 1) resetSingleTouch(e.touches[0]);
+    else { isDragging = false; touchIntent = null; }
+  }
 
   function onWheel(e) {
     // Only zoom when Ctrl (Windows/Linux) or Meta/Cmd (Mac) is held.
