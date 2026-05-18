@@ -1700,16 +1700,38 @@ function createViewer(container, modelKey) {
   }
   function onPointerUp() { isDragging = false; }
 
-  // Touch handlers — horizontal swipe rotates, vertical swipe scrolls page
+  // Touch handlers — horizontal swipe rotates, vertical swipe scrolls, pinch zooms
   let touchStartX = 0, touchStartY = 0, touchIntent = null;
+  let pinchDist0 = 0;
+
+  function pinchDistance(e) {
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
   function onTouchStart(e) {
-    const t = e.touches[0];
-    touchStartX = lastX = t.clientX;
-    touchStartY = lastY = t.clientY;
-    touchIntent = null;
     autoRotate = false;
+    if (e.touches.length === 2) {
+      touchIntent = 'pinch';
+      pinchDist0 = pinchDistance(e);
+    } else {
+      const t = e.touches[0];
+      touchStartX = lastX = t.clientX;
+      touchStartY = lastY = t.clientY;
+      touchIntent = null;
+    }
   }
   function onTouchMove(e) {
+    if (e.touches.length === 2) {
+      // Pinch to zoom
+      if (e.cancelable) e.preventDefault();
+      const dist = pinchDistance(e);
+      zoom -= (dist - pinchDist0) * 0.015;
+      zoom = Math.max(3.5, Math.min(10, zoom));
+      pinchDist0 = dist;
+      return;
+    }
     if (e.touches.length !== 1) return;
     const t = e.touches[0];
     if (touchIntent === null) {
