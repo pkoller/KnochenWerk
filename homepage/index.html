@@ -691,7 +691,7 @@
     aspect-ratio: 1 / 1;
     position: relative;
     cursor: grab;
-    touch-action: none;
+    touch-action: pan-y;
   }
   .viewer-canvas:active { cursor: grabbing; }
   .viewer-canvas canvas { display: block; width: 100% !important; height: 100% !important; }
@@ -1681,26 +1681,53 @@ function createViewer(container, modelKey) {
   let autoRotate = true;
   let zoom = 6;
 
+  // Mouse handlers
   function onPointerDown(e) {
     isDragging = true;
     autoRotate = false;
-    const p = e.touches ? e.touches[0] : e;
-    lastX = p.clientX;
-    lastY = p.clientY;
+    lastX = e.clientX;
+    lastY = e.clientY;
   }
   function onPointerMove(e) {
     if (!isDragging) return;
-    if (e.cancelable) e.preventDefault();
-    const p = e.touches ? e.touches[0] : e;
-    const dx = p.clientX - lastX;
-    const dy = p.clientY - lastY;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
     rotY += dx * 0.01;
     rotX += dy * 0.01;
     rotX = Math.max(-Math.PI / 2 + 0.1, Math.min(Math.PI / 2 - 0.1, rotX));
-    lastX = p.clientX;
-    lastY = p.clientY;
+    lastX = e.clientX;
+    lastY = e.clientY;
   }
   function onPointerUp() { isDragging = false; }
+
+  // Touch handlers — horizontal swipe rotates, vertical swipe scrolls page
+  let touchStartX = 0, touchStartY = 0, touchIntent = null;
+  function onTouchStart(e) {
+    const t = e.touches[0];
+    touchStartX = lastX = t.clientX;
+    touchStartY = lastY = t.clientY;
+    touchIntent = null;
+    autoRotate = false;
+  }
+  function onTouchMove(e) {
+    if (e.touches.length !== 1) return;
+    const t = e.touches[0];
+    if (touchIntent === null) {
+      const dx = Math.abs(t.clientX - touchStartX);
+      const dy = Math.abs(t.clientY - touchStartY);
+      if (dx > 4 || dy > 4) touchIntent = dx >= dy ? 'rotate' : 'scroll';
+    }
+    if (touchIntent !== 'rotate') return; // let browser scroll
+    if (e.cancelable) e.preventDefault();
+    isDragging = true;
+    rotY += (t.clientX - lastX) * 0.01;
+    rotX += (t.clientY - lastY) * 0.01;
+    rotX = Math.max(-Math.PI / 2 + 0.1, Math.min(Math.PI / 2 - 0.1, rotX));
+    lastX = t.clientX;
+    lastY = t.clientY;
+  }
+  function onTouchEnd() { isDragging = false; touchIntent = null; }
+
   function onWheel(e) {
     // Only zoom when Ctrl (Windows/Linux) or Meta/Cmd (Mac) is held.
     // Otherwise let the page scroll naturally.
@@ -1713,9 +1740,9 @@ function createViewer(container, modelKey) {
   container.addEventListener('mousedown', onPointerDown);
   window.addEventListener('mousemove', onPointerMove);
   window.addEventListener('mouseup', onPointerUp);
-  container.addEventListener('touchstart', onPointerDown, { passive: true });
-  container.addEventListener('touchmove', onPointerMove, { passive: false });
-  container.addEventListener('touchend', onPointerUp);
+  container.addEventListener('touchstart', onTouchStart, { passive: true });
+  container.addEventListener('touchmove', onTouchMove, { passive: false });
+  container.addEventListener('touchend', onTouchEnd, { passive: true });
   container.addEventListener('wheel', onWheel, { passive: false });
 
   function resize() {
