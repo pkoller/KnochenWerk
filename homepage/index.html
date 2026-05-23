@@ -11,14 +11,16 @@
 <meta property="og:url" content="https://knochenwerk.at/">
 <meta property="og:title" content="Knochenwerk — Ihr Knochen, originalgetreu in 3D">
 <meta property="og:description" content="Aus Ihren CT-Aufnahmen fertigen wir eine exakte 3D-Replik Ihres Knochens. Ab €95. Versand in AT & DE inklusive.">
-<meta property="og:image" content="https://knochenwerk.at/assets/on printbed.jpg">
+<meta property="og:image" content="https://knochenwerk.at/assets/on-printbed.jpg">
 <meta property="og:locale" content="de_AT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Knochenwerk — Ihr Knochen, originalgetreu in 3D">
 <meta name="twitter:description" content="Aus Ihren CT-Aufnahmen fertigen wir eine exakte 3D-Replik Ihres Knochens. Ab €95.">
-<meta name="twitter:image" content="https://knochenwerk.at/assets/on printbed.jpg">
+<meta name="twitter:image" content="https://knochenwerk.at/assets/on-printbed.jpg">
 <!-- Canonical -->
 <link rel="canonical" href="https://knochenwerk.at/">
+<!-- Preload LCP image -->
+<link rel="preload" as="image" href="assets/on-printbed.webp" type="image/webp">
 <!-- Apple touch icon -->
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231A2530'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-style='italic' fill='%23F5F3ED' text-anchor='middle'%3Ek%3C/text%3E%3C/svg%3E">
 <!-- JSON-LD Structured Data -->
@@ -923,7 +925,10 @@
       </div>
       <div class="hero-visual">
         <div class="visual-meta" data-i18n="hero.meta">WIRBEL L1<br>MASSSTAB 1:1<br>PETG · WEISS</div>
-        <img src="assets/on printbed.jpg" alt="L1 Wirbel auf dem Druckbett" class="hero-photo">
+        <picture>
+          <source srcset="assets/on-printbed.webp" type="image/webp">
+          <img src="assets/on-printbed.jpg" alt="L1 Wirbel auf dem Druckbett" class="hero-photo" width="1600" height="900" fetchpriority="high">
+        </picture>
         <div class="visual-label serif italic" data-i18n="hero.label">L1, frisch vom Druckbett</div>
       </div>
     </div>
@@ -971,7 +976,10 @@
   <div class="wrap">
     <div class="editorial">
       <div class="editorial-visual">
-        <img src="assets/L1 in hand white.jpg" alt="L1 Wirbel in der Hand" class="editorial-photo">
+        <picture>
+          <source srcset="assets/L1-in-hand-white.webp" type="image/webp">
+          <img src="assets/L1-in-hand-white.jpg" alt="L1 Wirbel in der Hand" class="editorial-photo" width="835" height="1200" loading="lazy">
+        </picture>
       </div>
       <div>
         <div class="eyebrow" data-i18n="story.eyebrow">Warum diese Idee</div>
