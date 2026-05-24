@@ -855,6 +855,65 @@
     .footer-bottom { flex-direction: column; align-items: flex-start; }
   }
 
+  /* ===== Workflow Visualization ===== */
+  .wf-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .wf-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .wf-frame {
+    width: 100%;
+    border-radius: 3px;
+    overflow: hidden;
+    border: 0.5px solid var(--line);
+  }
+  .wf-frame svg { display: block; width: 100%; height: auto; }
+  .wf-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .wf-num-ring {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .wf-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    text-align: center;
+  }
+  .wf-connector {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 95px;
+  }
+  .wf-connector svg { width: 36px; height: 18px; }
+  @media (max-width: 720px) {
+    .wf-row { flex-direction: column; align-items: center; }
+    .wf-card { width: 100%; max-width: 300px; }
+    .wf-connector { padding-top: 0; transform: rotate(90deg); }
+  }
+
   /* ===== Animations ===== */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
@@ -990,6 +1049,125 @@
         </div>
         <p data-i18n="story.p2">Nach über zehn Jahren in der industriellen Metall-3D-Druck-Branche war das Wissen da. Was fehlte, war der Anstoß mein Wissen richtig einzusetzen. Knochenwerk ist eine kleine Werkstatt in Innsbruck — gegründet aus eigener Erfahrung.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== WORKFLOW VISUAL =============== -->
+<section id="workflow" style="background:var(--bone);border-top:0.5px solid var(--line);border-bottom:0.5px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="workflow.eyebrow">Vom Scan zur Replik</div>
+      <h2><span data-i18n="workflow.title1">Drei Schritte</span> <em data-i18n="workflow.title2">zum Greifbaren.</em></h2>
+    </div>
+    <div class="wf-row">
+
+      <!-- 1 · CT-Daten -->
+      <div class="wf-card">
+        <div class="wf-frame">
+          <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="260" fill="#1A2530"/>
+            <text x="10" y="18" font-family="monospace" font-size="7" fill="#4D5763">CT · 0.5mm</text>
+            <text x="10" y="27" font-family="monospace" font-size="7" fill="#4D5763">AP · 1:1</text>
+            <text x="138" y="18" font-family="monospace" font-size="7" fill="#4D5763">Knie · re.</text>
+            <rect x="83" y="18" width="34" height="76" rx="8" fill="none" stroke="#B8B4A8" stroke-width="2"/>
+            <ellipse cx="87" cy="108" rx="28" ry="22" fill="none" stroke="#B8B4A8" stroke-width="2"/>
+            <ellipse cx="113" cy="108" rx="28" ry="22" fill="none" stroke="#B8B4A8" stroke-width="2"/>
+            <rect x="59" y="136" width="88" height="16" rx="4" fill="none" stroke="#B8B4A8" stroke-width="2"/>
+            <rect x="81" y="152" width="38" height="82" rx="9" fill="none" stroke="#B8B4A8" stroke-width="2"/>
+            <rect x="151" y="148" width="13" height="72" rx="6" fill="none" stroke="#5A5648" stroke-width="1.5"/>
+            <line x1="0" y1="112" x2="200" y2="112" stroke="rgba(255,255,255,0.03)" stroke-width="2"/>
+            <text x="10" y="253" font-family="monospace" font-size="6" fill="#4D5763">110cm</text>
+            <text x="156" y="253" font-family="monospace" font-size="6" fill="#4D5763">180</text>
+          </svg>
+        </div>
+        <div class="wf-meta">
+          <div class="wf-num-ring">1</div>
+          <div class="wf-label" data-i18n="workflow.step1">CT-Daten<br>Ihres Körpers</div>
+        </div>
+      </div>
+
+      <!-- connector -->
+      <div class="wf-connector">
+        <svg viewBox="0 0 36 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 9 H28 M22 3.5 L30 9 L22 14.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- 2 · 3D-Modell -->
+      <div class="wf-card">
+        <div class="wf-frame">
+          <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="wf-mesh" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
+                <path d="M14 0 L0 0 0 14" fill="none" stroke="#6B7F6E" stroke-width="0.7"/>
+              </pattern>
+              <clipPath id="wf-bone-clip">
+                <rect x="83" y="18" width="34" height="76" rx="8"/>
+                <ellipse cx="87" cy="108" rx="28" ry="22"/>
+                <ellipse cx="113" cy="108" rx="28" ry="22"/>
+                <rect x="59" y="136" width="88" height="16" rx="4"/>
+                <rect x="81" y="152" width="38" height="82" rx="9"/>
+                <rect x="151" y="148" width="13" height="72" rx="6"/>
+              </clipPath>
+            </defs>
+            <rect width="200" height="260" fill="#F5F3ED"/>
+            <rect width="200" height="260" fill="url(#wf-mesh)" clip-path="url(#wf-bone-clip)"/>
+            <rect x="83" y="18" width="34" height="76" rx="8" fill="none" stroke="#1A2530" stroke-width="1.5"/>
+            <ellipse cx="87" cy="108" rx="28" ry="22" fill="none" stroke="#1A2530" stroke-width="1.5"/>
+            <ellipse cx="113" cy="108" rx="28" ry="22" fill="none" stroke="#1A2530" stroke-width="1.5"/>
+            <rect x="59" y="136" width="88" height="16" rx="4" fill="none" stroke="#1A2530" stroke-width="1.5"/>
+            <rect x="81" y="152" width="38" height="82" rx="9" fill="none" stroke="#1A2530" stroke-width="1.5"/>
+            <rect x="151" y="148" width="13" height="72" rx="6" fill="none" stroke="#1A2530" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="wf-meta">
+          <div class="wf-num-ring">2</div>
+          <div class="wf-label" data-i18n="workflow.step2">Präzise<br>3D-Replik</div>
+        </div>
+      </div>
+
+      <!-- connector -->
+      <div class="wf-connector">
+        <svg viewBox="0 0 36 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 9 H28 M22 3.5 L30 9 L22 14.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- 3 · Fertige Replik -->
+      <div class="wf-card">
+        <div class="wf-frame">
+          <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="wf-bone-grad" cx="90" cy="60" r="145" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F8F6F0"/>
+                <stop offset="45%" stop-color="#ECEAE2"/>
+                <stop offset="100%" stop-color="#C8C4B6"/>
+              </radialGradient>
+              <radialGradient id="wf-fib-grad" cx="154" cy="150" r="80" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F0EDE6"/>
+                <stop offset="100%" stop-color="#C4C0B2"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="260" fill="#F5F3ED"/>
+            <ellipse cx="100" cy="248" rx="60" ry="9" fill="rgba(26,37,48,0.10)"/>
+            <ellipse cx="100" cy="243" rx="55" ry="9" fill="#1A2530"/>
+            <rect x="151" y="148" width="13" height="72" rx="6" fill="url(#wf-fib-grad)" stroke="#C4C0B4" stroke-width="1"/>
+            <rect x="81" y="152" width="38" height="82" rx="9" fill="url(#wf-bone-grad)" stroke="#C4C0B4" stroke-width="1"/>
+            <rect x="59" y="136" width="88" height="16" rx="4" fill="url(#wf-bone-grad)" stroke="#C4C0B4" stroke-width="1"/>
+            <ellipse cx="87" cy="108" rx="28" ry="22" fill="url(#wf-bone-grad)" stroke="#C4C0B4" stroke-width="1"/>
+            <ellipse cx="113" cy="108" rx="28" ry="22" fill="url(#wf-bone-grad)" stroke="#C4C0B4" stroke-width="1"/>
+            <rect x="83" y="18" width="34" height="76" rx="8" fill="url(#wf-bone-grad)" stroke="#C4C0B4" stroke-width="1"/>
+            <rect x="88" y="25" width="9" height="42" rx="4" fill="rgba(255,255,255,0.38)"/>
+            <ellipse cx="91" cy="100" rx="6" ry="8" fill="rgba(255,255,255,0.24)"/>
+          </svg>
+        </div>
+        <div class="wf-meta">
+          <div class="wf-num-ring">3</div>
+          <div class="wf-label" data-i18n="workflow.step3">Dein persönliches<br>Erinnerungsstück</div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -1277,7 +1455,13 @@ const translations = {
     "order.submit": "Anfrage absenden",
     "order.filenote": "Nach Ihrer Anfrage erhalten Sie einen Link zum Hochladen Ihrer CT-Daten. Bezahlung erst nach Prüfung der Daten und Auftragsbestätigung.",
     "order.success.title": "Anfrage erhalten!",
-    "order.success.text": "Wir melden uns innerhalb von 1–2 Werktagen bei Ihnen."
+    "order.success.text": "Wir melden uns innerhalb von 1–2 Werktagen bei Ihnen.",
+    "workflow.eyebrow": "Vom Scan zur Replik",
+    "workflow.title1": "Drei Schritte",
+    "workflow.title2": "zum Greifbaren.",
+    "workflow.step1": "CT-Daten<br>Ihres Körpers",
+    "workflow.step2": "Präzise<br>3D-Replik",
+    "workflow.step3": "Dein persönliches<br>Erinnerungsstück"
   },
   en: {
     "nav.process": "How it works",
@@ -1380,7 +1564,13 @@ const translations = {
     "order.submit": "Send enquiry",
     "order.filenote": "After your enquiry you will receive a link to upload your CT data. Payment only after review and order confirmation.",
     "order.success.title": "Enquiry received!",
-    "order.success.text": "We will get back to you within 1–2 business days."
+    "order.success.text": "We will get back to you within 1–2 business days.",
+    "workflow.eyebrow": "From scan to replica",
+    "workflow.title1": "Three steps",
+    "workflow.title2": "to something tangible.",
+    "workflow.step1": "CT data<br>of your body",
+    "workflow.step2": "Precise<br>3D replica",
+    "workflow.step3": "Your personal<br>keepsake"
   }
 };
 
