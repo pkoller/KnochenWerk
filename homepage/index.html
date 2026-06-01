@@ -896,6 +896,21 @@
     line-height: 1.75;
     text-align: center;
   }
+  .wf-step-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .wf-step-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    text-align: center;
+    max-width: 220px;
+  }
   .wf-connector {
     flex: 0 0 auto;
     display: flex;
@@ -989,37 +1004,6 @@
   </div>
 </section>
 
-<!-- =============== PROCESS =============== -->
-<section id="process" class="process">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow" data-i18n="process.eyebrow">Der Ablauf</div>
-      <h2><span data-i18n="process.title1">Drei Schritte</span> <em data-i18n="process.title2">zur Replik</em></h2>
-      <p data-i18n="process.lead">Vom CT-Bild zur fertigen 3D-Replik in 7 bis 10 Werktagen. Persönlich betreut, klar dokumentiert.</p>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h3 data-i18n="step1.title">Anfragen & CT senden</h3>
-        <p data-i18n="step1.desc">Paket auswählen, Anfrage stellen und CT-Daten sicher hochladen. Bezahlung erst nach Prüfung und Auftragsbestätigung.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h3 data-i18n="step2.title">Segmentierung</h3>
-        <p data-i18n="step2.desc">Der gewünschte Knochen wird extrahiert und ein optimiertes 3D-Modell erstellt.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h3 data-i18n="step3.title">Druck &amp; Versand</h3>
-        <p data-i18n="step3.desc">FDM-Druck in Innsbruck, sorgfältig nachbearbeitet, sicher verpackt zu Ihnen nach Hause.</p>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:40px">
-      <a href="#pricing" class="cta-btn" data-i18n="process.cta">Jetzt Replik anfragen</a>
-    </div>
-  </div>
-</section>
-
 <!-- =============== EDITORIAL / STORY =============== -->
 <section id="story">
   <div class="wrap">
@@ -1043,12 +1027,13 @@
   </div>
 </section>
 
-<!-- =============== WORKFLOW VISUAL =============== -->
-<section id="workflow" style="background:var(--bone);border-top:0.5px solid var(--line);border-bottom:0.5px solid var(--line);">
+<!-- =============== PROCESS =============== -->
+<section id="process" class="process">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow" data-i18n="workflow.eyebrow">Vom Scan zur Replik</div>
-      <h2><span data-i18n="workflow.title1">Drei Schritte</span> <em data-i18n="workflow.title2">zum Greifbaren.</em></h2>
+      <div class="eyebrow" data-i18n="process.eyebrow">Der Ablauf</div>
+      <h2><span data-i18n="process.title1">Drei Schritte</span> <em data-i18n="process.title2">zur Replik</em></h2>
+      <p data-i18n="process.lead">Vom CT-Bild zur fertigen 3D-Replik in 7 bis 10 Werktagen. Persönlich betreut, klar dokumentiert.</p>
     </div>
     <div class="wf-row">
 
@@ -1073,7 +1058,8 @@
         </div>
         <div class="wf-meta">
           <div class="wf-num-ring">1</div>
-          <div class="wf-label" data-i18n="workflow.step1">CT-Daten<br>Ihres Körpers</div>
+          <h3 class="wf-step-title" data-i18n="step1.title">Anfragen & CT senden</h3>
+          <p class="wf-step-desc" data-i18n="step1.desc">Paket auswählen, Anfrage stellen und CT-Daten sicher hochladen. Bezahlung erst nach Prüfung und Auftragsbestätigung.</p>
         </div>
       </div>
 
@@ -1113,7 +1099,8 @@
         </div>
         <div class="wf-meta">
           <div class="wf-num-ring">2</div>
-          <div class="wf-label" data-i18n="workflow.step2">Präzise<br>3D-Replik</div>
+          <h3 class="wf-step-title" data-i18n="step2.title">Segmentierung</h3>
+          <p class="wf-step-desc" data-i18n="step2.desc">Der gewünschte Knochen wird extrahiert und ein optimiertes 3D-Modell erstellt.</p>
         </div>
       </div>
 
@@ -1154,10 +1141,14 @@
         </div>
         <div class="wf-meta">
           <div class="wf-num-ring">3</div>
-          <div class="wf-label" data-i18n="workflow.step3">Dein persönliches<br>Erinnerungsstück</div>
+          <h3 class="wf-step-title" data-i18n="step3.title">Druck & Versand</h3>
+          <p class="wf-step-desc" data-i18n="step3.desc">FDM-Druck in Innsbruck, sorgfältig nachbearbeitet, sicher verpackt zu Ihnen nach Hause.</p>
         </div>
       </div>
 
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a href="#pricing" class="cta-btn" data-i18n="process.cta">Jetzt Replik anfragen</a>
     </div>
   </div>
 </section>
