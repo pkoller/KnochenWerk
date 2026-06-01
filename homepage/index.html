@@ -869,7 +869,7 @@
     overflow: hidden;
     border: 0.5px solid var(--line);
   }
-  .wf-frame svg { display: block; width: 100%; height: auto; }
+  .wf-frame svg, .wf-frame img { display: block; width: 100%; height: auto; }
   .wf-meta {
     display: flex;
     flex-direction: column;
@@ -1040,21 +1040,7 @@
       <!-- 1 · CT-Daten -->
       <div class="wf-card">
         <div class="wf-frame">
-          <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
-            <rect width="200" height="260" fill="#1A2530"/>
-            <text x="10" y="18" font-family="monospace" font-size="7" fill="#4D5763">CT · 0.5mm</text>
-            <text x="10" y="27" font-family="monospace" font-size="7" fill="#4D5763">AP · 1:1</text>
-            <text x="138" y="18" font-family="monospace" font-size="7" fill="#4D5763">Knie · re.</text>
-            <rect x="83" y="18" width="34" height="76" rx="8" fill="none" stroke="#B8B4A8" stroke-width="2"/>
-            <ellipse cx="87" cy="108" rx="28" ry="22" fill="none" stroke="#B8B4A8" stroke-width="2"/>
-            <ellipse cx="113" cy="108" rx="28" ry="22" fill="none" stroke="#B8B4A8" stroke-width="2"/>
-            <rect x="59" y="136" width="88" height="16" rx="4" fill="none" stroke="#B8B4A8" stroke-width="2"/>
-            <rect x="81" y="152" width="38" height="82" rx="9" fill="none" stroke="#B8B4A8" stroke-width="2"/>
-            <rect x="151" y="148" width="13" height="72" rx="6" fill="none" stroke="#5A5648" stroke-width="1.5"/>
-            <line x1="0" y1="112" x2="200" y2="112" stroke="rgba(255,255,255,0.03)" stroke-width="2"/>
-            <text x="10" y="253" font-family="monospace" font-size="6" fill="#4D5763">110cm</text>
-            <text x="156" y="253" font-family="monospace" font-size="6" fill="#4D5763">180</text>
-          </svg>
+          <img src="assets/step1_ct.png" alt="CT-Scan Aufnahme" loading="lazy" style="width:100%;height:auto;display:block;">
         </div>
         <div class="wf-meta">
           <div class="wf-num-ring">1</div>
@@ -1073,29 +1059,7 @@
       <!-- 2 · 3D-Modell -->
       <div class="wf-card">
         <div class="wf-frame">
-          <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="wf-mesh" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
-                <path d="M14 0 L0 0 0 14" fill="none" stroke="#6B7F6E" stroke-width="0.7"/>
-              </pattern>
-              <clipPath id="wf-bone-clip">
-                <rect x="83" y="18" width="34" height="76" rx="8"/>
-                <ellipse cx="87" cy="108" rx="28" ry="22"/>
-                <ellipse cx="113" cy="108" rx="28" ry="22"/>
-                <rect x="59" y="136" width="88" height="16" rx="4"/>
-                <rect x="81" y="152" width="38" height="82" rx="9"/>
-                <rect x="151" y="148" width="13" height="72" rx="6"/>
-              </clipPath>
-            </defs>
-            <rect width="200" height="260" fill="#F5F3ED"/>
-            <rect width="200" height="260" fill="url(#wf-mesh)" clip-path="url(#wf-bone-clip)"/>
-            <rect x="83" y="18" width="34" height="76" rx="8" fill="none" stroke="#1A2530" stroke-width="1.5"/>
-            <ellipse cx="87" cy="108" rx="28" ry="22" fill="none" stroke="#1A2530" stroke-width="1.5"/>
-            <ellipse cx="113" cy="108" rx="28" ry="22" fill="none" stroke="#1A2530" stroke-width="1.5"/>
-            <rect x="59" y="136" width="88" height="16" rx="4" fill="none" stroke="#1A2530" stroke-width="1.5"/>
-            <rect x="81" y="152" width="38" height="82" rx="9" fill="none" stroke="#1A2530" stroke-width="1.5"/>
-            <rect x="151" y="148" width="13" height="72" rx="6" fill="none" stroke="#1A2530" stroke-width="1.5"/>
-          </svg>
+          <img src="assets/step2_model.png" alt="3D-Modell Segmentierung" loading="lazy" style="width:100%;height:auto;display:block;">
         </div>
         <div class="wf-meta">
           <div class="wf-num-ring">2</div>
@@ -1114,30 +1078,7 @@
       <!-- 3 · Fertige Replik -->
       <div class="wf-card">
         <div class="wf-frame">
-          <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="wf-bone-grad" cx="90" cy="60" r="145" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#F8F6F0"/>
-                <stop offset="45%" stop-color="#ECEAE2"/>
-                <stop offset="100%" stop-color="#C8C4B6"/>
-              </radialGradient>
-              <radialGradient id="wf-fib-grad" cx="154" cy="150" r="80" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#F0EDE6"/>
-                <stop offset="100%" stop-color="#C4C0B2"/>
-              </radialGradient>
-            </defs>
-            <rect width="200" height="260" fill="#F5F3ED"/>
-            <ellipse cx="100" cy="248" rx="60" ry="9" fill="rgba(26,37,48,0.10)"/>
-            <ellipse cx="100" cy="243" rx="55" ry="9" fill="#1A2530"/>
-            <rect x="151" y="148" width="13" height="72" rx="6" fill="url(#wf-fib-grad)" stroke="#C4C0B4" stroke-width="1"/>
-            <rect x="81" y="152" width="38" height="82" rx="9" fill="url(#wf-bone-grad)" stroke="#C4C0B4" stroke-width="1"/>
-            <rect x="59" y="136" width="88" height="16" rx="4" fill="url(#wf-bone-grad)" stroke="#C4C0B4" stroke-width="1"/>
-            <ellipse cx="87" cy="108" rx="28" ry="22" fill="url(#wf-bone-grad)" stroke="#C4C0B4" stroke-width="1"/>
-            <ellipse cx="113" cy="108" rx="28" ry="22" fill="url(#wf-bone-grad)" stroke="#C4C0B4" stroke-width="1"/>
-            <rect x="83" y="18" width="34" height="76" rx="8" fill="url(#wf-bone-grad)" stroke="#C4C0B4" stroke-width="1"/>
-            <rect x="88" y="25" width="9" height="42" rx="4" fill="rgba(255,255,255,0.38)"/>
-            <ellipse cx="91" cy="100" rx="6" ry="8" fill="rgba(255,255,255,0.24)"/>
-          </svg>
+          <img src="assets/step3_printed.png" alt="Fertige 3D-gedruckte Knochenreplik" loading="lazy" style="width:100%;height:auto;display:block;">
         </div>
         <div class="wf-meta">
           <div class="wf-num-ring">3</div>
