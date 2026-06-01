@@ -389,7 +389,7 @@
   }
   .steps {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 0;
     position: relative;
   }
@@ -421,12 +421,7 @@
     font-size: 14px;
     line-height: 1.6;
   }
-  @media (max-width: 800px) {
-    .steps { grid-template-columns: 1fr 1fr; }
-    .step:nth-child(2) { border-right: none; }
-    .step:nth-child(-n+2) { border-bottom: 0.5px solid var(--line); }
-  }
-  @media (max-width: 480px) {
+  @media (max-width: 720px) {
     .steps { grid-template-columns: 1fr; }
     .step { border-right: none; border-bottom: 0.5px solid var(--line); }
     .step:last-child { border-bottom: none; }
@@ -855,6 +850,82 @@
     .footer-bottom { flex-direction: column; align-items: flex-start; }
   }
 
+  /* ===== Workflow Visualization ===== */
+  .wf-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .wf-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .wf-frame {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 3px;
+    overflow: hidden;
+    border: 0.5px solid var(--line);
+    background: #000;
+  }
+  .wf-frame svg, .wf-frame img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; }
+  .wf-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .wf-num-ring {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .wf-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    text-align: center;
+  }
+  .wf-step-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .wf-step-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    text-align: center;
+    max-width: 220px;
+  }
+  .wf-connector {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: flex-start;
+    padding-top: calc(22% - 9px);
+  }
+  .wf-connector svg { width: 36px; height: 18px; }
+  @media (max-width: 720px) {
+    .wf-row { flex-direction: column; align-items: center; }
+    .wf-card { width: 100%; max-width: 300px; }
+    .wf-connector { padding-top: 0; transform: rotate(90deg); }
+  }
+
   /* ===== Animations ===== */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
@@ -935,42 +1006,6 @@
   </div>
 </section>
 
-<!-- =============== PROCESS =============== -->
-<section id="process" class="process">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow" data-i18n="process.eyebrow">Der Ablauf</div>
-      <h2><span data-i18n="process.title1">Vier Schritte</span> <em data-i18n="process.title2">zur Replik</em></h2>
-      <p data-i18n="process.lead">Vom CT-Bild zur fertigen 3D-Replik in 7 bis 10 Werktagen. Persönlich betreut, klar dokumentiert.</p>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h3 data-i18n="step1.title">Bestellen</h3>
-        <p data-i18n="step1.desc">Paket auswählen und Anfrage stellen. Bezahlung erst nach Prüfung der CT-Daten und Auftragsbestätigung.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h3 data-i18n="step2.title">CT senden</h3>
-        <p data-i18n="step2.desc">Wir senden Ihnen einen verschlüsselten WeTransfer-Link für Ihre DICOM-Dateien.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h3 data-i18n="step3.title">Segmentierung</h3>
-        <p data-i18n="step3.desc">Der gewünschte Knochen wird extrahiert und ein optimiertes 3D-Modell erstellt.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <h3 data-i18n="step4.title">Druck &amp; Versand</h3>
-        <p data-i18n="step4.desc">FDM-Druck in Innsbruck, sorgfältig nachbearbeitet, sicher verpackt zu Ihnen nach Hause.</p>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:40px">
-      <a href="#pricing" class="cta-btn" data-i18n="process.cta">Jetzt Replik anfragen</a>
-    </div>
-  </div>
-</section>
-
 <!-- =============== EDITORIAL / STORY =============== -->
 <section id="story">
   <div class="wrap">
@@ -990,6 +1025,73 @@
         </div>
         <p data-i18n="story.p2">Nach über zehn Jahren in der industriellen Metall-3D-Druck-Branche war das Wissen da. Was fehlte, war der Anstoß mein Wissen richtig einzusetzen. Knochenwerk ist eine kleine Werkstatt in Innsbruck — gegründet aus eigener Erfahrung.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== PROCESS =============== -->
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="process.eyebrow">Der Ablauf</div>
+      <h2><span data-i18n="process.title1">Drei Schritte</span> <em data-i18n="process.title2">zur Replik</em></h2>
+      <p data-i18n="process.lead">Vom CT-Bild zur fertigen 3D-Replik in 7 bis 10 Werktagen. Persönlich betreut, klar dokumentiert.</p>
+    </div>
+    <div class="wf-row">
+
+      <!-- 1 · CT-Daten -->
+      <div class="wf-card">
+        <div class="wf-frame">
+          <img src="assets/step1_ct.png" alt="CT-Scan Aufnahme" loading="lazy">
+        </div>
+        <div class="wf-meta">
+          <div class="wf-num-ring">1</div>
+          <h3 class="wf-step-title" data-i18n="step1.title">Anfragen & CT senden</h3>
+          <p class="wf-step-desc" data-i18n="step1.desc">Paket auswählen, Anfrage stellen und CT-Daten sicher hochladen. Bezahlung erst nach Prüfung und Auftragsbestätigung.</p>
+        </div>
+      </div>
+
+      <!-- connector -->
+      <div class="wf-connector">
+        <svg viewBox="0 0 36 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 9 H28 M22 3.5 L30 9 L22 14.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- 2 · 3D-Modell -->
+      <div class="wf-card">
+        <div class="wf-frame">
+          <img src="assets/step2_model.png" alt="3D-Modell Segmentierung" loading="lazy">
+        </div>
+        <div class="wf-meta">
+          <div class="wf-num-ring">2</div>
+          <h3 class="wf-step-title" data-i18n="step2.title">Segmentierung</h3>
+          <p class="wf-step-desc" data-i18n="step2.desc">Der gewünschte Knochen wird extrahiert und ein optimiertes 3D-Modell erstellt.</p>
+        </div>
+      </div>
+
+      <!-- connector -->
+      <div class="wf-connector">
+        <svg viewBox="0 0 36 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 9 H28 M22 3.5 L30 9 L22 14.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- 3 · Fertige Replik -->
+      <div class="wf-card">
+        <div class="wf-frame">
+          <img src="assets/step3_printed.png" alt="Fertige 3D-gedruckte Knochenreplik" loading="lazy">
+        </div>
+        <div class="wf-meta">
+          <div class="wf-num-ring">3</div>
+          <h3 class="wf-step-title" data-i18n="step3.title">Druck & Versand</h3>
+          <p class="wf-step-desc" data-i18n="step3.desc">FDM-Druck in Innsbruck, sorgfältig nachbearbeitet, sicher verpackt zu Ihnen nach Hause.</p>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a href="#pricing" class="cta-btn" data-i18n="process.cta">Jetzt Replik anfragen</a>
     </div>
   </div>
 </section>
@@ -1194,18 +1296,16 @@ const translations = {
     "hero.meta": "WIRBEL L1<br>MASSSTAB 1:1<br>PETG · WEISS",
     "hero.label": "L1, frisch vom Druckbett",
     "process.eyebrow": "Der Ablauf",
-    "process.title1": "Vier Schritte",
+    "process.title1": "Drei Schritte",
     "process.title2": "zur Replik",
     "process.lead": "Vom CT-Bild zur fertigen 3D-Replik in 7 bis 10 Werktagen. Persönlich betreut, klar dokumentiert.",
     "process.cta": "Jetzt Replik anfragen",
-    "step1.title": "Bestellen",
-    "step1.desc": "Paket auswählen und Anfrage stellen. Bezahlung erst nach Prüfung der CT-Daten und Auftragsbestätigung.",
-    "step2.title": "CT senden",
-    "step2.desc": "Wir senden Ihnen einen verschlüsselten WeTransfer-Link für Ihre DICOM-Dateien.",
-    "step3.title": "Segmentierung",
-    "step3.desc": "Der gewünschte Knochen wird extrahiert und ein optimiertes 3D-Modell erstellt.",
-    "step4.title": "Druck & Versand",
-    "step4.desc": "FDM-Druck in Innsbruck, sorgfältig nachbearbeitet, sicher verpackt zu Ihnen nach Hause.",
+    "step1.title": "Anfragen & CT senden",
+    "step1.desc": "Paket auswählen, Anfrage stellen und CT-Daten sicher hochladen. Bezahlung erst nach Prüfung und Auftragsbestätigung.",
+    "step2.title": "Segmentierung",
+    "step2.desc": "Der gewünschte Knochen wird extrahiert und ein optimiertes 3D-Modell erstellt.",
+    "step3.title": "Druck & Versand",
+    "step3.desc": "FDM-Druck in Innsbruck, sorgfältig nachbearbeitet, sicher verpackt zu Ihnen nach Hause.",
     "story.eyebrow": "Warum diese Idee",
     "story.title1": "Aus Pixeln",
     "story.title2": "wird",
@@ -1277,7 +1377,13 @@ const translations = {
     "order.submit": "Anfrage absenden",
     "order.filenote": "Nach Ihrer Anfrage erhalten Sie einen Link zum Hochladen Ihrer CT-Daten. Bezahlung erst nach Prüfung der Daten und Auftragsbestätigung.",
     "order.success.title": "Anfrage erhalten!",
-    "order.success.text": "Wir melden uns innerhalb von 1–2 Werktagen bei Ihnen."
+    "order.success.text": "Wir melden uns innerhalb von 1–2 Werktagen bei Ihnen.",
+    "workflow.eyebrow": "Vom Scan zur Replik",
+    "workflow.title1": "Drei Schritte",
+    "workflow.title2": "zum Greifbaren.",
+    "workflow.step1": "CT-Daten<br>Ihres Körpers",
+    "workflow.step2": "Präzise<br>3D-Replik",
+    "workflow.step3": "Dein persönliches<br>Erinnerungsstück"
   },
   en: {
     "nav.process": "How it works",
@@ -1297,18 +1403,16 @@ const translations = {
     "hero.meta": "VERTEBRA L1<br>SCALE 1:1<br>PETG · WHITE",
     "hero.label": "L1, fresh off the print bed",
     "process.eyebrow": "The process",
-    "process.title1": "Four steps",
+    "process.title1": "Three steps",
     "process.title2": "to your replica",
     "process.lead": "From CT image to finished 3D replica in 7 to 10 business days. Personally supervised, clearly documented.",
     "process.cta": "Request your replica now",
-    "step1.title": "Order",
-    "step1.desc": "Select a package and submit your enquiry. Payment is only due after CT data review and order confirmation.",
-    "step2.title": "Send CT",
-    "step2.desc": "We send you an encrypted WeTransfer link for your DICOM files.",
-    "step3.title": "Segmentation",
-    "step3.desc": "Your bone is extracted from the scan and an optimised 3D model is built.",
-    "step4.title": "Print & ship",
-    "step4.desc": "FDM-printed in Innsbruck, carefully finished, securely packaged to your door.",
+    "step1.title": "Enquire & send CT",
+    "step1.desc": "Select a package, submit your enquiry and securely upload your CT data. Payment only after review and order confirmation.",
+    "step2.title": "Segmentation",
+    "step2.desc": "Your bone is extracted from the scan and an optimised 3D model is built.",
+    "step3.title": "Print & ship",
+    "step3.desc": "FDM-printed in Innsbruck, carefully finished, securely packaged to your door.",
     "story.eyebrow": "Why this idea",
     "story.title1": "From pixels",
     "story.title2": "to",
@@ -1380,7 +1484,13 @@ const translations = {
     "order.submit": "Send enquiry",
     "order.filenote": "After your enquiry you will receive a link to upload your CT data. Payment only after review and order confirmation.",
     "order.success.title": "Enquiry received!",
-    "order.success.text": "We will get back to you within 1–2 business days."
+    "order.success.text": "We will get back to you within 1–2 business days.",
+    "workflow.eyebrow": "From scan to replica",
+    "workflow.title1": "Three steps",
+    "workflow.title2": "to something tangible.",
+    "workflow.step1": "CT data<br>of your body",
+    "workflow.step2": "Precise<br>3D replica",
+    "workflow.step3": "Your personal<br>keepsake"
   }
 };
 
