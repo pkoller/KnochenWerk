@@ -389,7 +389,7 @@
   }
   .steps {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 0;
     position: relative;
   }
@@ -421,12 +421,7 @@
     font-size: 14px;
     line-height: 1.6;
   }
-  @media (max-width: 800px) {
-    .steps { grid-template-columns: 1fr 1fr; }
-    .step:nth-child(2) { border-right: none; }
-    .step:nth-child(-n+2) { border-bottom: 0.5px solid var(--line); }
-  }
-  @media (max-width: 480px) {
+  @media (max-width: 720px) {
     .steps { grid-template-columns: 1fr; }
     .step { border-right: none; border-bottom: 0.5px solid var(--line); }
     .step:last-child { border-bottom: none; }
@@ -999,29 +994,24 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow" data-i18n="process.eyebrow">Der Ablauf</div>
-      <h2><span data-i18n="process.title1">Vier Schritte</span> <em data-i18n="process.title2">zur Replik</em></h2>
+      <h2><span data-i18n="process.title1">Drei Schritte</span> <em data-i18n="process.title2">zur Replik</em></h2>
       <p data-i18n="process.lead">Vom CT-Bild zur fertigen 3D-Replik in 7 bis 10 Werktagen. Persönlich betreut, klar dokumentiert.</p>
     </div>
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
-        <h3 data-i18n="step1.title">Bestellen</h3>
-        <p data-i18n="step1.desc">Paket auswählen und Anfrage stellen. Bezahlung erst nach Prüfung der CT-Daten und Auftragsbestätigung.</p>
+        <h3 data-i18n="step1.title">Anfragen & CT senden</h3>
+        <p data-i18n="step1.desc">Paket auswählen, Anfrage stellen und CT-Daten sicher hochladen. Bezahlung erst nach Prüfung und Auftragsbestätigung.</p>
       </div>
       <div class="step">
         <div class="step-num">2</div>
-        <h3 data-i18n="step2.title">CT senden</h3>
-        <p data-i18n="step2.desc">Wir senden Ihnen einen verschlüsselten WeTransfer-Link für Ihre DICOM-Dateien.</p>
+        <h3 data-i18n="step2.title">Segmentierung</h3>
+        <p data-i18n="step2.desc">Der gewünschte Knochen wird extrahiert und ein optimiertes 3D-Modell erstellt.</p>
       </div>
       <div class="step">
         <div class="step-num">3</div>
-        <h3 data-i18n="step3.title">Segmentierung</h3>
-        <p data-i18n="step3.desc">Der gewünschte Knochen wird extrahiert und ein optimiertes 3D-Modell erstellt.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <h3 data-i18n="step4.title">Druck &amp; Versand</h3>
-        <p data-i18n="step4.desc">FDM-Druck in Innsbruck, sorgfältig nachbearbeitet, sicher verpackt zu Ihnen nach Hause.</p>
+        <h3 data-i18n="step3.title">Druck &amp; Versand</h3>
+        <p data-i18n="step3.desc">FDM-Druck in Innsbruck, sorgfältig nachbearbeitet, sicher verpackt zu Ihnen nach Hause.</p>
       </div>
     </div>
     <div style="text-align:center;margin-top:40px">
@@ -1372,18 +1362,16 @@ const translations = {
     "hero.meta": "WIRBEL L1<br>MASSSTAB 1:1<br>PETG · WEISS",
     "hero.label": "L1, frisch vom Druckbett",
     "process.eyebrow": "Der Ablauf",
-    "process.title1": "Vier Schritte",
+    "process.title1": "Drei Schritte",
     "process.title2": "zur Replik",
     "process.lead": "Vom CT-Bild zur fertigen 3D-Replik in 7 bis 10 Werktagen. Persönlich betreut, klar dokumentiert.",
     "process.cta": "Jetzt Replik anfragen",
-    "step1.title": "Bestellen",
-    "step1.desc": "Paket auswählen und Anfrage stellen. Bezahlung erst nach Prüfung der CT-Daten und Auftragsbestätigung.",
-    "step2.title": "CT senden",
-    "step2.desc": "Wir senden Ihnen einen verschlüsselten WeTransfer-Link für Ihre DICOM-Dateien.",
-    "step3.title": "Segmentierung",
-    "step3.desc": "Der gewünschte Knochen wird extrahiert und ein optimiertes 3D-Modell erstellt.",
-    "step4.title": "Druck & Versand",
-    "step4.desc": "FDM-Druck in Innsbruck, sorgfältig nachbearbeitet, sicher verpackt zu Ihnen nach Hause.",
+    "step1.title": "Anfragen & CT senden",
+    "step1.desc": "Paket auswählen, Anfrage stellen und CT-Daten sicher hochladen. Bezahlung erst nach Prüfung und Auftragsbestätigung.",
+    "step2.title": "Segmentierung",
+    "step2.desc": "Der gewünschte Knochen wird extrahiert und ein optimiertes 3D-Modell erstellt.",
+    "step3.title": "Druck & Versand",
+    "step3.desc": "FDM-Druck in Innsbruck, sorgfältig nachbearbeitet, sicher verpackt zu Ihnen nach Hause.",
     "story.eyebrow": "Warum diese Idee",
     "story.title1": "Aus Pixeln",
     "story.title2": "wird",
@@ -1481,18 +1469,16 @@ const translations = {
     "hero.meta": "VERTEBRA L1<br>SCALE 1:1<br>PETG · WHITE",
     "hero.label": "L1, fresh off the print bed",
     "process.eyebrow": "The process",
-    "process.title1": "Four steps",
+    "process.title1": "Three steps",
     "process.title2": "to your replica",
     "process.lead": "From CT image to finished 3D replica in 7 to 10 business days. Personally supervised, clearly documented.",
     "process.cta": "Request your replica now",
-    "step1.title": "Order",
-    "step1.desc": "Select a package and submit your enquiry. Payment is only due after CT data review and order confirmation.",
-    "step2.title": "Send CT",
-    "step2.desc": "We send you an encrypted WeTransfer link for your DICOM files.",
-    "step3.title": "Segmentation",
-    "step3.desc": "Your bone is extracted from the scan and an optimised 3D model is built.",
-    "step4.title": "Print & ship",
-    "step4.desc": "FDM-printed in Innsbruck, carefully finished, securely packaged to your door.",
+    "step1.title": "Enquire & send CT",
+    "step1.desc": "Select a package, submit your enquiry and securely upload your CT data. Payment only after review and order confirmation.",
+    "step2.title": "Segmentation",
+    "step2.desc": "Your bone is extracted from the scan and an optimised 3D model is built.",
+    "step3.title": "Print & ship",
+    "step3.desc": "FDM-printed in Innsbruck, carefully finished, securely packaged to your door.",
     "story.eyebrow": "Why this idea",
     "story.title1": "From pixels",
     "story.title2": "to",
