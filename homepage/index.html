@@ -665,8 +665,10 @@
     color: var(--ink);
     font-weight: 400;
   }
+  .editorial-reverse .editorial-visual { order: 2; width: 100%; max-width: 340px; justify-self: center; }
   @media (max-width: 800px) {
     .editorial { grid-template-columns: 1fr; gap: 40px; }
+    .editorial-reverse .editorial-visual { order: 0; }
   }
 
   /* ===== 3D Showcase ===== */
@@ -1131,6 +1133,26 @@
   </div>
 </section>
 
+<!-- =============== FINISHED PIECE =============== -->
+<section id="result">
+  <div class="wrap">
+    <div class="editorial editorial-reverse">
+      <div class="editorial-visual">
+        <picture>
+          <source srcset="assets/trophy.webp" type="image/webp">
+          <img src="assets/trophy.jpg" alt="3D-gedruckte Lendenwirbelsäule auf einem Holzsockel" class="editorial-photo" width="2101" height="3005" loading="lazy">
+        </picture>
+      </div>
+      <div>
+        <div class="eyebrow" data-i18n="result.eyebrow">Das Ergebnis</div>
+        <h2><span data-i18n="result.title1">Ihr Knochen,</span> <em data-i18n="result.title2">wie eine Trophäe.</em></h2>
+        <p data-i18n="result.p1">Auf Wunsch montieren wir die fertige Replik auf einem massiven Holzsockel — ein Erinnerungsstück für Regal oder Schreibtisch, das zeigt, was Sie überstanden haben.</p>
+        <p data-i18n="result.p2">Maßstabsgetreu aus Ihren eigenen CT-Daten gedruckt, sorgfältig nachbearbeitet und bereit, aufgestellt zu werden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- =============== PRICING =============== -->
 <section id="pricing" style="background: var(--bone); border-top: 0.5px solid var(--line); border-bottom: 0.5px solid var(--line);">
   <div class="wrap">
@@ -1323,6 +1345,11 @@ const translations = {
     "showcase.v2.desc": "12 cm · PETG weiß · 0,2 mm",
     "showcase.v3.name": "Handgelenk · Radius gebrochen",
     "showcase.v3.desc": "16 cm · PETG weiß · 0,2 mm",
+    "result.eyebrow": "Das Ergebnis",
+    "result.title1": "Ihr Knochen,",
+    "result.title2": "wie eine Trophäe.",
+    "result.p1": "Auf Wunsch montieren wir die fertige Replik auf einem massiven Holzsockel — ein Erinnerungsstück für Regal oder Schreibtisch, das zeigt, was Sie überstanden haben.",
+    "result.p2": "Maßstabsgetreu aus Ihren eigenen CT-Daten gedruckt, sorgfältig nachbearbeitet und bereit, aufgestellt zu werden.",
     "showcase.hint": "Klicken und ziehen zum Drehen · strg + Scrollen zum Zoomen",
     "pricing.eyebrow": "Preise",
     "pricing.title1": "Drei Größen,",
@@ -1430,6 +1457,11 @@ const translations = {
     "showcase.v2.desc": "12 cm · white PETG · 0.2 mm",
     "showcase.v3.name": "Wrist · fractured radius",
     "showcase.v3.desc": "16 cm · white PETG · 0.2 mm",
+    "result.eyebrow": "The result",
+    "result.title1": "Your bone,",
+    "result.title2": "like a trophy.",
+    "result.p1": "On request, we mount the finished replica on a solid wooden base — a keepsake for your shelf or desk that shows what you've been through.",
+    "result.p2": "Printed true to scale from your own CT data, carefully finished and ready to display.",
     "showcase.hint": "Click and drag to rotate · Ctrl + scroll to zoom",
     "pricing.eyebrow": "Pricing",
     "pricing.title1": "Three sizes,",
