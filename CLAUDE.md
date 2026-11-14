@@ -51,5 +51,5 @@ Standalone HTML files for blog/social posts (post1.html–post7.html). They are 
 
 - **Not a medical device** — copy must never imply diagnostic or therapeutic use.
 - **GDPR compliance** — CT data handling must always be described as: encrypted WeTransfer upload, EU servers only, auto-deleted after 30 days. Do not alter this language without legal review.
-- **Pricing tiers**: Small €125 (up to 5 cm), Medium €165 (up to 15 cm), Large €220 (up to approx. 20 cm), all including AT/DE shipping.
+- **Pricing tiers** (by complexity, not size): Single bone €45, Joint with multiple bones €55 (both up to approx. 20 cm, including AT/DE shipping), Complex/larger projects price on request.
 - **No upfront payment** — payment only after CT data review and order confirmation. This is a deliberate trust-building feature.
