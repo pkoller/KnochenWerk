@@ -15,10 +15,12 @@ Material: PETG, weiß oder Wunschfarbe. Feine Segmentierung inklusive. Versand i
 ## Bestellprozess
 
 1. Paket auswählen und Anfrage über knochenwerk.at stellen
-2. CT-Daten (DICOM) sicher hochladen
+2. CT-Daten (DICOM) sicher hochladen; Angaben zur Person werden vor der Verarbeitung entfernt
 3. Prüfung der Daten und Auftragsbestätigung
 4. Bezahlung per SEPA-Überweisung
 5. Druck in Innsbruck, Versand nach Hause
+
+Das 3D-Modell wird KI-gestützt erstellt (Claude von Anthropic); dabei können bereinigte Bilddaten in die USA übermittelt werden. Kunden willigen im Bestellformular ausdrücklich ein.
 
 Bezahlung erst nach Prüfung der CT-Daten und Auftragsbestätigung. Kein Widerrufsrecht (individuell angefertigte Produkte, § 18 FAGG).
 

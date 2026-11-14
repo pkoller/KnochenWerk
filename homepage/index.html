@@ -537,6 +537,9 @@
     width: 100%;
     padding: 40px;
     position: relative;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
     animation: fadeUp 0.25s ease both;
   }
   .modal-close {
@@ -597,6 +600,24 @@
   .modal-field textarea:focus,
   .modal-field select:focus { border-color: var(--accent); }
   .modal-field textarea { resize: vertical; min-height: 80px; }
+  .modal-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .modal-consent input {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+    accent-color: var(--accent);
+  }
+  .modal-consent a { color: inherit; text-decoration: underline; }
   .modal-submit {
     width: 100%;
     margin-top: 8px;
@@ -1071,7 +1092,7 @@
         <div class="wf-meta">
           <div class="wf-num-ring">2</div>
           <h3 class="wf-step-title" data-i18n="step2.title">Segmentierung</h3>
-          <p class="wf-step-desc" data-i18n="step2.desc">Der gewünschte Knochen wird extrahiert und ein optimiertes 3D-Modell erstellt.</p>
+          <p class="wf-step-desc" data-i18n="step2.desc">Der gewünschte Knochen wird KI-gestützt extrahiert und ein optimiertes 3D-Modell erstellt.</p>
         </div>
       </div>
 
@@ -1220,7 +1241,7 @@
           <span class="faq-q-icon">+</span>
         </button>
         <div class="faq-a">
-          <p data-i18n="faq.a1">Ihre DICOM-Dateien werden über einen verschlüsselten WeTransfer-Pro-Link übertragen (DSGVO-konform, Server in der EU). Vor der Weiterverarbeitung entfernen wir automatisch alle Angaben zu Ihrer Person aus den Dateien: Name, Geburtsdatum, Patientennummer, Arzt und Krankenhaus. Das 3D-Modell erstellen wir mit Unterstützung eines KI-Assistenten (Claude von Anthropic, USA). Dabei können Ausschnitte der bereinigten Bilddaten in den USA verarbeitet werden, jedoch nie Ihr Name oder Ihr Geburtsdatum. Nach Abschluss des Auftrags löschen wir alle Daten innerhalb von 30 Tagen unwiderruflich. Sie unterzeichnen vor der Übertragung eine klare Einwilligungserklärung.</p>
+          <p data-i18n="faq.a1">Ihre DICOM-Dateien werden über einen verschlüsselten WeTransfer-Pro-Link übertragen (DSGVO-konform, Server in der EU). Vor der Weiterverarbeitung entfernen wir automatisch alle Angaben zu Ihrer Person aus den Dateien: Name, Geburtsdatum, Patientennummer, Arzt und Krankenhaus. Das 3D-Modell erstellen wir mit Unterstützung eines KI-Assistenten (Claude von Anthropic, USA). Dabei können Ausschnitte der bereinigten Bilddaten in den USA verarbeitet werden, jedoch nie Ihr Name oder Ihr Geburtsdatum. Die Nutzung dieser Daten zum Training von KI-Modellen haben wir deaktiviert. Nach Abschluss des Auftrags löschen wir alle Daten innerhalb von 30 Tagen unwiderruflich. All dem stimmen Sie im Bestellformular ausdrücklich zu; die Einzelheiten stehen in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
         </div>
       </div>
       <div class="faq-item">
@@ -1328,7 +1349,7 @@ const translations = {
     "step1.title": "Anfragen & CT senden",
     "step1.desc": "Paket auswählen, Anfrage stellen und CT-Daten sicher hochladen. Bezahlung erst nach Prüfung und Auftragsbestätigung.",
     "step2.title": "Segmentierung",
-    "step2.desc": "Der gewünschte Knochen wird extrahiert und ein optimiertes 3D-Modell erstellt.",
+    "step2.desc": "Der gewünschte Knochen wird KI-gestützt extrahiert und ein optimiertes 3D-Modell erstellt.",
     "step3.title": "Druck & Versand",
     "step3.desc": "FDM-Druck in Innsbruck, sorgfältig nachbearbeitet, sicher verpackt zu Ihnen nach Hause.",
     "story.eyebrow": "Warum diese Idee",
@@ -1384,7 +1405,7 @@ const translations = {
     "faq.title1": "Was Sie",
     "faq.title2": "wissen sollten.",
     "faq.q1": "Wie sicher sind meine medizinischen Daten?",
-    "faq.a1": "Ihre DICOM-Dateien werden über einen verschlüsselten WeTransfer-Pro-Link übertragen (DSGVO-konform, Server in der EU). Vor der Weiterverarbeitung entfernen wir automatisch alle Angaben zu Ihrer Person aus den Dateien: Name, Geburtsdatum, Patientennummer, Arzt und Krankenhaus. Das 3D-Modell erstellen wir mit Unterstützung eines KI-Assistenten (Claude von Anthropic, USA). Dabei können Ausschnitte der bereinigten Bilddaten in den USA verarbeitet werden, jedoch nie Ihr Name oder Ihr Geburtsdatum. Nach Abschluss des Auftrags löschen wir alle Daten innerhalb von 30 Tagen unwiderruflich. Sie unterzeichnen vor der Übertragung eine klare Einwilligungserklärung.",
+    "faq.a1": "Ihre DICOM-Dateien werden über einen verschlüsselten WeTransfer-Pro-Link übertragen (DSGVO-konform, Server in der EU). Vor der Weiterverarbeitung entfernen wir automatisch alle Angaben zu Ihrer Person aus den Dateien: Name, Geburtsdatum, Patientennummer, Arzt und Krankenhaus. Das 3D-Modell erstellen wir mit Unterstützung eines KI-Assistenten (Claude von Anthropic, USA). Dabei können Ausschnitte der bereinigten Bilddaten in den USA verarbeitet werden, jedoch nie Ihr Name oder Ihr Geburtsdatum. Die Nutzung dieser Daten zum Training von KI-Modellen haben wir deaktiviert. Nach Abschluss des Auftrags löschen wir alle Daten innerhalb von 30 Tagen unwiderruflich. All dem stimmen Sie im Bestellformular ausdrücklich zu; die Einzelheiten stehen in unserer <a href=\"datenschutz.html\">Datenschutzerklärung</a>.",
     "faq.q2": "Ist das ein medizinisches Gerät?",
     "faq.a2": "Nein. Unsere Repliken sind ausdrücklich als Andenken, Anschauungsmodell und persönliches Geschenk gedacht — nicht für die chirurgische Planung oder klinische Entscheidungen. Sie sind keine Medizinprodukte im Sinne der MDR.",
     "faq.q3": "Wie genau ist die Replik?",
@@ -1405,6 +1426,7 @@ const translations = {
     "order.email": "E-Mail-Adresse",
     "order.phone": "Telefon",
     "order.message": "Nachricht",
+    "order.consent": "Ich willige ausdrücklich ein, dass meine CT-Daten (Gesundheitsdaten) zur Fertigung der Replik verarbeitet werden. Angaben zu meiner Person werden vorher entfernt. Das 3D-Modell wird mit einem KI-Assistenten (Claude von Anthropic) erstellt; dabei können bereinigte Bilddaten in die USA übermittelt werden, wo ein geringeres Datenschutzniveau gelten kann. Einzelheiten und Widerruf: <a href=\"datenschutz.html\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung</a>.",
     "order.submit": "Anfrage absenden",
     "order.filenote": "Nach Ihrer Anfrage erhalten Sie einen Link zum Hochladen Ihrer CT-Daten. Bezahlung erst nach Prüfung der Daten und Auftragsbestätigung.",
     "order.success.title": "Anfrage erhalten!",
@@ -1441,7 +1463,7 @@ const translations = {
     "step1.title": "Enquire & send CT",
     "step1.desc": "Select a package, submit your enquiry and securely upload your CT data. Payment only after review and order confirmation.",
     "step2.title": "Segmentation",
-    "step2.desc": "Your bone is extracted from the scan and an optimised 3D model is built.",
+    "step2.desc": "Your bone is extracted from the scan with AI assistance and an optimised 3D model is built.",
     "step3.title": "Print & ship",
     "step3.desc": "FDM-printed in Innsbruck, carefully finished, securely packaged to your door.",
     "story.eyebrow": "Why this idea",
@@ -1497,7 +1519,7 @@ const translations = {
     "faq.title1": "What you",
     "faq.title2": "should know.",
     "faq.q1": "How safe is my medical data?",
-    "faq.a1": "Your DICOM files are transferred through an encrypted WeTransfer Pro link (GDPR-compliant, EU-based servers). Before any further processing we automatically remove all personal details from the files: name, date of birth, patient ID, physician and hospital. We build the 3D model with the help of an AI assistant (Claude by Anthropic, USA). Parts of the cleaned image data may be processed in the USA in the course of this, but never your name or date of birth. We irreversibly delete all data within 30 days of completing your order. You sign a clear consent form before transfer.",
+    "faq.a1": "Your DICOM files are transferred through an encrypted WeTransfer Pro link (GDPR-compliant, EU-based servers). Before any further processing we automatically remove all personal details from the files: name, date of birth, patient ID, physician and hospital. We build the 3D model with the help of an AI assistant (Claude by Anthropic, USA). Parts of the cleaned image data may be processed in the USA in the course of this, but never your name or date of birth. We have switched off the use of this data for training AI models. We irreversibly delete all data within 30 days of completing your order. You explicitly agree to all of this in the order form; the details are in our <a href=\"datenschutz.html\">privacy policy</a> (German).",
     "faq.q2": "Is this a medical device?",
     "faq.a2": "No. Our replicas are explicitly intended as keepsakes, educational models and personal gifts — not for surgical planning or clinical decisions. They are not medical devices under MDR.",
     "faq.q3": "How accurate is the replica?",
@@ -1518,6 +1540,7 @@ const translations = {
     "order.email": "Email address",
     "order.phone": "Phone",
     "order.message": "Message",
+    "order.consent": "I explicitly consent to my CT data (health data) being processed to make the replica. My personal details are removed first. The 3D model is built with an AI assistant (Claude by Anthropic); cleaned image data may be transferred to the USA in the process, where a lower level of data protection may apply. Details and withdrawal: <a href=\"datenschutz.html\" target=\"_blank\" rel=\"noopener\">privacy policy</a> (German).",
     "order.submit": "Send enquiry",
     "order.filenote": "After your enquiry you will receive a link to upload your CT data. Payment only after review and order confirmation.",
     "order.success.title": "Enquiry received!",
@@ -1590,6 +1613,10 @@ document.querySelectorAll('.faq-q').forEach(btn => {
           <label data-i18n="order.message">Nachricht</label>
           <textarea name="message" id="modalMessage" rows="4"></textarea>
         </div>
+        <label class="modal-consent">
+          <input type="checkbox" name="einwilligung_ct_daten" required value="Ja, ausdrücklich erteilt: Verarbeitung der CT-Daten, KI-gestützte Erstellung des 3D-Modells (Claude von Anthropic), mögliche Übermittlung bereinigter Bilddaten in die USA">
+          <span data-i18n="order.consent">Ich willige ausdrücklich ein, dass meine CT-Daten (Gesundheitsdaten) zur Fertigung der Replik verarbeitet werden. Angaben zu meiner Person werden vorher entfernt. Das 3D-Modell wird mit einem KI-Assistenten (Claude von Anthropic) erstellt; dabei können bereinigte Bilddaten in die USA übermittelt werden, wo ein geringeres Datenschutzniveau gelten kann. Einzelheiten und Widerruf: <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span>
+        </label>
         <button type="submit" class="cta-btn modal-submit" data-i18n="order.submit">Anfrage absenden</button>
         <p style="margin-top:14px;font-size:12px;color:var(--ink-soft);line-height:1.5" data-i18n="order.filenote">Nach Ihrer Anfrage erhalten Sie einen Link zum Hochladen Ihrer CT-Daten. Bezahlung erst nach Prüfung der Daten und Auftragsbestätigung.</p>
       </form>
