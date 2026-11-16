@@ -44,12 +44,15 @@ All translatable strings use `data-i18n="key"` attributes. When adding new UI te
 ### Posts (`homepage/posts/`)
 Standalone HTML files for blog/social posts (post1.html–post7.html). They are independent pages, not part of the main SPA.
 
+### Tools (`tools/`)
+`tools/anonymize_dicom.py` strips personal data from a customer's DICOM scan (whitelist of image attributes, fresh UIDs, neutral file names). It is not part of the website and is not deployed. It must be run on the raw scan before any AI-assisted segmentation session reads the data; such sessions work on its output folder only.
+
 ### Legal pages
 `impressum.html`, `datenschutz.html`, `agb.html` are standalone static pages. They contain legal text specific to Austrian law (GDPR, FAGG §18 custom goods exemption, medical device disclaimers).
 
 ## Key Business Constraints
 
 - **Not a medical device** — copy must never imply diagnostic or therapeutic use.
-- **GDPR compliance** — CT data handling must always be described as: encrypted WeTransfer upload, EU servers only, auto-deleted after 30 days. Do not alter this language without legal review.
+- **GDPR compliance** — CT data handling must always be described as: encrypted WeTransfer upload (EU servers); personal details (name, date of birth, patient ID, physician, hospital) stripped from the DICOM files before any further processing; 3D model built with an AI assistant (Claude by Anthropic, USA) that only ever sees the stripped image data; all data deleted within 30 days after order completion. The customer gives explicit consent through the required checkbox in the order form (`einwilligung_ct_daten`), which must stay required and must keep naming the AI assistant and the US transfer. Segmentation currently runs on a personal Claude plan: the texts say there is no data processing agreement and that training use is switched off, and must not claim Art. 28 processing or standard contractual clauses until that changes. Do not alter this language without legal review.
 - **Pricing tiers** (by complexity, not size): Single bone €59, Joint with multiple bones €79 (both up to approx. 20 cm, including AT/DE shipping), Complex/larger projects price on request.
 - **No upfront payment** — payment only after CT data review and order confirmation. This is a deliberate trust-building feature.
