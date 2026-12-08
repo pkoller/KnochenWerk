@@ -1,28 +1,20 @@
 # Knochenwerk
 
-> Maßstabsgetreue 3D-gedruckte Knochenrepliken aus medizinischen CT-Aufnahmen. Gegründet in Innsbruck, Österreich.
+> Projekt aus Innsbruck, Österreich: maßstabsgetreue 3D-gedruckte Knochenrepliken aus medizinischen CT-Aufnahmen. Derzeit in Vorbereitung, Start voraussichtlich 2027.
 
-Knochenwerk ist ein österreichisches Einzelunternehmen, das personalisierte anatomische 3D-Repliken aus den CT-Daten von Kunden fertigt. Die Repliken dienen als Andenken, Anschauungsobjekte oder persönliche Geschenke — nicht als Medizinprodukte.
+Knochenwerk ist ein Projekt von Philipp Koller in Innsbruck. Ziel ist, aus CT-Daten personalisierte anatomische 3D-Repliken einzelner Knochen zu drucken — als Andenken, Anschauungsobjekte oder persönliche Geschenke, nicht als Medizinprodukte.
 
-## Angebot
+## Stand
 
-- **Einzelknochen** (z.B. Wirbel, Finger oder Schlüsselbein, bis ca. 20 cm): € 59
-- **Mehrere Knochen** (z.B. Handgelenk, Knie oder Wirbelsäulenabschnitt, bis ca. 20 cm): € 79
-- **Komplex** (größere Scans oder mehrere Gelenke): Preis auf Anfrage
+- Knochenwerk nimmt derzeit keine Bestellungen, Aufträge oder CT-Daten an.
+- Es gibt derzeit keine Preise und kein Angebot; der Start ist voraussichtlich für 2027 geplant.
+- Fragen zum Projekt sind über das Kontaktformular auf knochenwerk.at oder per E-Mail willkommen.
 
-Material: PETG, weiß oder Wunschfarbe. Versand in AT & DE inklusive. Lieferzeit 7–10 Werktage.
+## So entsteht eine Replik
 
-## Bestellprozess
-
-1. Paket auswählen und Anfrage über knochenwerk.at stellen
-2. CT-Daten (DICOM) sicher hochladen; Angaben zur Person werden vor der Verarbeitung entfernt
-3. Prüfung der Daten und Auftragsbestätigung
-4. Bezahlung per SEPA-Überweisung
-5. Druck in Innsbruck, Versand nach Hause
-
-Das 3D-Modell wird KI-gestützt erstellt (Claude von Anthropic); dabei können bereinigte Bilddaten in die USA übermittelt werden. Kunden willigen im Bestellformular ausdrücklich ein.
-
-Bezahlung erst nach Prüfung der CT-Daten und Auftragsbestätigung. Kein Widerrufsrecht (individuell angefertigte Produkte, § 18 FAGG).
+1. CT-Daten (DICOM) als Ausgangspunkt
+2. KI-gestützte Segmentierung des gewünschten Knochens zu einem 3D-Modell
+3. FDM-Druck in PETG mit 0,2 mm Schichthöhe, Nachbearbeitung in Innsbruck
 
 ## Kontakt
 
@@ -35,4 +27,3 @@ Bezahlung erst nach Prüfung der CT-Daten und Auftragsbestätigung. Kein Widerru
 
 - Impressum: https://knochenwerk.at/impressum.html
 - Datenschutz: https://knochenwerk.at/datenschutz.html
-- AGB: https://knochenwerk.at/agb.html

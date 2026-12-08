@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://knochenwerk.at/</loc>
-    <lastmod>2026-05-23</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://knochenwerk.at/"/>
@@ -11,19 +11,13 @@
   </url>
   <url>
     <loc>https://knochenwerk.at/impressum</loc>
-    <lastmod>2025-05-13</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://knochenwerk.at/datenschutz</loc>
-    <lastmod>2025-05-13</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://knochenwerk.at/agb</loc>
-    <lastmod>2025-05-13</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

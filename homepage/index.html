@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Knochenwerk — Ihr Knochen, originalgetreu in 3D</title>
-<meta name="description" content="Aus Ihren CT-Aufnahmen fertigen wir eine exakte 3D-Replik Ihres Knochens. Als Andenken, zum Verstehen Ihrer Verletzung, als persönliches Geschenk.">
+<meta name="description" content="Knochenwerk ist ein Projekt aus Innsbruck: maßstabsgetreue 3D-Repliken von Knochen aus CT-Aufnahmen. Noch in Vorbereitung, Start voraussichtlich 2027.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231A2530'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-style='italic' fill='%23F5F3ED' text-anchor='middle'%3Ek%3C/text%3E%3C/svg%3E">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://knochenwerk.at/">
 <meta property="og:title" content="Knochenwerk — Ihr Knochen, originalgetreu in 3D">
-<meta property="og:description" content="Aus Ihren CT-Aufnahmen fertigen wir eine exakte 3D-Replik Ihres Knochens. Ab €59. Versand in AT & DE inklusive.">
+<meta property="og:description" content="Maßstabsgetreue 3D-Repliken von Knochen aus CT-Aufnahmen. Ein Projekt aus Innsbruck, Start voraussichtlich 2027.">
 <meta property="og:image" content="https://knochenwerk.at/assets/on-printbed.jpg">
 <meta property="og:locale" content="de_AT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Knochenwerk — Ihr Knochen, originalgetreu in 3D">
-<meta name="twitter:description" content="Aus Ihren CT-Aufnahmen fertigen wir eine exakte 3D-Replik Ihres Knochens. Ab €59.">
+<meta name="twitter:description" content="Maßstabsgetreue 3D-Repliken von Knochen aus CT-Aufnahmen. Ein Projekt aus Innsbruck, Start voraussichtlich 2027.">
 <meta name="twitter:image" content="https://knochenwerk.at/assets/on-printbed.jpg">
 <!-- Canonical -->
 <link rel="canonical" href="https://knochenwerk.at/">
@@ -24,15 +24,15 @@
 <!-- Apple touch icon -->
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231A2530'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-style='italic' fill='%23F5F3ED' text-anchor='middle'%3Ek%3C/text%3E%3C/svg%3E">
 <!-- JSON-LD Structured Data -->
+<!-- Bis zur Gewerbeanmeldung bewusst nur "Organization" ohne Preise/Offers. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "Organization",
   "name": "Knochenwerk",
-  "description": "Maßstabsgetreue 3D-gedruckte Knochenrepliken aus medizinischen CT-Aufnahmen.",
+  "description": "Projekt aus Innsbruck: maßstabsgetreue 3D-gedruckte Knochenrepliken aus medizinischen CT-Aufnahmen. Noch in Vorbereitung, Start voraussichtlich 2027. Derzeit kein Verkauf und keine Bestellungen.",
   "url": "https://knochenwerk.at",
   "email": "info@knochenwerk.at",
-  "telephone": "+436641103661",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Blasius-Hueber-Straße 16",
@@ -40,43 +40,9 @@
     "postalCode": "6020",
     "addressCountry": "AT"
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 47.2692,
-    "longitude": 11.4041
-  },
   "founder": {
     "@type": "Person",
     "name": "Philipp Koller"
-  },
-  "priceRange": "€59 - €79",
-  "currenciesAccepted": "EUR",
-  "paymentAccepted": "SEPA bank transfer",
-  "areaServed": ["AT", "DE"],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "3D-Knochenrepliken",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "name": "Einzelknochen — z.B. Wirbel, Finger oder Schlüsselbein",
-        "price": "59",
-        "priceCurrency": "EUR",
-        "description": "Ein einzelner Knochen bis ca. 20 cm. PETG Wunschfarbe."
-      },
-      {
-        "@type": "Offer",
-        "name": "Mehrere Knochen — z.B. Handgelenk, Knie oder Wirbelsäulenabschnitt",
-        "price": "79",
-        "priceCurrency": "EUR",
-        "description": "Ein Gelenk oder ein Wirbelsäulenabschnitt mit mehreren Knochen bis ca. 20 cm. PETG Wunschfarbe."
-      },
-      {
-        "@type": "Offer",
-        "name": "Komplex — größere und komplexe Projekte",
-        "description": "Größere Scans oder mehrere Gelenke. Preis auf Anfrage, individuelles Angebot nach Prüfung der CT-Daten."
-      }
-    ]
   }
 }
 </script>
@@ -622,6 +588,17 @@
     width: 100%;
     margin-top: 8px;
   }
+  .modal-note {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    background: var(--bone);
+    border-left: 2px solid var(--accent);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+  }
+  .modal-note a, .modal-small a { color: inherit; text-decoration: underline; }
+  .modal-small { margin-top: 14px; font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
   .modal-success {
     display: none;
     text-align: center;
@@ -983,7 +960,7 @@
     <ul class="nav-links">
       <li><a href="#process" data-i18n="nav.process">So funktioniert's</a></li>
       <li><a href="#story" data-i18n="nav.story">Über uns</a></li>
-      <li><a href="#pricing" data-i18n="nav.pricing">Preise</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Kontakt</a></li>
       <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
       <li>
         <div class="lang-switch">
@@ -1008,16 +985,16 @@
           <span data-i18n="hero.title3">in 3D.</span>
         </h1>
         <p class="hero-lead" data-i18n="hero.lead">
-          Nach einem Bruch hat man nur das CT-Bild und die Erinnerung. Wir machen daraus etwas Greifbares — Ihren Knochen, originalgetreu und maßstabsgetreu, gefertigt in Innsbruck.
+          Nach einem Bruch hat man nur das CT-Bild und die Erinnerung. Knochenwerk will daraus etwas Greifbares machen — den eigenen Knochen, originalgetreu und maßstabsgetreu, aus Innsbruck. Noch in Vorbereitung, Start voraussichtlich 2027.
         </p>
         <div class="hero-ctas">
-          <a href="#pricing" class="cta-btn" data-i18n="hero.cta1">Jetzt bestellen</a>
+          <a href="#contact" class="cta-btn" data-i18n="hero.cta1">Interesse? Kontakt</a>
           <a href="#process" class="cta-ghost" data-i18n="hero.cta2">So funktioniert's</a>
         </div>
         <div class="hero-trust">
-          <span><span class="dot"></span><span data-i18n="hero.trust1">DSGVO-konforme Datenverarbeitung</span></span>
-          <span><span class="dot"></span><span data-i18n="hero.trust2">Versand in AT &amp; DE</span></span>
-          <span><span class="dot"></span><span data-i18n="hero.trust3">Hergestellt in Österreich</span></span>
+          <span><span class="dot"></span><span data-i18n="hero.trust1">Start voraussichtlich 2027</span></span>
+          <span><span class="dot"></span><span data-i18n="hero.trust2">Aus eigener Erfahrung entstanden</span></span>
+          <span><span class="dot"></span><span data-i18n="hero.trust3">Innsbruck, Tirol</span></span>
         </div>
       </div>
       <div class="hero-visual">
@@ -1061,7 +1038,7 @@
     <div class="section-head">
       <div class="eyebrow" data-i18n="process.eyebrow">Der Ablauf</div>
       <h2><span data-i18n="process.title1">Drei Schritte</span> <em data-i18n="process.title2">zur Replik</em></h2>
-      <p data-i18n="process.lead">Vom CT-Bild zur fertigen 3D-Replik in 7 bis 10 Werktagen. Persönlich betreut, klar dokumentiert.</p>
+      <p data-i18n="process.lead">So entsteht aus einem CT-Bild ein gedruckter Knochen.</p>
     </div>
     <div class="wf-row">
 
@@ -1072,8 +1049,8 @@
         </div>
         <div class="wf-meta">
           <div class="wf-num-ring">1</div>
-          <h3 class="wf-step-title" data-i18n="step1.title">Anfragen & CT senden</h3>
-          <p class="wf-step-desc" data-i18n="step1.desc">Paket auswählen, Anfrage stellen und CT-Daten sicher hochladen. Bezahlung erst nach Prüfung und Auftragsbestätigung.</p>
+          <h3 class="wf-step-title" data-i18n="step1.title">CT-Daten</h3>
+          <p class="wf-step-desc" data-i18n="step1.desc">Ausgangspunkt sind die DICOM-Daten einer CT-Aufnahme, wie man sie vom Krankenhaus auf CD oder als Download bekommt.</p>
         </div>
       </div>
 
@@ -1110,14 +1087,14 @@
         </div>
         <div class="wf-meta">
           <div class="wf-num-ring">3</div>
-          <h3 class="wf-step-title" data-i18n="step3.title">Druck & Versand</h3>
-          <p class="wf-step-desc" data-i18n="step3.desc">FDM-Druck in Innsbruck, sorgfältig nachbearbeitet, sicher verpackt zu Ihnen nach Hause.</p>
+          <h3 class="wf-step-title" data-i18n="step3.title">Druck</h3>
+          <p class="wf-step-desc" data-i18n="step3.desc">FDM-Druck in PETG mit 0,2 mm Schichthöhe, danach sorgfältig nachbearbeitet.</p>
         </div>
       </div>
 
     </div>
     <div style="text-align:center;margin-top:40px">
-      <a href="#pricing" class="cta-btn" data-i18n="process.cta">Jetzt Replik anfragen</a>
+      <a href="#contact" class="cta-btn" data-i18n="process.cta">Fragen? Kontakt</a>
     </div>
   </div>
 </section>
@@ -1170,58 +1147,29 @@
       <div>
         <div class="eyebrow" data-i18n="result.eyebrow">Das Ergebnis</div>
         <h2><span data-i18n="result.title1">Ihr Knochen,</span> <em data-i18n="result.title2">wie eine Trophäe.</em></h2>
-        <p data-i18n="result.p1">Auf Wunsch montieren wir die fertige Replik auf einem massiven Holzsockel — ein Erinnerungsstück für Regal oder Schreibtisch, das zeigt, was Sie überstanden haben.</p>
-        <p data-i18n="result.p2">Maßstabsgetreu aus Ihren eigenen CT-Daten gedruckt, sorgfältig nachbearbeitet und bereit, aufgestellt zu werden.</p>
+        <p data-i18n="result.p1">Auf einem massiven Holzsockel montiert, wird die Replik zum Erinnerungsstück für Regal oder Schreibtisch — eines, das zeigt, was man überstanden hat.</p>
+        <p data-i18n="result.p2">Maßstabsgetreu aus den eigenen CT-Daten gedruckt, sorgfältig nachbearbeitet und bereit, aufgestellt zu werden.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- =============== PRICING =============== -->
-<section id="pricing" style="background: var(--bone); border-top: 0.5px solid var(--line); border-bottom: 0.5px solid var(--line);">
+<!-- =============== KONTAKT / STATUS ===============
+     Bis zur Gewerbeanmeldung (voraussichtlich Jänner 2027) zeigt die Seite
+     keine Preise und nimmt keine Bestellungen an (§ 1 Abs 4 GewO: schon das
+     Anbieten gilt als Ausübung). Die frühere Preis-Sektion (#pricing) mit
+     Bestellformular steht im Git-Tag "angebot-vor-gewerbe-pause". -->
+<section id="contact" style="background: var(--bone); border-top: 0.5px solid var(--line); border-bottom: 0.5px solid var(--line);">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow" data-i18n="pricing.eyebrow">Preise</div>
-      <h2><span data-i18n="pricing.title1">Klare Preise,</span> <em data-i18n="pricing.title2">eine Manufaktur.</em></h2>
-      <p data-i18n="pricing.lead">Alle Repliken werden maßstabsgetreu (1:1) gefertigt. Versand in AT &amp; DE inklusive · Lieferzeit 7–10 Werktage.</p>
+      <div class="eyebrow" data-i18n="contact.eyebrow">Stand der Dinge</div>
+      <h2><span data-i18n="contact.title1">Noch in Vorbereitung,</span> <em data-i18n="contact.title2">Start 2027.</em></h2>
+      <p data-i18n="contact.lead">Knochenwerk nimmt derzeit keine Bestellungen oder Aufträge an. Der Start ist voraussichtlich für 2027 geplant. Wenn Sie Fragen zum Projekt haben oder sich für eine Replik interessieren, schreiben Sie uns gerne.</p>
     </div>
-    <div class="price-grid">
-      <div class="price-card">
-        <div class="price-eyebrow" data-i18n="price1.eyebrow">Einzelknochen</div>
-        <div class="price-name serif" data-i18n="price1.name">z.B. Wirbel, Finger oder Schlüsselbein</div>
-        <div class="price-amount"><sup>€</sup>59</div>
-        <p class="price-desc" data-i18n="price1.desc">Ein einzelner Knochen — Wirbel, Fingerknochen, Rippe, Schlüsselbein oder ähnlich.</p>
-        <ul class="price-meta">
-          <li data-i18n="price1.f1">Ein Knochen, bis ca. 20 cm</li>
-          <li data-i18n="price1.f2">PETG, Wunschfarbe</li>
-        </ul>
-        <a href="#" class="cta-btn" data-i18n="price1.cta" data-mailto="price1">Auswählen</a>
-      </div>
-      <div class="price-card featured">
-        <div class="price-eyebrow" data-i18n="price2.eyebrow">Mehrere Knochen</div>
-        <div class="price-name serif" data-i18n="price2.name">z.B. Handgelenk, Knie oder Wirbelsäulenabschnitt</div>
-        <div class="price-amount"><sup>€</sup>79</div>
-        <p class="price-desc" data-i18n="price2.desc">Ein zusammenhängender Bereich mit mehreren Knochen — ein Gelenk wie Ellbogen oder Knie, oder ein Abschnitt der Wirbelsäule.</p>
-        <ul class="price-meta">
-          <li data-i18n="price2.f1">Mehrere Knochen, bis ca. 20 cm</li>
-          <li data-i18n="price2.f2">PETG, Wunschfarbe</li>
-        </ul>
-        <a href="#" class="cta-btn" data-i18n="price2.cta" data-mailto="price2">Auswählen</a>
-      </div>
-      <div class="price-card">
-        <div class="price-eyebrow" data-i18n="price3.eyebrow">Komplex</div>
-        <div class="price-name serif" data-i18n="price3.name">Größere &amp; komplexe Projekte</div>
-        <div class="price-amount price-amount--text" data-i18n="price3.amount">Auf Anfrage</div>
-        <p class="price-desc" data-i18n="price3.desc">Größere Scans, mehrere Gelenke oder besondere Wünsche — etwa eine ganze Hand, ein Becken oder ein längerer Teil der Wirbelsäule.</p>
-        <ul class="price-meta">
-          <li data-i18n="price3.f1">Über 20 cm oder mehrere Gelenke</li>
-          <li data-i18n="price3.f2">Individuelles Angebot nach CT-Prüfung</li>
-          <li data-i18n="price3.f3">Unverbindlich anfragen</li>
-        </ul>
-        <a href="#" class="cta-btn" data-i18n="price3.cta" data-mailto="price3">Anfragen</a>
-      </div>
+    <div style="text-align:center">
+      <a href="#" class="cta-btn" data-contact data-i18n="contact.cta">Fragen? Schreiben Sie uns</a>
+      <p style="margin-top:16px;font-size:13px;color:var(--ink-soft)" data-i18n="contact.alt">Oder per E-Mail an <a href="mailto:info@knochenwerk.at" style="color:inherit">info@knochenwerk.at</a></p>
     </div>
-    <p style="text-align:center;margin-top:24px;font-size:13px;color:var(--ink-soft)" data-i18n="pricing.paymentnote">Bezahlung erst nach Prüfung der CT-Daten und Auftragsbestätigung.</p>
   </div>
 </section>
 
@@ -1239,7 +1187,7 @@
           <span class="faq-q-icon">+</span>
         </button>
         <div class="faq-a">
-          <p data-i18n="faq.a1">Ihre DICOM-Dateien werden über einen verschlüsselten WeTransfer-Pro-Link übertragen (DSGVO-konform, Server in der EU). Vor der Weiterverarbeitung entfernen wir automatisch alle Angaben zu Ihrer Person aus den Dateien: Name, Geburtsdatum, Patientennummer, Arzt und Krankenhaus. Das 3D-Modell erstellen wir mit Unterstützung eines KI-Assistenten (Claude von Anthropic, USA). Dabei können Ausschnitte der bereinigten Bilddaten in den USA verarbeitet werden, jedoch nie Ihr Name oder Ihr Geburtsdatum. Die Nutzung dieser Daten zum Training von KI-Modellen haben wir deaktiviert. Nach Abschluss des Auftrags löschen wir alle Daten innerhalb von 30 Tagen unwiderruflich. All dem stimmen Sie im Bestellformular ausdrücklich zu; die Einzelheiten stehen in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+          <p data-i18n="faq.a1">Derzeit nehmen wir keine CT-Daten entgegen. Ab dem Start gilt: Ihre DICOM-Dateien werden über einen verschlüsselten WeTransfer-Pro-Link übertragen (DSGVO-konform, Server in der EU). Vor der Weiterverarbeitung entfernen wir automatisch alle Angaben zu Ihrer Person aus den Dateien: Name, Geburtsdatum, Patientennummer, Arzt und Krankenhaus. Das 3D-Modell erstellen wir mit Unterstützung eines KI-Assistenten (Claude von Anthropic, USA). Dabei können Ausschnitte der bereinigten Bilddaten in den USA verarbeitet werden, jedoch nie Ihr Name oder Ihr Geburtsdatum. Die Nutzung dieser Daten zum Training von KI-Modellen haben wir deaktiviert. Nach Abschluss des Auftrags löschen wir alle Daten innerhalb von 30 Tagen unwiderruflich. All dem stimmen Sie vor der Übermittlung Ihrer CT-Daten ausdrücklich zu; die Einzelheiten stehen in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
         </div>
       </div>
       <div class="faq-item">
@@ -1275,16 +1223,16 @@
           <span class="faq-q-icon">+</span>
         </button>
         <div class="faq-a">
-          <p data-i18n="faq.a5">Ja. Standard ist weißes PETG. Auf Wunsch fertigen wir auch in mattem Elfenbein, das natürlichem Knochen am nächsten kommt. Die Farbwahl ist im Preis enthalten.</p>
+          <p data-i18n="faq.a5">Standard ist weißes PETG. Möglich ist auch mattes Elfenbein, das natürlichem Knochen am nächsten kommt.</p>
         </div>
       </div>
       <div class="faq-item">
         <button class="faq-q">
-          <span data-i18n="faq.q6">Wann muss ich bezahlen?</span>
+          <span data-i18n="faq.q6">Kann ich schon eine Replik bestellen?</span>
           <span class="faq-q-icon">+</span>
         </button>
         <div class="faq-a">
-          <p data-i18n="faq.a6">Erst nach Eingang Ihrer CT-Daten prüfen wir, ob eine qualitativ hochwertige Replik möglich ist. Sie erhalten eine Auftragsbestätigung mit Zahlungsdetails — erst dann wird bezahlt. Keine Vorkasse ohne Prüfung.</p>
+          <p data-i18n="faq.a6">Noch nicht. Knochenwerk ist in Vorbereitung und startet voraussichtlich 2027. Bis dahin nehmen wir keine Bestellungen, Aufträge oder CT-Daten entgegen. Fragen beantworten wir aber gerne — schreiben Sie uns über das Kontaktformular oder an info@knochenwerk.at.</p>
         </div>
       </div>
     </div>
@@ -1311,8 +1259,6 @@
         <a href="/impressum" data-i18n="footer.imprint">Impressum</a>
         <span class="footer-sep">·</span>
         <a href="/datenschutz" data-i18n="footer.privacy">Datenschutz</a>
-        <span class="footer-sep">·</span>
-        <a href="/agb" data-i18n="footer.terms">AGB</a>
       </div>
       <div class="footer-copy">© 2026 Knochenwerk</div>
     </div>
@@ -1324,32 +1270,32 @@
 const translations = {
   de: {
     "nav.process": "So funktioniert's",
-    "nav.pricing": "Preise",
+    "nav.contact": "Kontakt",
     "nav.story": "Über uns",
     "nav.faq": "FAQ",
     "hero.eyebrow": "Anatomische 3D-Repliken aus Ihrer CT",
     "hero.title1": "Ihr Knochen.",
     "hero.title2": "Originalgetreu",
     "hero.title3": "in 3D.",
-    "hero.lead": "Nach einem Bruch hat man nur das CT-Bild und die Erinnerung. Wir machen daraus etwas Greifbares — Ihren Knochen, originalgetreu und maßstabsgetreu, gefertigt in Innsbruck.",
-    "hero.cta1": "Jetzt bestellen",
+    "hero.lead": "Nach einem Bruch hat man nur das CT-Bild und die Erinnerung. Knochenwerk will daraus etwas Greifbares machen — den eigenen Knochen, originalgetreu und maßstabsgetreu, aus Innsbruck. Noch in Vorbereitung, Start voraussichtlich 2027.",
+    "hero.cta1": "Interesse? Kontakt",
     "hero.cta2": "So funktioniert's",
-    "hero.trust1": "DSGVO-konforme Datenverarbeitung",
-    "hero.trust2": "Versand in AT & DE",
-    "hero.trust3": "Hergestellt in Österreich",
+    "hero.trust1": "Start voraussichtlich 2027",
+    "hero.trust2": "Aus eigener Erfahrung entstanden",
+    "hero.trust3": "Innsbruck, Tirol",
     "hero.meta": "WIRBEL LWK 1<br>MASSSTAB 1:1<br>PETG · WEISS",
     "hero.label": "LWK 1, frisch vom Druckbett",
     "process.eyebrow": "Der Ablauf",
     "process.title1": "Drei Schritte",
     "process.title2": "zur Replik",
-    "process.lead": "Vom CT-Bild zur fertigen 3D-Replik in 7 bis 10 Werktagen. Persönlich betreut, klar dokumentiert.",
-    "process.cta": "Jetzt Replik anfragen",
-    "step1.title": "Anfragen & CT senden",
-    "step1.desc": "Paket auswählen, Anfrage stellen und CT-Daten sicher hochladen. Bezahlung erst nach Prüfung und Auftragsbestätigung.",
+    "process.lead": "So entsteht aus einem CT-Bild ein gedruckter Knochen.",
+    "process.cta": "Fragen? Kontakt",
+    "step1.title": "CT-Daten",
+    "step1.desc": "Ausgangspunkt sind die DICOM-Daten einer CT-Aufnahme, wie man sie vom Krankenhaus auf CD oder als Download bekommt.",
     "step2.title": "Segmentierung",
     "step2.desc": "Der gewünschte Knochen wird KI-gestützt extrahiert und ein optimiertes 3D-Modell erstellt.",
-    "step3.title": "Druck & Versand",
-    "step3.desc": "FDM-Druck in Innsbruck, sorgfältig nachbearbeitet, sicher verpackt zu Ihnen nach Hause.",
+    "step3.title": "Druck",
+    "step3.desc": "FDM-Druck in PETG mit 0,2 mm Schichthöhe, danach sorgfältig nachbearbeitet.",
     "story.eyebrow": "Warum diese Idee",
     "story.title1": "Aus Pixeln",
     "story.title2": "wird",
@@ -1370,38 +1316,20 @@ const translations = {
     "result.eyebrow": "Das Ergebnis",
     "result.title1": "Ihr Knochen,",
     "result.title2": "wie eine Trophäe.",
-    "result.p1": "Auf Wunsch montieren wir die fertige Replik auf einem massiven Holzsockel — ein Erinnerungsstück für Regal oder Schreibtisch, das zeigt, was Sie überstanden haben.",
-    "result.p2": "Maßstabsgetreu aus Ihren eigenen CT-Daten gedruckt, sorgfältig nachbearbeitet und bereit, aufgestellt zu werden.",
+    "result.p1": "Auf einem massiven Holzsockel montiert, wird die Replik zum Erinnerungsstück für Regal oder Schreibtisch — eines, das zeigt, was man überstanden hat.",
+    "result.p2": "Maßstabsgetreu aus den eigenen CT-Daten gedruckt, sorgfältig nachbearbeitet und bereit, aufgestellt zu werden.",
     "showcase.hint": "Klicken und ziehen zum Drehen · strg + Scrollen zum Zoomen",
-    "pricing.eyebrow": "Preise",
-    "pricing.title1": "Klare Preise,",
-    "pricing.title2": "eine Manufaktur.",
-    "pricing.lead": "Alle Repliken werden maßstabsgetreu (1:1) gefertigt. Versand in AT & DE inklusive · Lieferzeit 7–10 Werktage.",
-    "price1.eyebrow": "Einzelknochen",
-    "price1.name": "z.B. Wirbel, Finger oder Schlüsselbein",
-    "price1.desc": "Ein einzelner Knochen — Wirbel, Fingerknochen, Rippe, Schlüsselbein oder ähnlich.",
-    "price1.f1": "Ein Knochen, bis ca. 20 cm",
-    "price1.f2": "PETG, Wunschfarbe",
-    "price1.cta": "Auswählen",
-    "price2.eyebrow": "Mehrere Knochen",
-    "price2.name": "z.B. Handgelenk, Knie oder Wirbelsäulenabschnitt",
-    "price2.desc": "Ein zusammenhängender Bereich mit mehreren Knochen — ein Gelenk wie Ellbogen oder Knie, oder ein Abschnitt der Wirbelsäule.",
-    "price2.f1": "Mehrere Knochen, bis ca. 20 cm",
-    "price2.f2": "PETG, Wunschfarbe",
-    "price2.cta": "Auswählen",
-    "price3.eyebrow": "Komplex",
-    "price3.name": "Größere &amp; komplexe Projekte",
-    "price3.amount": "Auf Anfrage",
-    "price3.desc": "Größere Scans, mehrere Gelenke oder besondere Wünsche — etwa eine ganze Hand, ein Becken oder ein längerer Teil der Wirbelsäule.",
-    "price3.f1": "Über 20 cm oder mehrere Gelenke",
-    "price3.f2": "Individuelles Angebot nach CT-Prüfung",
-    "price3.f3": "Unverbindlich anfragen",
-    "price3.cta": "Anfragen",
+    "contact.eyebrow": "Stand der Dinge",
+    "contact.title1": "Noch in Vorbereitung,",
+    "contact.title2": "Start 2027.",
+    "contact.lead": "Knochenwerk nimmt derzeit keine Bestellungen oder Aufträge an. Der Start ist voraussichtlich für 2027 geplant. Wenn Sie Fragen zum Projekt haben oder sich für eine Replik interessieren, schreiben Sie uns gerne.",
+    "contact.cta": "Fragen? Schreiben Sie uns",
+    "contact.alt": "Oder per E-Mail an <a href=\"mailto:info@knochenwerk.at\" style=\"color:inherit\">info@knochenwerk.at</a>",
     "faq.eyebrow": "Häufige Fragen",
     "faq.title1": "Was Sie",
     "faq.title2": "wissen sollten.",
     "faq.q1": "Wie sicher sind meine medizinischen Daten?",
-    "faq.a1": "Ihre DICOM-Dateien werden über einen verschlüsselten WeTransfer-Pro-Link übertragen (DSGVO-konform, Server in der EU). Vor der Weiterverarbeitung entfernen wir automatisch alle Angaben zu Ihrer Person aus den Dateien: Name, Geburtsdatum, Patientennummer, Arzt und Krankenhaus. Das 3D-Modell erstellen wir mit Unterstützung eines KI-Assistenten (Claude von Anthropic, USA). Dabei können Ausschnitte der bereinigten Bilddaten in den USA verarbeitet werden, jedoch nie Ihr Name oder Ihr Geburtsdatum. Die Nutzung dieser Daten zum Training von KI-Modellen haben wir deaktiviert. Nach Abschluss des Auftrags löschen wir alle Daten innerhalb von 30 Tagen unwiderruflich. All dem stimmen Sie im Bestellformular ausdrücklich zu; die Einzelheiten stehen in unserer <a href=\"datenschutz.html\">Datenschutzerklärung</a>.",
+    "faq.a1": "Derzeit nehmen wir keine CT-Daten entgegen. Ab dem Start gilt: Ihre DICOM-Dateien werden über einen verschlüsselten WeTransfer-Pro-Link übertragen (DSGVO-konform, Server in der EU). Vor der Weiterverarbeitung entfernen wir automatisch alle Angaben zu Ihrer Person aus den Dateien: Name, Geburtsdatum, Patientennummer, Arzt und Krankenhaus. Das 3D-Modell erstellen wir mit Unterstützung eines KI-Assistenten (Claude von Anthropic, USA). Dabei können Ausschnitte der bereinigten Bilddaten in den USA verarbeitet werden, jedoch nie Ihr Name oder Ihr Geburtsdatum. Die Nutzung dieser Daten zum Training von KI-Modellen haben wir deaktiviert. Nach Abschluss des Auftrags löschen wir alle Daten innerhalb von 30 Tagen unwiderruflich. All dem stimmen Sie vor der Übermittlung Ihrer CT-Daten ausdrücklich zu; die Einzelheiten stehen in unserer <a href=\"datenschutz.html\">Datenschutzerklärung</a>.",
     "faq.q2": "Ist das ein medizinisches Gerät?",
     "faq.a2": "Nein. Unsere Repliken sind ausdrücklich als Andenken, Anschauungsmodell und persönliches Geschenk gedacht — nicht für die chirurgische Planung oder klinische Entscheidungen. Sie sind keine Medizinprodukte im Sinne der MDR.",
     "faq.q3": "Wie genau ist die Replik?",
@@ -1409,24 +1337,23 @@ const translations = {
     "faq.q4": "Welches CT brauche ich?",
     "faq.a4": "Jedes moderne Spiral-CT mit Schichten von 2 mm oder weniger funktioniert. Sie erhalten die Aufnahmen normalerweise auf CD oder als Download von Ihrem Krankenhaus. MRT-Aufnahmen sind leider nicht geeignet — der Kontrast für Knochen ist nicht präzise genug.",
     "faq.q5": "Kann ich die Farbe oder das Material wählen?",
-    "faq.a5": "Ja. Standard ist weißes PETG. Auf Wunsch fertigen wir auch in mattem Elfenbein, das natürlichem Knochen am nächsten kommt. Die Farbwahl ist im Preis enthalten.",
-    "faq.q6": "Wann muss ich bezahlen?",
-    "faq.a6": "Erst nach Eingang Ihrer CT-Daten prüfen wir, ob eine qualitativ hochwertige Replik möglich ist. Sie erhalten eine Auftragsbestätigung mit Zahlungsdetails — erst dann wird bezahlt. Keine Vorkasse ohne Prüfung.",
-    "pricing.paymentnote": "Bezahlung erst nach Prüfung der CT-Daten und Auftragsbestätigung.",
+    "faq.a5": "Standard ist weißes PETG. Möglich ist auch mattes Elfenbein, das natürlichem Knochen am nächsten kommt.",
+    "faq.q6": "Kann ich schon eine Replik bestellen?",
+    "faq.a6": "Noch nicht. Knochenwerk ist in Vorbereitung und startet voraussichtlich 2027. Bis dahin nehmen wir keine Bestellungen, Aufträge oder CT-Daten entgegen. Fragen beantworten wir aber gerne — schreiben Sie uns über das Kontaktformular oder an info@knochenwerk.at.",
     "footer.disclaimer.title": "Wichtiger Hinweis:",
     "footer.disclaimer.text": "Unsere Repliken sind Andenken- und Anschauungsobjekte. Sie sind keine Medizinprodukte und nicht zur chirurgischen Planung, Diagnostik oder klinischen Entscheidungsfindung bestimmt.",
     "footer.imprint": "Impressum",
     "footer.privacy": "Datenschutz",
-    "footer.terms": "AGB",
     "footer.made": "Innsbruck, Tirol",
-    "order.email": "E-Mail-Adresse",
-    "order.phone": "Telefon",
-    "order.message": "Nachricht",
-    "order.consent": "Ich willige ausdrücklich ein, dass meine CT-Daten (Gesundheitsdaten) zur Fertigung der Replik verarbeitet werden. Angaben zu meiner Person werden vorher entfernt. Das 3D-Modell wird mit einem KI-Assistenten (Claude von Anthropic) erstellt; dabei können bereinigte Bilddaten in die USA übermittelt werden, wo ein geringeres Datenschutzniveau gelten kann. Einzelheiten und Widerruf: <a href=\"datenschutz.html\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung</a>.",
-    "order.submit": "Anfrage absenden",
-    "order.filenote": "Nach Ihrer Anfrage erhalten Sie einen Link zum Hochladen Ihrer CT-Daten. Bezahlung erst nach Prüfung der Daten und Auftragsbestätigung.",
-    "order.success.title": "Anfrage erhalten!",
-    "order.success.text": "Wir melden uns innerhalb von 1–2 Werktagen bei Ihnen.",
+    "form.eyebrow": "Kontakt",
+    "form.title": "Fragen?",
+    "form.email": "E-Mail-Adresse",
+    "form.message": "Nachricht",
+    "form.note": "Bitte schicken Sie uns über dieses Formular keine CT-Aufnahmen oder sonstigen Gesundheitsdaten. Knochenwerk nimmt derzeit keine Bestellungen an.",
+    "form.submit": "Nachricht senden",
+    "form.privacy": "Wir verwenden Ihre Angaben nur, um Ihre Nachricht zu beantworten. Mehr dazu in der <a href=\"datenschutz.html\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung</a>.",
+    "form.success.title": "Danke für Ihre Nachricht!",
+    "form.success.text": "Wir melden uns so bald wie möglich bei Ihnen.",
     "workflow.eyebrow": "Vom Scan zur Replik",
     "workflow.title1": "Drei Schritte",
     "workflow.title2": "zum Greifbaren.",
@@ -1436,32 +1363,32 @@ const translations = {
   },
   en: {
     "nav.process": "How it works",
-    "nav.pricing": "Pricing",
+    "nav.contact": "Contact",
     "nav.story": "About",
     "nav.faq": "FAQ",
     "hero.eyebrow": "Anatomical 3D replicas from your CT scan",
     "hero.title1": "Your bone.",
     "hero.title2": "True to life",
     "hero.title3": "in 3D.",
-    "hero.lead": "After a fracture, all you have is a CT image and a memory. We turn it into something tangible — your bone, reproduced true-to-original and to scale, made in Innsbruck.",
-    "hero.cta1": "Order now",
+    "hero.lead": "After a fracture, all you have is a CT image and a memory. Knochenwerk wants to turn it into something tangible — your own bone, true to original and to scale, from Innsbruck. Still in preparation, expected to launch in 2027.",
+    "hero.cta1": "Interested? Contact",
     "hero.cta2": "How it works",
-    "hero.trust1": "GDPR-compliant data handling",
-    "hero.trust2": "Shipping in AT & DE",
-    "hero.trust3": "Made in Austria",
+    "hero.trust1": "Expected launch 2027",
+    "hero.trust2": "Born from personal experience",
+    "hero.trust3": "Innsbruck, Tyrol",
     "hero.meta": "VERTEBRA L1<br>SCALE 1:1<br>PETG · WHITE",
     "hero.label": "L1, fresh off the print bed",
     "process.eyebrow": "The process",
     "process.title1": "Three steps",
     "process.title2": "to your replica",
-    "process.lead": "From CT image to finished 3D replica in 7 to 10 business days. Personally supervised, clearly documented.",
-    "process.cta": "Request your replica now",
-    "step1.title": "Enquire & send CT",
-    "step1.desc": "Select a package, submit your enquiry and securely upload your CT data. Payment only after review and order confirmation.",
+    "process.lead": "How a CT image becomes a printed bone.",
+    "process.cta": "Questions? Contact",
+    "step1.title": "CT data",
+    "step1.desc": "The starting point is the DICOM data of a CT scan, as you get it from the hospital on CD or as a download.",
     "step2.title": "Segmentation",
     "step2.desc": "Your bone is extracted from the scan with AI assistance and an optimised 3D model is built.",
-    "step3.title": "Print & ship",
-    "step3.desc": "FDM-printed in Innsbruck, carefully finished, securely packaged to your door.",
+    "step3.title": "Print",
+    "step3.desc": "FDM-printed in PETG at 0.2 mm layer height, then carefully finished.",
     "story.eyebrow": "Why this idea",
     "story.title1": "From pixels",
     "story.title2": "to",
@@ -1482,38 +1409,20 @@ const translations = {
     "result.eyebrow": "The result",
     "result.title1": "Your bone,",
     "result.title2": "like a trophy.",
-    "result.p1": "On request, we mount the finished replica on a solid wooden base — a keepsake for your shelf or desk that shows what you've been through.",
+    "result.p1": "Mounted on a solid wooden base, the replica becomes a keepsake for shelf or desk — one that shows what you've been through.",
     "result.p2": "Printed true to scale from your own CT data, carefully finished and ready to display.",
     "showcase.hint": "Click and drag to rotate · Ctrl + scroll to zoom",
-    "pricing.eyebrow": "Pricing",
-    "pricing.title1": "Clear pricing,",
-    "pricing.title2": "one workshop.",
-    "pricing.lead": "All replicas are printed 1:1 scale. Shipping in AT & DE included · delivery 7–10 business days.",
-    "price1.eyebrow": "Single bone",
-    "price1.name": "e.g. Vertebra, Finger or Clavicle",
-    "price1.desc": "A single bone — vertebra, finger bone, rib, clavicle or similar.",
-    "price1.f1": "One bone, up to approx. 20 cm",
-    "price1.f2": "PETG, your colour",
-    "price1.cta": "Choose",
-    "price2.eyebrow": "Several bones",
-    "price2.name": "e.g. Wrist, Knee or Section of Spine",
-    "price2.desc": "A connected region with several bones — a joint such as the elbow or knee, or a section of the spine.",
-    "price2.f1": "Several bones, up to approx. 20 cm",
-    "price2.f2": "PETG, your colour",
-    "price2.cta": "Choose",
-    "price3.eyebrow": "Complex",
-    "price3.name": "Larger &amp; complex projects",
-    "price3.amount": "On request",
-    "price3.desc": "Larger scans, several joints or special requests — such as a whole hand, a pelvis or a longer part of the spine.",
-    "price3.f1": "Over 20 cm or several joints",
-    "price3.f2": "Individual quote after CT review",
-    "price3.f3": "No-obligation enquiry",
-    "price3.cta": "Enquire",
+    "contact.eyebrow": "Where we are",
+    "contact.title1": "Still in preparation,",
+    "contact.title2": "launching 2027.",
+    "contact.lead": "Knochenwerk does not take orders or commissions yet. The launch is expected in 2027. If you have questions about the project or are interested in a replica, feel free to write to us.",
+    "contact.cta": "Questions? Write to us",
+    "contact.alt": "Or by email to <a href=\"mailto:info@knochenwerk.at\" style=\"color:inherit\">info@knochenwerk.at</a>",
     "faq.eyebrow": "FAQ",
     "faq.title1": "What you",
     "faq.title2": "should know.",
     "faq.q1": "How safe is my medical data?",
-    "faq.a1": "Your DICOM files are transferred through an encrypted WeTransfer Pro link (GDPR-compliant, EU-based servers). Before any further processing we automatically remove all personal details from the files: name, date of birth, patient ID, physician and hospital. We build the 3D model with the help of an AI assistant (Claude by Anthropic, USA). Parts of the cleaned image data may be processed in the USA in the course of this, but never your name or date of birth. We have switched off the use of this data for training AI models. We irreversibly delete all data within 30 days of completing your order. You explicitly agree to all of this in the order form; the details are in our <a href=\"datenschutz.html\">privacy policy</a> (German).",
+    "faq.a1": "We are not accepting any CT data at the moment. From launch onwards: your DICOM files are transferred through an encrypted WeTransfer Pro link (GDPR-compliant, EU-based servers). Before any further processing we automatically remove all personal details from the files: name, date of birth, patient ID, physician and hospital. We build the 3D model with the help of an AI assistant (Claude by Anthropic, USA). Parts of the cleaned image data may be processed in the USA in the course of this, but never your name or date of birth. We have switched off the use of this data for training AI models. We irreversibly delete all data within 30 days of completing your order. You explicitly agree to all of this before sending us your CT data; the details are in our <a href=\"datenschutz.html\">privacy policy</a> (German).",
     "faq.q2": "Is this a medical device?",
     "faq.a2": "No. Our replicas are explicitly intended as keepsakes, educational models and personal gifts — not for surgical planning or clinical decisions. They are not medical devices under MDR.",
     "faq.q3": "How accurate is the replica?",
@@ -1521,24 +1430,23 @@ const translations = {
     "faq.q4": "What kind of CT do I need?",
     "faq.a4": "Any modern spiral CT with slices of 2 mm or less works. You usually receive the scan on CD or as a download from your hospital. MRI scans unfortunately do not work — the bone contrast is not precise enough.",
     "faq.q5": "Can I choose the colour or material?",
-    "faq.a5": "Yes. The default is white PETG. On request we also print in matte ivory, which is closest to natural bone. Colour choice is included in the price.",
-    "faq.q6": "When do I pay?",
-    "faq.a6": "Only after we receive your CT data do we check whether a high-quality replica is possible. You will receive an order confirmation with payment details — payment only then. No upfront payment without review.",
-    "pricing.paymentnote": "Payment only after CT data review and order confirmation.",
+    "faq.a5": "The default is white PETG. Matte ivory, which is closest to natural bone, is also possible.",
+    "faq.q6": "Can I order a replica yet?",
+    "faq.a6": "Not yet. Knochenwerk is in preparation and expected to launch in 2027. Until then we do not accept orders, commissions or CT data. We are happy to answer questions, though — use the contact form or write to info@knochenwerk.at.",
     "footer.disclaimer.title": "Important notice:",
     "footer.disclaimer.text": "Our replicas are keepsake and educational objects. They are not medical devices and are not intended for surgical planning, diagnostics or clinical decision-making.",
     "footer.imprint": "Imprint",
     "footer.privacy": "Privacy",
-    "footer.terms": "Terms",
     "footer.made": "Innsbruck, Tirol",
-    "order.email": "Email address",
-    "order.phone": "Phone",
-    "order.message": "Message",
-    "order.consent": "I explicitly consent to my CT data (health data) being processed to make the replica. My personal details are removed first. The 3D model is built with an AI assistant (Claude by Anthropic); cleaned image data may be transferred to the USA in the process, where a lower level of data protection may apply. Details and withdrawal: <a href=\"datenschutz.html\" target=\"_blank\" rel=\"noopener\">privacy policy</a> (German).",
-    "order.submit": "Send enquiry",
-    "order.filenote": "After your enquiry you will receive a link to upload your CT data. Payment only after review and order confirmation.",
-    "order.success.title": "Enquiry received!",
-    "order.success.text": "We will get back to you within 1–2 business days.",
+    "form.eyebrow": "Contact",
+    "form.title": "Questions?",
+    "form.email": "Email address",
+    "form.message": "Message",
+    "form.note": "Please do not send us CT scans or any other health data through this form. Knochenwerk does not take orders yet.",
+    "form.submit": "Send message",
+    "form.privacy": "We only use your details to answer your message. More in our <a href=\"datenschutz.html\" target=\"_blank\" rel=\"noopener\">privacy policy</a> (German).",
+    "form.success.title": "Thank you for your message!",
+    "form.success.text": "We will get back to you as soon as we can.",
     "workflow.eyebrow": "From scan to replica",
     "workflow.title1": "Three steps",
     "workflow.title2": "to something tangible.",
@@ -1585,40 +1493,36 @@ document.querySelectorAll('.faq-q').forEach(btn => {
 </script>
 
 <!-- =============== 3D VIEWER (Three.js + STL) =============== -->
-<div class="modal-backdrop" id="orderModal">
-  <div class="modal" role="dialog" aria-modal="true">
+<!-- =============== KONTAKTFORMULAR ===============
+     Neutrales Kontaktformular statt Bestellformular (kein Paket, kein Preis,
+     keine CT-Daten, daher auch keine CT-Einwilligung). -->
+<div class="modal-backdrop" id="contactModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
     <button class="modal-close" id="modalClose" aria-label="Schließen">&times;</button>
     <div id="modalForm">
-      <div class="modal-eyebrow" id="modalEyebrow">Bestellung</div>
-      <h3 id="modalTitle">Paket auswählen</h3>
-      <form id="orderForm" action="https://api.web3forms.com/submit" method="POST">
+      <div class="modal-eyebrow" data-i18n="form.eyebrow">Kontakt</div>
+      <h3 id="contactTitle" data-i18n="form.title">Fragen?</h3>
+      <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="3dcf23aa-8fd3-4813-bcbc-e8dfc9234431">
-        <input type="hidden" name="subject" id="formSubject">
-        <input type="hidden" name="from_name" value="Knochenwerk Bestellung">
+        <input type="hidden" name="subject" value="Knochenwerk – Kontaktanfrage">
+        <input type="hidden" name="from_name" value="Knochenwerk Kontakt">
         <div class="modal-field">
-          <label data-i18n="order.email">E-Mail-Adresse</label>
-          <input type="email" name="email" required placeholder="max@beispiel.at">
+          <label for="contactEmail" data-i18n="form.email">E-Mail-Adresse</label>
+          <input type="email" id="contactEmail" name="email" required placeholder="max@beispiel.at">
         </div>
         <div class="modal-field">
-          <label data-i18n="order.phone">Telefon <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--accent-soft)">(optional)</span></label>
-          <input type="tel" name="phone" placeholder="+43 123 456 78">
+          <label for="contactMessage" data-i18n="form.message">Nachricht</label>
+          <textarea id="contactMessage" name="message" rows="5" required></textarea>
         </div>
-        <div class="modal-field">
-          <label data-i18n="order.message">Nachricht</label>
-          <textarea name="message" id="modalMessage" rows="4"></textarea>
-        </div>
-        <label class="modal-consent">
-          <input type="checkbox" name="einwilligung_ct_daten" required value="Ja, ausdrücklich erteilt: Verarbeitung der CT-Daten, KI-gestützte Erstellung des 3D-Modells (Claude von Anthropic), mögliche Übermittlung bereinigter Bilddaten in die USA">
-          <span data-i18n="order.consent">Ich willige ausdrücklich ein, dass meine CT-Daten (Gesundheitsdaten) zur Fertigung der Replik verarbeitet werden. Angaben zu meiner Person werden vorher entfernt. Das 3D-Modell wird mit einem KI-Assistenten (Claude von Anthropic) erstellt; dabei können bereinigte Bilddaten in die USA übermittelt werden, wo ein geringeres Datenschutzniveau gelten kann. Einzelheiten und Widerruf: <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span>
-        </label>
-        <button type="submit" class="cta-btn modal-submit" data-i18n="order.submit">Anfrage absenden</button>
-        <p style="margin-top:14px;font-size:12px;color:var(--ink-soft);line-height:1.5" data-i18n="order.filenote">Nach Ihrer Anfrage erhalten Sie einen Link zum Hochladen Ihrer CT-Daten. Bezahlung erst nach Prüfung der Daten und Auftragsbestätigung.</p>
+        <p class="modal-note" data-i18n="form.note">Bitte schicken Sie uns über dieses Formular keine CT-Aufnahmen oder sonstigen Gesundheitsdaten. Knochenwerk nimmt derzeit keine Bestellungen an.</p>
+        <button type="submit" class="cta-btn modal-submit" data-i18n="form.submit">Nachricht senden</button>
+        <p class="modal-small" data-i18n="form.privacy">Wir verwenden Ihre Angaben nur, um Ihre Nachricht zu beantworten. Mehr dazu in der <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
       </form>
     </div>
     <div class="modal-success" id="modalSuccess">
       <div class="success-icon">✓</div>
-      <h3 class="serif" data-i18n="order.success.title">Anfrage erhalten!</h3>
-      <p data-i18n="order.success.text">Wir melden uns innerhalb von 1–2 Werktagen bei Ihnen.</p>
+      <h3 class="serif" data-i18n="form.success.title">Danke für Ihre Nachricht!</h3>
+      <p data-i18n="form.success.text">Wir melden uns so bald wie möglich bei Ihnen.</p>
     </div>
   </div>
 </div>
@@ -1993,62 +1897,45 @@ if (showcase.length && 'IntersectionObserver' in window) {
   showcase.forEach(el => createViewer(el, el.getAttribute('data-model')));
 }
 
-// ===== Order modal =====
-const packageData = {
-  price1: {
-    de: { eyebrow: 'Einzelknochen · €59', title: 'z.B. Wirbel, Finger oder Schlüsselbein', subject: 'Bestellung Einzelknochen (€59)', message: 'Ich interessiere mich für eine 3D-Replik (Paket Einzelknochen, €59). Ich habe CT-Aufnahmen und möchte eine Replik anfertigen lassen.' },
-    en: { eyebrow: 'Single bone · €59', title: 'e.g. Vertebra, Finger or Clavicle', subject: 'Order Single bone (€59)', message: 'I am interested in a 3D replica (Single bone package, €59). I have CT scans and would like to have a replica made.' }
-  },
-  price2: {
-    de: { eyebrow: 'Mehrere Knochen · €79', title: 'z.B. Handgelenk, Knie oder Wirbelsäulenabschnitt', subject: 'Bestellung Mehrere Knochen – Gelenk/Wirbelsäulenabschnitt (€79)', message: 'Ich interessiere mich für eine 3D-Replik (Paket Mehrere Knochen, €79). Ich habe CT-Aufnahmen und möchte eine Replik anfertigen lassen.' },
-    en: { eyebrow: 'Several bones · €79', title: 'e.g. Wrist, Knee or Section of Spine', subject: 'Order Several bones – joint/section of spine (€79)', message: 'I am interested in a 3D replica (Several bones package, €79). I have CT scans and would like to have a replica made.' }
-  },
-  price3: {
-    de: { eyebrow: 'Komplex · Auf Anfrage', title: 'Größere & komplexe Projekte', subject: 'Anfrage Komplex – Preis auf Anfrage', message: 'Ich interessiere mich für eine 3D-Replik eines größeren oder komplexeren Projekts (Preis auf Anfrage). Ich habe CT-Aufnahmen und bitte um ein unverbindliches Angebot. Es geht um: ' },
-    en: { eyebrow: 'Complex · On request', title: 'Larger & complex projects', subject: 'Enquiry Complex – price on request', message: 'I am interested in a 3D replica of a larger or more complex project (price on request). I have CT scans and would like a no-obligation quote. It concerns: ' }
-  }
-};
-
-const modal = document.getElementById('orderModal');
+// ===== Contact modal =====
+const modal = document.getElementById('contactModal');
 const modalClose = document.getElementById('modalClose');
-const orderForm = document.getElementById('orderForm');
+const contactForm = document.getElementById('contactForm');
 const modalForm = document.getElementById('modalForm');
 const modalSuccess = document.getElementById('modalSuccess');
+const submitBtn = contactForm.querySelector('[type="submit"]');
 
-function openModal(key) {
-  const lang = document.documentElement.lang === 'en' ? 'en' : 'de';
-  const pkg = packageData[key][lang];
-  document.getElementById('modalEyebrow').textContent = pkg.eyebrow;
-  document.getElementById('modalTitle').textContent = pkg.title;
-  document.getElementById('formSubject').value = pkg.subject;
-  document.getElementById('modalMessage').value = pkg.message;
+function openModal() {
   modalForm.style.display = '';
   modalSuccess.style.display = 'none';
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
+  document.getElementById('contactEmail').focus();
 }
 
 function closeModal() {
   modal.classList.remove('open');
   document.body.style.overflow = '';
-  orderForm.reset();
+  contactForm.reset();
+  submitBtn.disabled = false;
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'de';
+  submitBtn.innerHTML = translations[lang]['form.submit'];
 }
 
-document.querySelectorAll('[data-mailto]').forEach(btn => {
-  btn.addEventListener('click', e => { e.preventDefault(); openModal(btn.getAttribute('data-mailto')); });
+document.querySelectorAll('[data-contact]').forEach(btn => {
+  btn.addEventListener('click', e => { e.preventDefault(); openModal(); });
 });
 
 modalClose.addEventListener('click', closeModal);
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-orderForm.addEventListener('submit', async e => {
+contactForm.addEventListener('submit', async e => {
   e.preventDefault();
-  const submitBtn = orderForm.querySelector('[type="submit"]');
   submitBtn.textContent = '…';
   submitBtn.disabled = true;
   try {
-    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(orderForm) });
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(contactForm) });
     const data = await res.json();
     if (data.success) {
       modalForm.style.display = 'none';
